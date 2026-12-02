@@ -8,7 +8,7 @@ import cesiumlanguagewriter.advanced.*;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code SensorVolumePortionToDisplay} to a {@link CesiumOutputStream}. A {@code SensorVolumePortionToDisplay} is the part of a sensor that should be displayed.
+ * Writes a {@code SensorVolumePortionToDisplay} to a {@link CesiumOutputStream}. A {@code SensorVolumePortionToDisplay} is the portion of a sensor volume to display.
  */
 @SuppressWarnings({
     "unused",
@@ -67,7 +67,7 @@ public class SensorVolumePortionToDisplayCesiumWriter extends CesiumPropertyWrit
     }
 
     /**
-    * Writes the value expressed as a {@code portionToDisplay}, which is the part of a sensor to display.
+    * Writes the value expressed as a {@code portionToDisplay}, which is the portion of a sensor volume to display.
     * @param value The portion of the sensor to display.
     */
     public final void writePortionToDisplay(@Nonnull CesiumSensorVolumePortionToDisplay value) {
@@ -82,7 +82,7 @@ public class SensorVolumePortionToDisplayCesiumWriter extends CesiumPropertyWrit
     }
 
     /**
-    * Writes the value expressed as a {@code reference}, which is the part of a sensor to display, specified as a reference to another property.
+    * Writes the value expressed as a {@code reference}, which is the portion of a sensor volume to display, specified as a reference to another property.
     * @param value The reference.
     */
     public final void writeReference(Reference value) {
@@ -93,7 +93,7 @@ public class SensorVolumePortionToDisplayCesiumWriter extends CesiumPropertyWrit
     }
 
     /**
-    * Writes the value expressed as a {@code reference}, which is the part of a sensor to display, specified as a reference to another property.
+    * Writes the value expressed as a {@code reference}, which is the portion of a sensor volume to display, specified as a reference to another property.
     * @param value The reference.
     */
     public final void writeReference(String value) {
@@ -104,7 +104,7 @@ public class SensorVolumePortionToDisplayCesiumWriter extends CesiumPropertyWrit
     }
 
     /**
-    * Writes the value expressed as a {@code reference}, which is the part of a sensor to display, specified as a reference to another property.
+    * Writes the value expressed as a {@code reference}, which is the portion of a sensor volume to display, specified as a reference to another property.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -116,7 +116,7 @@ public class SensorVolumePortionToDisplayCesiumWriter extends CesiumPropertyWrit
     }
 
     /**
-    * Writes the value expressed as a {@code reference}, which is the part of a sensor to display, specified as a reference to another property.
+    * Writes the value expressed as a {@code reference}, which is the portion of a sensor volume to display, specified as a reference to another property.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */

@@ -12,7 +12,7 @@ using System.Drawing;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>CustomPatternSensor</c> to a <see cref="CesiumOutputStream"/>. A <c>CustomPatternSensor</c> is a custom sensor volume taking into account occlusion of an ellipsoid, i.e., the globe.
+    /// Writes a <c>CustomPatternSensor</c> to a <see cref="CesiumOutputStream"/>. A <c>CustomPatternSensor</c> is a sensor volume originating at an object's position, defined by a list of directions and radial limits.
     /// </summary>
     public class CustomPatternSensorCesiumWriter : CesiumPropertyWriter<CustomPatternSensorCesiumWriter>
     {
@@ -294,7 +294,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>show</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>show</c> property defines whether or not the entire custom sensor is shown. If not specified, the default value is <see langword="true"/>.
+        /// Gets the writer for the <c>show</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>show</c> property defines whether or not the entire sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter ShowWriter
@@ -303,7 +303,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>show</c> property. The <c>show</c> property defines whether or not the entire custom sensor is shown. If not specified, the default value is <see langword="true"/>.
+        /// Opens and returns the writer for the <c>show</c> property. The <c>show</c> property defines whether or not the entire sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenShowProperty()
@@ -313,7 +313,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>boolean</c> value. The <c>show</c> property specifies whether or not the entire custom sensor is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>boolean</c> value. The <c>show</c> property specifies whether or not the entire sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteShowProperty(bool value)
@@ -325,7 +325,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the entire custom sensor is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the entire sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowPropertyReference(Reference value)
@@ -337,7 +337,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the entire custom sensor is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the entire sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowPropertyReference(string value)
@@ -349,7 +349,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the entire custom sensor is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the entire sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -362,7 +362,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the entire custom sensor is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the entire sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -375,7 +375,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>directions</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>directions</c> property defines the list of directions defining the custom sensor. This value must be specified in order for the client to display graphics.
+        /// Gets the writer for the <c>directions</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>directions</c> property defines the list of directions defining the boundary of the sensor volume. This value must be specified in order for the client to display graphics.
         /// </summary>
         [NotNull]
         public DirectionListCesiumWriter DirectionsWriter
@@ -384,7 +384,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>directions</c> property. The <c>directions</c> property defines the list of directions defining the custom sensor. This value must be specified in order for the client to display graphics.
+        /// Opens and returns the writer for the <c>directions</c> property. The <c>directions</c> property defines the list of directions defining the boundary of the sensor volume. This value must be specified in order for the client to display graphics.
         /// </summary>
         [NotNull]
         public DirectionListCesiumWriter OpenDirectionsProperty()
@@ -394,7 +394,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>directions</c> property as a <c>spherical</c> value. The <c>directions</c> property specifies the list of directions defining the custom sensor. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>directions</c> property as a <c>spherical</c> value. The <c>directions</c> property specifies the list of directions defining the boundary of the sensor volume. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="values">The values.</param>
         public void WriteDirectionsProperty(IEnumerable<Spherical> values)
@@ -406,7 +406,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>directions</c> property as a <c>unitSpherical</c> value. The <c>directions</c> property specifies the list of directions defining the custom sensor. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>directions</c> property as a <c>unitSpherical</c> value. The <c>directions</c> property specifies the list of directions defining the boundary of the sensor volume. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="values">The values.</param>
         public void WriteDirectionsPropertyUnitSpherical(IEnumerable<UnitSpherical> values)
@@ -418,7 +418,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>directions</c> property as a <c>cartesian</c> value. The <c>directions</c> property specifies the list of directions defining the custom sensor. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>directions</c> property as a <c>cartesian</c> value. The <c>directions</c> property specifies the list of directions defining the boundary of the sensor volume. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="values">The values.</param>
         public void WriteDirectionsPropertyCartesian(IEnumerable<Cartesian> values)
@@ -430,7 +430,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>directions</c> property as a <c>unitCartesian</c> value. The <c>directions</c> property specifies the list of directions defining the custom sensor. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>directions</c> property as a <c>unitCartesian</c> value. The <c>directions</c> property specifies the list of directions defining the boundary of the sensor volume. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="values">The values.</param>
         public void WriteDirectionsPropertyUnitCartesian(IEnumerable<UnitCartesian> values)
@@ -442,7 +442,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>minimumRadius</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>minimumRadius</c> property defines the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+        /// Gets the writer for the <c>minimumRadius</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>minimumRadius</c> property defines the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter MinimumRadiusWriter
@@ -451,7 +451,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>minimumRadius</c> property. The <c>minimumRadius</c> property defines the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+        /// Opens and returns the writer for the <c>minimumRadius</c> property. The <c>minimumRadius</c> property defines the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter OpenMinimumRadiusProperty()
@@ -461,7 +461,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>minimumRadius</c> property as a <c>number</c> value. The <c>minimumRadius</c> property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>minimumRadius</c> property as a <c>number</c> value. The <c>minimumRadius</c> property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteMinimumRadiusProperty(double value)
@@ -473,7 +473,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>minimumRadius</c> property as a <c>number</c> value. The <c>minimumRadius</c> property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>minimumRadius</c> property as a <c>number</c> value. The <c>minimumRadius</c> property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -486,7 +486,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>minimumRadius</c> property as a <c>number</c> value. The <c>minimumRadius</c> property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>minimumRadius</c> property as a <c>number</c> value. The <c>minimumRadius</c> property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The value corresponding to each date.</param>
@@ -501,7 +501,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>minimumRadius</c> property as a <c>reference</c> value. The <c>minimumRadius</c> property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>minimumRadius</c> property as a <c>reference</c> value. The <c>minimumRadius</c> property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteMinimumRadiusPropertyReference(Reference value)
@@ -513,7 +513,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>minimumRadius</c> property as a <c>reference</c> value. The <c>minimumRadius</c> property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>minimumRadius</c> property as a <c>reference</c> value. The <c>minimumRadius</c> property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteMinimumRadiusPropertyReference(string value)
@@ -525,7 +525,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>minimumRadius</c> property as a <c>reference</c> value. The <c>minimumRadius</c> property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>minimumRadius</c> property as a <c>reference</c> value. The <c>minimumRadius</c> property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -538,7 +538,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>minimumRadius</c> property as a <c>reference</c> value. The <c>minimumRadius</c> property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>minimumRadius</c> property as a <c>reference</c> value. The <c>minimumRadius</c> property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -551,7 +551,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>maximumRadius</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>maximumRadius</c> property defines the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+        /// Gets the writer for the <c>maximumRadius</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>maximumRadius</c> property defines the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter MaximumRadiusWriter
@@ -560,7 +560,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>maximumRadius</c> property. The <c>maximumRadius</c> property defines the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+        /// Opens and returns the writer for the <c>maximumRadius</c> property. The <c>maximumRadius</c> property defines the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter OpenMaximumRadiusProperty()
@@ -570,7 +570,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>maximumRadius</c> property as a <c>number</c> value. The <c>maximumRadius</c> property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>maximumRadius</c> property as a <c>number</c> value. The <c>maximumRadius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteMaximumRadiusProperty(double value)
@@ -582,7 +582,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>maximumRadius</c> property as a <c>number</c> value. The <c>maximumRadius</c> property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>maximumRadius</c> property as a <c>number</c> value. The <c>maximumRadius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -595,7 +595,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>maximumRadius</c> property as a <c>number</c> value. The <c>maximumRadius</c> property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>maximumRadius</c> property as a <c>number</c> value. The <c>maximumRadius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The value corresponding to each date.</param>
@@ -610,7 +610,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>maximumRadius</c> property as a <c>reference</c> value. The <c>maximumRadius</c> property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>maximumRadius</c> property as a <c>reference</c> value. The <c>maximumRadius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteMaximumRadiusPropertyReference(Reference value)
@@ -622,7 +622,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>maximumRadius</c> property as a <c>reference</c> value. The <c>maximumRadius</c> property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>maximumRadius</c> property as a <c>reference</c> value. The <c>maximumRadius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteMaximumRadiusPropertyReference(string value)
@@ -634,7 +634,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>maximumRadius</c> property as a <c>reference</c> value. The <c>maximumRadius</c> property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>maximumRadius</c> property as a <c>reference</c> value. The <c>maximumRadius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -647,7 +647,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>maximumRadius</c> property as a <c>reference</c> value. The <c>maximumRadius</c> property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>maximumRadius</c> property as a <c>reference</c> value. The <c>maximumRadius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -660,7 +660,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>radius</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>radius</c> property defines the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+        /// Gets the writer for the <c>radius</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>radius</c> property defines the maximum radial extent of the sensor volume, in meters from its origin. Prefer <c>maximumRadius</c> instead. If not specified, the default value is Infinity.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter RadiusWriter
@@ -669,7 +669,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>radius</c> property. The <c>radius</c> property defines the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+        /// Opens and returns the writer for the <c>radius</c> property. The <c>radius</c> property defines the maximum radial extent of the sensor volume, in meters from its origin. Prefer <c>maximumRadius</c> instead. If not specified, the default value is Infinity.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter OpenRadiusProperty()
@@ -679,7 +679,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>radius</c> property as a <c>number</c> value. The <c>radius</c> property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>radius</c> property as a <c>number</c> value. The <c>radius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer <c>maximumRadius</c> instead. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteRadiusProperty(double value)
@@ -691,7 +691,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>radius</c> property as a <c>number</c> value. The <c>radius</c> property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>radius</c> property as a <c>number</c> value. The <c>radius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer <c>maximumRadius</c> instead. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -704,7 +704,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>radius</c> property as a <c>number</c> value. The <c>radius</c> property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>radius</c> property as a <c>number</c> value. The <c>radius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer <c>maximumRadius</c> instead. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The value corresponding to each date.</param>
@@ -719,7 +719,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>radius</c> property as a <c>reference</c> value. The <c>radius</c> property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>radius</c> property as a <c>reference</c> value. The <c>radius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer <c>maximumRadius</c> instead. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteRadiusPropertyReference(Reference value)
@@ -731,7 +731,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>radius</c> property as a <c>reference</c> value. The <c>radius</c> property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>radius</c> property as a <c>reference</c> value. The <c>radius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer <c>maximumRadius</c> instead. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteRadiusPropertyReference(string value)
@@ -743,7 +743,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>radius</c> property as a <c>reference</c> value. The <c>radius</c> property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>radius</c> property as a <c>reference</c> value. The <c>radius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer <c>maximumRadius</c> instead. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -756,7 +756,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>radius</c> property as a <c>reference</c> value. The <c>radius</c> property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+        /// Writes a value for the <c>radius</c> property as a <c>reference</c> value. The <c>radius</c> property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer <c>maximumRadius</c> instead. If not specified, the default value is Infinity.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -769,7 +769,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>showIntersection</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showIntersection</c> property defines whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is <see langword="true"/>.
+        /// Gets the writer for the <c>showIntersection</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showIntersection</c> property defines whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter ShowIntersectionWriter
@@ -778,7 +778,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>showIntersection</c> property. The <c>showIntersection</c> property defines whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is <see langword="true"/>.
+        /// Opens and returns the writer for the <c>showIntersection</c> property. The <c>showIntersection</c> property defines whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenShowIntersectionProperty()
@@ -788,7 +788,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showIntersection</c> property as a <c>boolean</c> value. The <c>showIntersection</c> property specifies whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showIntersection</c> property as a <c>boolean</c> value. The <c>showIntersection</c> property specifies whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteShowIntersectionProperty(bool value)
@@ -800,7 +800,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showIntersection</c> property as a <c>reference</c> value. The <c>showIntersection</c> property specifies whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showIntersection</c> property as a <c>reference</c> value. The <c>showIntersection</c> property specifies whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowIntersectionPropertyReference(Reference value)
@@ -812,7 +812,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showIntersection</c> property as a <c>reference</c> value. The <c>showIntersection</c> property specifies whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showIntersection</c> property as a <c>reference</c> value. The <c>showIntersection</c> property specifies whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowIntersectionPropertyReference(string value)
@@ -824,7 +824,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showIntersection</c> property as a <c>reference</c> value. The <c>showIntersection</c> property specifies whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showIntersection</c> property as a <c>reference</c> value. The <c>showIntersection</c> property specifies whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -837,7 +837,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showIntersection</c> property as a <c>reference</c> value. The <c>showIntersection</c> property specifies whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showIntersection</c> property as a <c>reference</c> value. The <c>showIntersection</c> property specifies whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -850,7 +850,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>intersectionColor</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>intersectionColor</c> property defines the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Gets the writer for the <c>intersectionColor</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>intersectionColor</c> property defines the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         [NotNull]
         public ColorCesiumWriter IntersectionColorWriter
@@ -859,7 +859,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>intersectionColor</c> property. The <c>intersectionColor</c> property defines the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Opens and returns the writer for the <c>intersectionColor</c> property. The <c>intersectionColor</c> property defines the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         [NotNull]
         public ColorCesiumWriter OpenIntersectionColorProperty()
@@ -869,7 +869,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgba</c> value. The <c>intersectionColor</c> property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgba</c> value. The <c>intersectionColor</c> property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         /// <param name="color">The color.</param>
         public void WriteIntersectionColorProperty(Color color)
@@ -881,7 +881,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgba</c> value. The <c>intersectionColor</c> property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgba</c> value. The <c>intersectionColor</c> property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         /// <param name="red">The red component in the range 0 to 255.</param>
         /// <param name="green">The green component in the range 0 to 255.</param>
@@ -896,7 +896,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgba</c> value. The <c>intersectionColor</c> property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgba</c> value. The <c>intersectionColor</c> property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -909,7 +909,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgba</c> value. The <c>intersectionColor</c> property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgba</c> value. The <c>intersectionColor</c> property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="colors">The color corresponding to each date.</param>
@@ -924,7 +924,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgbaf</c> value. The <c>intersectionColor</c> property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgbaf</c> value. The <c>intersectionColor</c> property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         /// <param name="color">The color.</param>
         public void WriteIntersectionColorPropertyRgbaf(Color color)
@@ -936,7 +936,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgbaf</c> value. The <c>intersectionColor</c> property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgbaf</c> value. The <c>intersectionColor</c> property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         /// <param name="red">The red component in the range 0 to 1.0.</param>
         /// <param name="green">The green component in the range 0 to 1.0.</param>
@@ -951,7 +951,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgbaf</c> value. The <c>intersectionColor</c> property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgbaf</c> value. The <c>intersectionColor</c> property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -964,7 +964,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgbaf</c> value. The <c>intersectionColor</c> property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Writes a value for the <c>intersectionColor</c> property as a <c>rgbaf</c> value. The <c>intersectionColor</c> property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="colors">The color corresponding to each date.</param>
@@ -979,7 +979,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionColor</c> property as a <c>reference</c> value. The <c>intersectionColor</c> property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Writes a value for the <c>intersectionColor</c> property as a <c>reference</c> value. The <c>intersectionColor</c> property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteIntersectionColorPropertyReference(Reference value)
@@ -991,7 +991,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionColor</c> property as a <c>reference</c> value. The <c>intersectionColor</c> property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Writes a value for the <c>intersectionColor</c> property as a <c>reference</c> value. The <c>intersectionColor</c> property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteIntersectionColorPropertyReference(string value)
@@ -1003,7 +1003,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionColor</c> property as a <c>reference</c> value. The <c>intersectionColor</c> property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Writes a value for the <c>intersectionColor</c> property as a <c>reference</c> value. The <c>intersectionColor</c> property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -1016,7 +1016,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionColor</c> property as a <c>reference</c> value. The <c>intersectionColor</c> property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+        /// Writes a value for the <c>intersectionColor</c> property as a <c>reference</c> value. The <c>intersectionColor</c> property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -1029,7 +1029,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>intersectionWidth</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>intersectionWidth</c> property defines the width of the intersection in pixels. If not specified, the default value is 1.0.
+        /// Gets the writer for the <c>intersectionWidth</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>intersectionWidth</c> property defines the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter IntersectionWidthWriter
@@ -1038,7 +1038,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>intersectionWidth</c> property. The <c>intersectionWidth</c> property defines the width of the intersection in pixels. If not specified, the default value is 1.0.
+        /// Opens and returns the writer for the <c>intersectionWidth</c> property. The <c>intersectionWidth</c> property defines the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter OpenIntersectionWidthProperty()
@@ -1048,7 +1048,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionWidth</c> property as a <c>number</c> value. The <c>intersectionWidth</c> property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>intersectionWidth</c> property as a <c>number</c> value. The <c>intersectionWidth</c> property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteIntersectionWidthProperty(double value)
@@ -1060,7 +1060,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionWidth</c> property as a <c>number</c> value. The <c>intersectionWidth</c> property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>intersectionWidth</c> property as a <c>number</c> value. The <c>intersectionWidth</c> property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -1073,7 +1073,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionWidth</c> property as a <c>number</c> value. The <c>intersectionWidth</c> property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>intersectionWidth</c> property as a <c>number</c> value. The <c>intersectionWidth</c> property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The value corresponding to each date.</param>
@@ -1088,7 +1088,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionWidth</c> property as a <c>reference</c> value. The <c>intersectionWidth</c> property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>intersectionWidth</c> property as a <c>reference</c> value. The <c>intersectionWidth</c> property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteIntersectionWidthPropertyReference(Reference value)
@@ -1100,7 +1100,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionWidth</c> property as a <c>reference</c> value. The <c>intersectionWidth</c> property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>intersectionWidth</c> property as a <c>reference</c> value. The <c>intersectionWidth</c> property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteIntersectionWidthPropertyReference(string value)
@@ -1112,7 +1112,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionWidth</c> property as a <c>reference</c> value. The <c>intersectionWidth</c> property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>intersectionWidth</c> property as a <c>reference</c> value. The <c>intersectionWidth</c> property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -1125,7 +1125,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>intersectionWidth</c> property as a <c>reference</c> value. The <c>intersectionWidth</c> property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>intersectionWidth</c> property as a <c>reference</c> value. The <c>intersectionWidth</c> property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -1138,7 +1138,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>showLateralSurfaces</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showLateralSurfaces</c> property defines whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is <see langword="true"/>.
+        /// Gets the writer for the <c>showLateralSurfaces</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showLateralSurfaces</c> property defines whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter ShowLateralSurfacesWriter
@@ -1147,7 +1147,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>showLateralSurfaces</c> property. The <c>showLateralSurfaces</c> property defines whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is <see langword="true"/>.
+        /// Opens and returns the writer for the <c>showLateralSurfaces</c> property. The <c>showLateralSurfaces</c> property defines whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenShowLateralSurfacesProperty()
@@ -1157,7 +1157,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showLateralSurfaces</c> property as a <c>boolean</c> value. The <c>showLateralSurfaces</c> property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showLateralSurfaces</c> property as a <c>boolean</c> value. The <c>showLateralSurfaces</c> property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteShowLateralSurfacesProperty(bool value)
@@ -1169,7 +1169,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showLateralSurfaces</c> property as a <c>reference</c> value. The <c>showLateralSurfaces</c> property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showLateralSurfaces</c> property as a <c>reference</c> value. The <c>showLateralSurfaces</c> property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowLateralSurfacesPropertyReference(Reference value)
@@ -1181,7 +1181,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showLateralSurfaces</c> property as a <c>reference</c> value. The <c>showLateralSurfaces</c> property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showLateralSurfaces</c> property as a <c>reference</c> value. The <c>showLateralSurfaces</c> property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowLateralSurfacesPropertyReference(string value)
@@ -1193,7 +1193,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showLateralSurfaces</c> property as a <c>reference</c> value. The <c>showLateralSurfaces</c> property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showLateralSurfaces</c> property as a <c>reference</c> value. The <c>showLateralSurfaces</c> property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -1206,7 +1206,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showLateralSurfaces</c> property as a <c>reference</c> value. The <c>showLateralSurfaces</c> property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showLateralSurfaces</c> property as a <c>reference</c> value. The <c>showLateralSurfaces</c> property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -1219,7 +1219,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>lateralSurfaceMaterial</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>lateralSurfaceMaterial</c> property defines the material to use for the sensor's lateral surface, i.e., the outer sides of the sensor. If not specified, the default value is solid white.
+        /// Gets the writer for the <c>lateralSurfaceMaterial</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>lateralSurfaceMaterial</c> property defines the appearance of the sensor volume's lateral surfaces, i.e., its outer sides. If not specified, the default value is solid white.
         /// </summary>
         [NotNull]
         public MaterialCesiumWriter LateralSurfaceMaterialWriter
@@ -1228,7 +1228,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>lateralSurfaceMaterial</c> property. The <c>lateralSurfaceMaterial</c> property defines the material to use for the sensor's lateral surface, i.e., the outer sides of the sensor. If not specified, the default value is solid white.
+        /// Opens and returns the writer for the <c>lateralSurfaceMaterial</c> property. The <c>lateralSurfaceMaterial</c> property defines the appearance of the sensor volume's lateral surfaces, i.e., its outer sides. If not specified, the default value is solid white.
         /// </summary>
         [NotNull]
         public MaterialCesiumWriter OpenLateralSurfaceMaterialProperty()
@@ -1238,7 +1238,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>showEllipsoidSurfaces</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showEllipsoidSurfaces</c> property defines whether or not ellipsoid surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Gets the writer for the <c>showEllipsoidSurfaces</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showEllipsoidSurfaces</c> property defines whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter ShowEllipsoidSurfacesWriter
@@ -1247,7 +1247,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>showEllipsoidSurfaces</c> property. The <c>showEllipsoidSurfaces</c> property defines whether or not ellipsoid surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Opens and returns the writer for the <c>showEllipsoidSurfaces</c> property. The <c>showEllipsoidSurfaces</c> property defines whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenShowEllipsoidSurfacesProperty()
@@ -1257,7 +1257,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEllipsoidSurfaces</c> property as a <c>boolean</c> value. The <c>showEllipsoidSurfaces</c> property specifies whether or not ellipsoid surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showEllipsoidSurfaces</c> property as a <c>boolean</c> value. The <c>showEllipsoidSurfaces</c> property specifies whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteShowEllipsoidSurfacesProperty(bool value)
@@ -1269,7 +1269,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEllipsoidSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidSurfaces</c> property specifies whether or not ellipsoid surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showEllipsoidSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidSurfaces</c> property specifies whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowEllipsoidSurfacesPropertyReference(Reference value)
@@ -1281,7 +1281,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEllipsoidSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidSurfaces</c> property specifies whether or not ellipsoid surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showEllipsoidSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidSurfaces</c> property specifies whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowEllipsoidSurfacesPropertyReference(string value)
@@ -1293,7 +1293,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEllipsoidSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidSurfaces</c> property specifies whether or not ellipsoid surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showEllipsoidSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidSurfaces</c> property specifies whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -1306,7 +1306,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEllipsoidSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidSurfaces</c> property specifies whether or not ellipsoid surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showEllipsoidSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidSurfaces</c> property specifies whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -1319,7 +1319,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>ellipsoidSurfaceMaterial</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>ellipsoidSurfaceMaterial</c> property defines the material to use for the sensor's ellipsoid surfaces. If not specified, the default value is solid white.
+        /// Gets the writer for the <c>ellipsoidSurfaceMaterial</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>ellipsoidSurfaceMaterial</c> property defines the appearance of the surface where the sensor volume intersects the ellipsoid. If not specified, the default value is solid white.
         /// </summary>
         [NotNull]
         public MaterialCesiumWriter EllipsoidSurfaceMaterialWriter
@@ -1328,7 +1328,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>ellipsoidSurfaceMaterial</c> property. The <c>ellipsoidSurfaceMaterial</c> property defines the material to use for the sensor's ellipsoid surfaces. If not specified, the default value is solid white.
+        /// Opens and returns the writer for the <c>ellipsoidSurfaceMaterial</c> property. The <c>ellipsoidSurfaceMaterial</c> property defines the appearance of the surface where the sensor volume intersects the ellipsoid. If not specified, the default value is solid white.
         /// </summary>
         [NotNull]
         public MaterialCesiumWriter OpenEllipsoidSurfaceMaterialProperty()
@@ -1338,7 +1338,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>showEllipsoidHorizonSurfaces</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showEllipsoidHorizonSurfaces</c> property defines whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Gets the writer for the <c>showEllipsoidHorizonSurfaces</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showEllipsoidHorizonSurfaces</c> property defines whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter ShowEllipsoidHorizonSurfacesWriter
@@ -1347,7 +1347,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>showEllipsoidHorizonSurfaces</c> property. The <c>showEllipsoidHorizonSurfaces</c> property defines whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Opens and returns the writer for the <c>showEllipsoidHorizonSurfaces</c> property. The <c>showEllipsoidHorizonSurfaces</c> property defines whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenShowEllipsoidHorizonSurfacesProperty()
@@ -1357,7 +1357,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEllipsoidHorizonSurfaces</c> property as a <c>boolean</c> value. The <c>showEllipsoidHorizonSurfaces</c> property specifies whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showEllipsoidHorizonSurfaces</c> property as a <c>boolean</c> value. The <c>showEllipsoidHorizonSurfaces</c> property specifies whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteShowEllipsoidHorizonSurfacesProperty(bool value)
@@ -1369,7 +1369,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEllipsoidHorizonSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidHorizonSurfaces</c> property specifies whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showEllipsoidHorizonSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidHorizonSurfaces</c> property specifies whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowEllipsoidHorizonSurfacesPropertyReference(Reference value)
@@ -1381,7 +1381,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEllipsoidHorizonSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidHorizonSurfaces</c> property specifies whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showEllipsoidHorizonSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidHorizonSurfaces</c> property specifies whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowEllipsoidHorizonSurfacesPropertyReference(string value)
@@ -1393,7 +1393,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEllipsoidHorizonSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidHorizonSurfaces</c> property specifies whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showEllipsoidHorizonSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidHorizonSurfaces</c> property specifies whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -1406,7 +1406,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEllipsoidHorizonSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidHorizonSurfaces</c> property specifies whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>showEllipsoidHorizonSurfaces</c> property as a <c>reference</c> value. The <c>showEllipsoidHorizonSurfaces</c> property specifies whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -1419,7 +1419,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>ellipsoidHorizonSurfaceMaterial</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>ellipsoidHorizonSurfaceMaterial</c> property defines the material to use for the sensor's ellipsoid horizon surfaces. If not specified, the default value is solid white.
+        /// Gets the writer for the <c>ellipsoidHorizonSurfaceMaterial</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>ellipsoidHorizonSurfaceMaterial</c> property defines the appearance of the surfaces formed where the sensor volume meets the ellipsoid horizon. If not specified, the default value is solid white.
         /// </summary>
         [NotNull]
         public MaterialCesiumWriter EllipsoidHorizonSurfaceMaterialWriter
@@ -1428,7 +1428,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>ellipsoidHorizonSurfaceMaterial</c> property. The <c>ellipsoidHorizonSurfaceMaterial</c> property defines the material to use for the sensor's ellipsoid horizon surfaces. If not specified, the default value is solid white.
+        /// Opens and returns the writer for the <c>ellipsoidHorizonSurfaceMaterial</c> property. The <c>ellipsoidHorizonSurfaceMaterial</c> property defines the appearance of the surfaces formed where the sensor volume meets the ellipsoid horizon. If not specified, the default value is solid white.
         /// </summary>
         [NotNull]
         public MaterialCesiumWriter OpenEllipsoidHorizonSurfaceMaterialProperty()
@@ -1519,7 +1519,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>domeSurfaceMaterial</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>domeSurfaceMaterial</c> property defines the material to use for the sensor's dome surfaces. If not specified, the default value is solid white.
+        /// Gets the writer for the <c>domeSurfaceMaterial</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>domeSurfaceMaterial</c> property defines the appearance of the sensor volume's dome surfaces. If not specified, the default value is solid white.
         /// </summary>
         [NotNull]
         public MaterialCesiumWriter DomeSurfaceMaterialWriter
@@ -1528,7 +1528,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>domeSurfaceMaterial</c> property. The <c>domeSurfaceMaterial</c> property defines the material to use for the sensor's dome surfaces. If not specified, the default value is solid white.
+        /// Opens and returns the writer for the <c>domeSurfaceMaterial</c> property. The <c>domeSurfaceMaterial</c> property defines the appearance of the sensor volume's dome surfaces. If not specified, the default value is solid white.
         /// </summary>
         [NotNull]
         public MaterialCesiumWriter OpenDomeSurfaceMaterialProperty()
@@ -1538,7 +1538,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>portionToDisplay</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>portionToDisplay</c> property defines what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+        /// Gets the writer for the <c>portionToDisplay</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>portionToDisplay</c> property defines the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
         /// </summary>
         [NotNull]
         public SensorVolumePortionToDisplayCesiumWriter PortionToDisplayWriter
@@ -1547,7 +1547,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>portionToDisplay</c> property. The <c>portionToDisplay</c> property defines what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+        /// Opens and returns the writer for the <c>portionToDisplay</c> property. The <c>portionToDisplay</c> property defines the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
         /// </summary>
         [NotNull]
         public SensorVolumePortionToDisplayCesiumWriter OpenPortionToDisplayProperty()
@@ -1557,7 +1557,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>portionToDisplay</c> property as a <c>portionToDisplay</c> value. The <c>portionToDisplay</c> property specifies what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+        /// Writes a value for the <c>portionToDisplay</c> property as a <c>portionToDisplay</c> value. The <c>portionToDisplay</c> property specifies the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
         /// </summary>
         /// <param name="value">The portion of the sensor to display.</param>
         public void WritePortionToDisplayProperty(CesiumSensorVolumePortionToDisplay value)
@@ -1569,7 +1569,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>portionToDisplay</c> property as a <c>reference</c> value. The <c>portionToDisplay</c> property specifies what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+        /// Writes a value for the <c>portionToDisplay</c> property as a <c>reference</c> value. The <c>portionToDisplay</c> property specifies the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WritePortionToDisplayPropertyReference(Reference value)
@@ -1581,7 +1581,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>portionToDisplay</c> property as a <c>reference</c> value. The <c>portionToDisplay</c> property specifies what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+        /// Writes a value for the <c>portionToDisplay</c> property as a <c>reference</c> value. The <c>portionToDisplay</c> property specifies the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WritePortionToDisplayPropertyReference(string value)
@@ -1593,7 +1593,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>portionToDisplay</c> property as a <c>reference</c> value. The <c>portionToDisplay</c> property specifies what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+        /// Writes a value for the <c>portionToDisplay</c> property as a <c>reference</c> value. The <c>portionToDisplay</c> property specifies the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -1606,7 +1606,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>portionToDisplay</c> property as a <c>reference</c> value. The <c>portionToDisplay</c> property specifies what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+        /// Writes a value for the <c>portionToDisplay</c> property as a <c>reference</c> value. The <c>portionToDisplay</c> property specifies the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -1619,7 +1619,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>environmentConstraint</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>environmentConstraint</c> property defines whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is <see langword="false"/>.
+        /// Gets the writer for the <c>environmentConstraint</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>environmentConstraint</c> property defines whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter EnvironmentConstraintWriter
@@ -1628,7 +1628,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>environmentConstraint</c> property. The <c>environmentConstraint</c> property defines whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is <see langword="false"/>.
+        /// Opens and returns the writer for the <c>environmentConstraint</c> property. The <c>environmentConstraint</c> property defines whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenEnvironmentConstraintProperty()
@@ -1638,7 +1638,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentConstraint</c> property as a <c>boolean</c> value. The <c>environmentConstraint</c> property specifies whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>environmentConstraint</c> property as a <c>boolean</c> value. The <c>environmentConstraint</c> property specifies whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteEnvironmentConstraintProperty(bool value)
@@ -1650,7 +1650,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentConstraint</c> property as a <c>reference</c> value. The <c>environmentConstraint</c> property specifies whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>environmentConstraint</c> property as a <c>reference</c> value. The <c>environmentConstraint</c> property specifies whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteEnvironmentConstraintPropertyReference(Reference value)
@@ -1662,7 +1662,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentConstraint</c> property as a <c>reference</c> value. The <c>environmentConstraint</c> property specifies whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>environmentConstraint</c> property as a <c>reference</c> value. The <c>environmentConstraint</c> property specifies whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteEnvironmentConstraintPropertyReference(string value)
@@ -1674,7 +1674,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentConstraint</c> property as a <c>reference</c> value. The <c>environmentConstraint</c> property specifies whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>environmentConstraint</c> property as a <c>reference</c> value. The <c>environmentConstraint</c> property specifies whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -1687,7 +1687,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentConstraint</c> property as a <c>reference</c> value. The <c>environmentConstraint</c> property specifies whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>environmentConstraint</c> property as a <c>reference</c> value. The <c>environmentConstraint</c> property specifies whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -1700,7 +1700,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>showEnvironmentOcclusion</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showEnvironmentOcclusion</c> property defines whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is <see langword="false"/>.
+        /// Gets the writer for the <c>showEnvironmentOcclusion</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showEnvironmentOcclusion</c> property defines whether or not the portion of the sensor volume occluded by the environment will be drawn with <c>environmentOcclusionMaterial</c>. Requires <c>environmentConstraint</c> to be true. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter ShowEnvironmentOcclusionWriter
@@ -1709,7 +1709,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>showEnvironmentOcclusion</c> property. The <c>showEnvironmentOcclusion</c> property defines whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is <see langword="false"/>.
+        /// Opens and returns the writer for the <c>showEnvironmentOcclusion</c> property. The <c>showEnvironmentOcclusion</c> property defines whether or not the portion of the sensor volume occluded by the environment will be drawn with <c>environmentOcclusionMaterial</c>. Requires <c>environmentConstraint</c> to be true. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenShowEnvironmentOcclusionProperty()
@@ -1719,7 +1719,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEnvironmentOcclusion</c> property as a <c>boolean</c> value. The <c>showEnvironmentOcclusion</c> property specifies whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showEnvironmentOcclusion</c> property as a <c>boolean</c> value. The <c>showEnvironmentOcclusion</c> property specifies whether or not the portion of the sensor volume occluded by the environment will be drawn with <c>environmentOcclusionMaterial</c>. Requires <c>environmentConstraint</c> to be true. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteShowEnvironmentOcclusionProperty(bool value)
@@ -1731,7 +1731,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEnvironmentOcclusion</c> property as a <c>reference</c> value. The <c>showEnvironmentOcclusion</c> property specifies whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showEnvironmentOcclusion</c> property as a <c>reference</c> value. The <c>showEnvironmentOcclusion</c> property specifies whether or not the portion of the sensor volume occluded by the environment will be drawn with <c>environmentOcclusionMaterial</c>. Requires <c>environmentConstraint</c> to be true. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowEnvironmentOcclusionPropertyReference(Reference value)
@@ -1743,7 +1743,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEnvironmentOcclusion</c> property as a <c>reference</c> value. The <c>showEnvironmentOcclusion</c> property specifies whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showEnvironmentOcclusion</c> property as a <c>reference</c> value. The <c>showEnvironmentOcclusion</c> property specifies whether or not the portion of the sensor volume occluded by the environment will be drawn with <c>environmentOcclusionMaterial</c>. Requires <c>environmentConstraint</c> to be true. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowEnvironmentOcclusionPropertyReference(string value)
@@ -1755,7 +1755,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEnvironmentOcclusion</c> property as a <c>reference</c> value. The <c>showEnvironmentOcclusion</c> property specifies whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showEnvironmentOcclusion</c> property as a <c>reference</c> value. The <c>showEnvironmentOcclusion</c> property specifies whether or not the portion of the sensor volume occluded by the environment will be drawn with <c>environmentOcclusionMaterial</c>. Requires <c>environmentConstraint</c> to be true. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -1768,7 +1768,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEnvironmentOcclusion</c> property as a <c>reference</c> value. The <c>showEnvironmentOcclusion</c> property specifies whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showEnvironmentOcclusion</c> property as a <c>reference</c> value. The <c>showEnvironmentOcclusion</c> property specifies whether or not the portion of the sensor volume occluded by the environment will be drawn with <c>environmentOcclusionMaterial</c>. Requires <c>environmentConstraint</c> to be true. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -1781,7 +1781,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>environmentOcclusionMaterial</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>environmentOcclusionMaterial</c> property defines the material to use for the portion of the sensor occluded by the environment. If not specified, the default value is solid white.
+        /// Gets the writer for the <c>environmentOcclusionMaterial</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>environmentOcclusionMaterial</c> property defines the appearance of the portion of the sensor volume occluded by the environment. If not specified, the default value is solid white.
         /// </summary>
         [NotNull]
         public MaterialCesiumWriter EnvironmentOcclusionMaterialWriter
@@ -1790,7 +1790,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>environmentOcclusionMaterial</c> property. The <c>environmentOcclusionMaterial</c> property defines the material to use for the portion of the sensor occluded by the environment. If not specified, the default value is solid white.
+        /// Opens and returns the writer for the <c>environmentOcclusionMaterial</c> property. The <c>environmentOcclusionMaterial</c> property defines the appearance of the portion of the sensor volume occluded by the environment. If not specified, the default value is solid white.
         /// </summary>
         [NotNull]
         public MaterialCesiumWriter OpenEnvironmentOcclusionMaterialProperty()
@@ -1800,7 +1800,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>showEnvironmentIntersection</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showEnvironmentIntersection</c> property defines whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Gets the writer for the <c>showEnvironmentIntersection</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showEnvironmentIntersection</c> property defines whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter ShowEnvironmentIntersectionWriter
@@ -1809,7 +1809,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>showEnvironmentIntersection</c> property. The <c>showEnvironmentIntersection</c> property defines whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Opens and returns the writer for the <c>showEnvironmentIntersection</c> property. The <c>showEnvironmentIntersection</c> property defines whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenShowEnvironmentIntersectionProperty()
@@ -1819,7 +1819,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEnvironmentIntersection</c> property as a <c>boolean</c> value. The <c>showEnvironmentIntersection</c> property specifies whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showEnvironmentIntersection</c> property as a <c>boolean</c> value. The <c>showEnvironmentIntersection</c> property specifies whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteShowEnvironmentIntersectionProperty(bool value)
@@ -1831,7 +1831,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEnvironmentIntersection</c> property as a <c>reference</c> value. The <c>showEnvironmentIntersection</c> property specifies whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showEnvironmentIntersection</c> property as a <c>reference</c> value. The <c>showEnvironmentIntersection</c> property specifies whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowEnvironmentIntersectionPropertyReference(Reference value)
@@ -1843,7 +1843,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEnvironmentIntersection</c> property as a <c>reference</c> value. The <c>showEnvironmentIntersection</c> property specifies whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showEnvironmentIntersection</c> property as a <c>reference</c> value. The <c>showEnvironmentIntersection</c> property specifies whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowEnvironmentIntersectionPropertyReference(string value)
@@ -1855,7 +1855,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEnvironmentIntersection</c> property as a <c>reference</c> value. The <c>showEnvironmentIntersection</c> property specifies whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showEnvironmentIntersection</c> property as a <c>reference</c> value. The <c>showEnvironmentIntersection</c> property specifies whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -1868,7 +1868,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showEnvironmentIntersection</c> property as a <c>reference</c> value. The <c>showEnvironmentIntersection</c> property specifies whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showEnvironmentIntersection</c> property as a <c>reference</c> value. The <c>showEnvironmentIntersection</c> property specifies whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -1881,7 +1881,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>environmentIntersectionColor</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>environmentIntersectionColor</c> property defines the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Gets the writer for the <c>environmentIntersectionColor</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>environmentIntersectionColor</c> property defines the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         [NotNull]
         public ColorCesiumWriter EnvironmentIntersectionColorWriter
@@ -1890,7 +1890,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>environmentIntersectionColor</c> property. The <c>environmentIntersectionColor</c> property defines the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Opens and returns the writer for the <c>environmentIntersectionColor</c> property. The <c>environmentIntersectionColor</c> property defines the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         [NotNull]
         public ColorCesiumWriter OpenEnvironmentIntersectionColorProperty()
@@ -1900,7 +1900,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgba</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgba</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         /// <param name="color">The color.</param>
         public void WriteEnvironmentIntersectionColorProperty(Color color)
@@ -1912,7 +1912,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgba</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgba</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         /// <param name="red">The red component in the range 0 to 255.</param>
         /// <param name="green">The green component in the range 0 to 255.</param>
@@ -1927,7 +1927,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgba</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgba</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -1940,7 +1940,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgba</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgba</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="colors">The color corresponding to each date.</param>
@@ -1955,7 +1955,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgbaf</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgbaf</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         /// <param name="color">The color.</param>
         public void WriteEnvironmentIntersectionColorPropertyRgbaf(Color color)
@@ -1967,7 +1967,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgbaf</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgbaf</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         /// <param name="red">The red component in the range 0 to 1.0.</param>
         /// <param name="green">The green component in the range 0 to 1.0.</param>
@@ -1982,7 +1982,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgbaf</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgbaf</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -1995,7 +1995,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgbaf</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>rgbaf</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="colors">The color corresponding to each date.</param>
@@ -2010,7 +2010,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>reference</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>reference</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteEnvironmentIntersectionColorPropertyReference(Reference value)
@@ -2022,7 +2022,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>reference</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>reference</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteEnvironmentIntersectionColorPropertyReference(string value)
@@ -2034,7 +2034,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>reference</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>reference</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -2047,7 +2047,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>reference</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+        /// Writes a value for the <c>environmentIntersectionColor</c> property as a <c>reference</c> value. The <c>environmentIntersectionColor</c> property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -2060,7 +2060,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>environmentIntersectionWidth</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>environmentIntersectionWidth</c> property defines the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+        /// Gets the writer for the <c>environmentIntersectionWidth</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>environmentIntersectionWidth</c> property defines the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter EnvironmentIntersectionWidthWriter
@@ -2069,7 +2069,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>environmentIntersectionWidth</c> property. The <c>environmentIntersectionWidth</c> property defines the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+        /// Opens and returns the writer for the <c>environmentIntersectionWidth</c> property. The <c>environmentIntersectionWidth</c> property defines the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter OpenEnvironmentIntersectionWidthProperty()
@@ -2079,7 +2079,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>number</c> value. The <c>environmentIntersectionWidth</c> property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>number</c> value. The <c>environmentIntersectionWidth</c> property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteEnvironmentIntersectionWidthProperty(double value)
@@ -2091,7 +2091,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>number</c> value. The <c>environmentIntersectionWidth</c> property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>number</c> value. The <c>environmentIntersectionWidth</c> property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -2104,7 +2104,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>number</c> value. The <c>environmentIntersectionWidth</c> property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>number</c> value. The <c>environmentIntersectionWidth</c> property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The value corresponding to each date.</param>
@@ -2119,7 +2119,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>reference</c> value. The <c>environmentIntersectionWidth</c> property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>reference</c> value. The <c>environmentIntersectionWidth</c> property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteEnvironmentIntersectionWidthPropertyReference(Reference value)
@@ -2131,7 +2131,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>reference</c> value. The <c>environmentIntersectionWidth</c> property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>reference</c> value. The <c>environmentIntersectionWidth</c> property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteEnvironmentIntersectionWidthPropertyReference(string value)
@@ -2143,7 +2143,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>reference</c> value. The <c>environmentIntersectionWidth</c> property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>reference</c> value. The <c>environmentIntersectionWidth</c> property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -2156,7 +2156,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>reference</c> value. The <c>environmentIntersectionWidth</c> property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+        /// Writes a value for the <c>environmentIntersectionWidth</c> property as a <c>reference</c> value. The <c>environmentIntersectionWidth</c> property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -2169,7 +2169,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>showThroughEllipsoid</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showThroughEllipsoid</c> property defines whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
+        /// Gets the writer for the <c>showThroughEllipsoid</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showThroughEllipsoid</c> property defines whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter ShowThroughEllipsoidWriter
@@ -2178,7 +2178,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>showThroughEllipsoid</c> property. The <c>showThroughEllipsoid</c> property defines whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
+        /// Opens and returns the writer for the <c>showThroughEllipsoid</c> property. The <c>showThroughEllipsoid</c> property defines whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenShowThroughEllipsoidProperty()
@@ -2188,7 +2188,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showThroughEllipsoid</c> property as a <c>boolean</c> value. The <c>showThroughEllipsoid</c> property specifies whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showThroughEllipsoid</c> property as a <c>boolean</c> value. The <c>showThroughEllipsoid</c> property specifies whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteShowThroughEllipsoidProperty(bool value)
@@ -2200,7 +2200,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showThroughEllipsoid</c> property as a <c>reference</c> value. The <c>showThroughEllipsoid</c> property specifies whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showThroughEllipsoid</c> property as a <c>reference</c> value. The <c>showThroughEllipsoid</c> property specifies whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowThroughEllipsoidPropertyReference(Reference value)
@@ -2212,7 +2212,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showThroughEllipsoid</c> property as a <c>reference</c> value. The <c>showThroughEllipsoid</c> property specifies whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showThroughEllipsoid</c> property as a <c>reference</c> value. The <c>showThroughEllipsoid</c> property specifies whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowThroughEllipsoidPropertyReference(string value)
@@ -2224,7 +2224,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showThroughEllipsoid</c> property as a <c>reference</c> value. The <c>showThroughEllipsoid</c> property specifies whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showThroughEllipsoid</c> property as a <c>reference</c> value. The <c>showThroughEllipsoid</c> property specifies whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -2237,7 +2237,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showThroughEllipsoid</c> property as a <c>reference</c> value. The <c>showThroughEllipsoid</c> property specifies whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showThroughEllipsoid</c> property as a <c>reference</c> value. The <c>showThroughEllipsoid</c> property specifies whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -2250,7 +2250,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>showViewshed</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showViewshed</c> property defines whether or not the viewshed of the sensor will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Gets the writer for the <c>showViewshed</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showViewshed</c> property defines whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter ShowViewshedWriter
@@ -2259,7 +2259,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>showViewshed</c> property. The <c>showViewshed</c> property defines whether or not the viewshed of the sensor will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Opens and returns the writer for the <c>showViewshed</c> property. The <c>showViewshed</c> property defines whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenShowViewshedProperty()
@@ -2269,7 +2269,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showViewshed</c> property as a <c>boolean</c> value. The <c>showViewshed</c> property specifies whether or not the viewshed of the sensor will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showViewshed</c> property as a <c>boolean</c> value. The <c>showViewshed</c> property specifies whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteShowViewshedProperty(bool value)
@@ -2281,7 +2281,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showViewshed</c> property as a <c>reference</c> value. The <c>showViewshed</c> property specifies whether or not the viewshed of the sensor will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showViewshed</c> property as a <c>reference</c> value. The <c>showViewshed</c> property specifies whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowViewshedPropertyReference(Reference value)
@@ -2293,7 +2293,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showViewshed</c> property as a <c>reference</c> value. The <c>showViewshed</c> property specifies whether or not the viewshed of the sensor will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showViewshed</c> property as a <c>reference</c> value. The <c>showViewshed</c> property specifies whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowViewshedPropertyReference(string value)
@@ -2305,7 +2305,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showViewshed</c> property as a <c>reference</c> value. The <c>showViewshed</c> property specifies whether or not the viewshed of the sensor will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showViewshed</c> property as a <c>reference</c> value. The <c>showViewshed</c> property specifies whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -2318,7 +2318,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showViewshed</c> property as a <c>reference</c> value. The <c>showViewshed</c> property specifies whether or not the viewshed of the sensor will be drawn. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showViewshed</c> property as a <c>reference</c> value. The <c>showViewshed</c> property specifies whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -2331,7 +2331,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>viewshedVisibleColor</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>viewshedVisibleColor</c> property defines the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Gets the writer for the <c>viewshedVisibleColor</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>viewshedVisibleColor</c> property defines the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         [NotNull]
         public ColorCesiumWriter ViewshedVisibleColorWriter
@@ -2340,7 +2340,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>viewshedVisibleColor</c> property. The <c>viewshedVisibleColor</c> property defines the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Opens and returns the writer for the <c>viewshedVisibleColor</c> property. The <c>viewshedVisibleColor</c> property defines the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         [NotNull]
         public ColorCesiumWriter OpenViewshedVisibleColorProperty()
@@ -2350,7 +2350,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgba</c> value. The <c>viewshedVisibleColor</c> property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgba</c> value. The <c>viewshedVisibleColor</c> property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         /// <param name="color">The color.</param>
         public void WriteViewshedVisibleColorProperty(Color color)
@@ -2362,7 +2362,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgba</c> value. The <c>viewshedVisibleColor</c> property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgba</c> value. The <c>viewshedVisibleColor</c> property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         /// <param name="red">The red component in the range 0 to 255.</param>
         /// <param name="green">The green component in the range 0 to 255.</param>
@@ -2377,7 +2377,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgba</c> value. The <c>viewshedVisibleColor</c> property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgba</c> value. The <c>viewshedVisibleColor</c> property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -2390,7 +2390,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgba</c> value. The <c>viewshedVisibleColor</c> property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgba</c> value. The <c>viewshedVisibleColor</c> property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="colors">The color corresponding to each date.</param>
@@ -2405,7 +2405,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgbaf</c> value. The <c>viewshedVisibleColor</c> property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgbaf</c> value. The <c>viewshedVisibleColor</c> property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         /// <param name="color">The color.</param>
         public void WriteViewshedVisibleColorPropertyRgbaf(Color color)
@@ -2417,7 +2417,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgbaf</c> value. The <c>viewshedVisibleColor</c> property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgbaf</c> value. The <c>viewshedVisibleColor</c> property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         /// <param name="red">The red component in the range 0 to 1.0.</param>
         /// <param name="green">The green component in the range 0 to 1.0.</param>
@@ -2432,7 +2432,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgbaf</c> value. The <c>viewshedVisibleColor</c> property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgbaf</c> value. The <c>viewshedVisibleColor</c> property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -2445,7 +2445,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgbaf</c> value. The <c>viewshedVisibleColor</c> property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>rgbaf</c> value. The <c>viewshedVisibleColor</c> property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="colors">The color corresponding to each date.</param>
@@ -2460,7 +2460,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>reference</c> value. The <c>viewshedVisibleColor</c> property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>reference</c> value. The <c>viewshedVisibleColor</c> property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteViewshedVisibleColorPropertyReference(Reference value)
@@ -2472,7 +2472,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>reference</c> value. The <c>viewshedVisibleColor</c> property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>reference</c> value. The <c>viewshedVisibleColor</c> property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteViewshedVisibleColorPropertyReference(string value)
@@ -2484,7 +2484,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>reference</c> value. The <c>viewshedVisibleColor</c> property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>reference</c> value. The <c>viewshedVisibleColor</c> property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -2497,7 +2497,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>reference</c> value. The <c>viewshedVisibleColor</c> property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+        /// Writes a value for the <c>viewshedVisibleColor</c> property as a <c>reference</c> value. The <c>viewshedVisibleColor</c> property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -2510,7 +2510,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>viewshedOccludedColor</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>viewshedOccludedColor</c> property defines the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Gets the writer for the <c>viewshedOccludedColor</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>viewshedOccludedColor</c> property defines the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         [NotNull]
         public ColorCesiumWriter ViewshedOccludedColorWriter
@@ -2519,7 +2519,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>viewshedOccludedColor</c> property. The <c>viewshedOccludedColor</c> property defines the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Opens and returns the writer for the <c>viewshedOccludedColor</c> property. The <c>viewshedOccludedColor</c> property defines the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         [NotNull]
         public ColorCesiumWriter OpenViewshedOccludedColorProperty()
@@ -2529,7 +2529,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgba</c> value. The <c>viewshedOccludedColor</c> property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgba</c> value. The <c>viewshedOccludedColor</c> property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         /// <param name="color">The color.</param>
         public void WriteViewshedOccludedColorProperty(Color color)
@@ -2541,7 +2541,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgba</c> value. The <c>viewshedOccludedColor</c> property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgba</c> value. The <c>viewshedOccludedColor</c> property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         /// <param name="red">The red component in the range 0 to 255.</param>
         /// <param name="green">The green component in the range 0 to 255.</param>
@@ -2556,7 +2556,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgba</c> value. The <c>viewshedOccludedColor</c> property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgba</c> value. The <c>viewshedOccludedColor</c> property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -2569,7 +2569,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgba</c> value. The <c>viewshedOccludedColor</c> property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgba</c> value. The <c>viewshedOccludedColor</c> property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="colors">The color corresponding to each date.</param>
@@ -2584,7 +2584,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgbaf</c> value. The <c>viewshedOccludedColor</c> property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgbaf</c> value. The <c>viewshedOccludedColor</c> property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         /// <param name="color">The color.</param>
         public void WriteViewshedOccludedColorPropertyRgbaf(Color color)
@@ -2596,7 +2596,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgbaf</c> value. The <c>viewshedOccludedColor</c> property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgbaf</c> value. The <c>viewshedOccludedColor</c> property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         /// <param name="red">The red component in the range 0 to 1.0.</param>
         /// <param name="green">The green component in the range 0 to 1.0.</param>
@@ -2611,7 +2611,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgbaf</c> value. The <c>viewshedOccludedColor</c> property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgbaf</c> value. The <c>viewshedOccludedColor</c> property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -2624,7 +2624,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgbaf</c> value. The <c>viewshedOccludedColor</c> property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>rgbaf</c> value. The <c>viewshedOccludedColor</c> property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="colors">The color corresponding to each date.</param>
@@ -2639,7 +2639,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>reference</c> value. The <c>viewshedOccludedColor</c> property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>reference</c> value. The <c>viewshedOccludedColor</c> property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteViewshedOccludedColorPropertyReference(Reference value)
@@ -2651,7 +2651,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>reference</c> value. The <c>viewshedOccludedColor</c> property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>reference</c> value. The <c>viewshedOccludedColor</c> property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteViewshedOccludedColorPropertyReference(string value)
@@ -2663,7 +2663,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>reference</c> value. The <c>viewshedOccludedColor</c> property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>reference</c> value. The <c>viewshedOccludedColor</c> property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -2676,7 +2676,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>reference</c> value. The <c>viewshedOccludedColor</c> property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+        /// Writes a value for the <c>viewshedOccludedColor</c> property as a <c>reference</c> value. The <c>viewshedOccludedColor</c> property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -2689,7 +2689,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>viewshedResolution</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>viewshedResolution</c> property defines the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+        /// Gets the writer for the <c>viewshedResolution</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>viewshedResolution</c> property defines the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
         /// </summary>
         [NotNull]
         public IntegerCesiumWriter ViewshedResolutionWriter
@@ -2698,7 +2698,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>viewshedResolution</c> property. The <c>viewshedResolution</c> property defines the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+        /// Opens and returns the writer for the <c>viewshedResolution</c> property. The <c>viewshedResolution</c> property defines the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
         /// </summary>
         [NotNull]
         public IntegerCesiumWriter OpenViewshedResolutionProperty()
@@ -2708,7 +2708,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedResolution</c> property as a <c>number</c> value. The <c>viewshedResolution</c> property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+        /// Writes a value for the <c>viewshedResolution</c> property as a <c>number</c> value. The <c>viewshedResolution</c> property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteViewshedResolutionProperty(int value)
@@ -2720,7 +2720,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedResolution</c> property as a <c>number</c> value. The <c>viewshedResolution</c> property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+        /// Writes a value for the <c>viewshedResolution</c> property as a <c>number</c> value. The <c>viewshedResolution</c> property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -2733,7 +2733,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedResolution</c> property as a <c>number</c> value. The <c>viewshedResolution</c> property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+        /// Writes a value for the <c>viewshedResolution</c> property as a <c>number</c> value. The <c>viewshedResolution</c> property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The value corresponding to each date.</param>
@@ -2748,7 +2748,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedResolution</c> property as a <c>reference</c> value. The <c>viewshedResolution</c> property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+        /// Writes a value for the <c>viewshedResolution</c> property as a <c>reference</c> value. The <c>viewshedResolution</c> property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteViewshedResolutionPropertyReference(Reference value)
@@ -2760,7 +2760,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedResolution</c> property as a <c>reference</c> value. The <c>viewshedResolution</c> property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+        /// Writes a value for the <c>viewshedResolution</c> property as a <c>reference</c> value. The <c>viewshedResolution</c> property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteViewshedResolutionPropertyReference(string value)
@@ -2772,7 +2772,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedResolution</c> property as a <c>reference</c> value. The <c>viewshedResolution</c> property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+        /// Writes a value for the <c>viewshedResolution</c> property as a <c>reference</c> value. The <c>viewshedResolution</c> property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -2785,7 +2785,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>viewshedResolution</c> property as a <c>reference</c> value. The <c>viewshedResolution</c> property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+        /// Writes a value for the <c>viewshedResolution</c> property as a <c>reference</c> value. The <c>viewshedResolution</c> property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>

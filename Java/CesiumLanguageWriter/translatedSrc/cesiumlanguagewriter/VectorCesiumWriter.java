@@ -15,7 +15,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Vector} to a {@link CesiumOutputStream}. A {@code Vector} is defines a graphical vector that originates at the {@code position} property and extends in the provided direction for the provided length.
+ * Writes a {@code Vector} to a {@link CesiumOutputStream}. A {@code Vector} is a graphical vector originating at an object's {@code position} and extending in a specified direction for a specified length.
  */
 @SuppressWarnings({
     "unused",
@@ -95,7 +95,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the vector is shown. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the vector will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowWriter() {
@@ -103,7 +103,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the vector is shown. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the vector will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowProperty() {
@@ -112,7 +112,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the vector is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the vector will be shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeShowProperty(boolean value) {
@@ -123,7 +123,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the vector is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the vector will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(Reference value) {
@@ -134,7 +134,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the vector is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the vector will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(String value) {
@@ -145,7 +145,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the vector is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the vector will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -157,7 +157,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the vector is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the vector will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -334,7 +334,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Gets the writer for the {@code direction} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code direction} property defines the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Gets the writer for the {@code direction} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code direction} property defines the direction in which the vector points. This value must be specified in order for the client to display graphics.
     */
     @Nonnull
     public final DirectionCesiumWriter getDirectionWriter() {
@@ -342,7 +342,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Opens and returns the writer for the {@code direction} property. The {@code direction} property defines the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Opens and returns the writer for the {@code direction} property. The {@code direction} property defines the direction in which the vector points. This value must be specified in order for the client to display graphics.
     */
     @Nonnull
     public final DirectionCesiumWriter openDirectionProperty() {
@@ -351,7 +351,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code spherical} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code spherical} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param value The value.
     */
     public final void writeDirectionProperty(@Nonnull Spherical value) {
@@ -362,7 +362,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code spherical} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code spherical} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -374,7 +374,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code spherical} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code spherical} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -388,7 +388,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code unitSpherical} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code unitSpherical} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param value The value.
     */
     public final void writeDirectionPropertyUnitSpherical(@Nonnull UnitSpherical value) {
@@ -399,7 +399,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code unitSpherical} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code unitSpherical} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -411,7 +411,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code unitSpherical} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code unitSpherical} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -425,7 +425,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code cartesian} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code cartesian} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param value The value.
     */
     public final void writeDirectionPropertyCartesian(@Nonnull Cartesian value) {
@@ -436,7 +436,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code cartesian} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code cartesian} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -448,7 +448,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code cartesian} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code cartesian} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -462,7 +462,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code unitCartesian} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code unitCartesian} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param value The value.
     */
     public final void writeDirectionPropertyUnitCartesian(@Nonnull UnitCartesian value) {
@@ -473,7 +473,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code unitCartesian} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code unitCartesian} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -485,7 +485,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code unitCartesian} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code unitCartesian} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -499,7 +499,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code reference} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code reference} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param value The reference.
     */
     public final void writeDirectionPropertyReference(Reference value) {
@@ -510,7 +510,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code reference} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code reference} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param value The reference.
     */
     public final void writeDirectionPropertyReference(String value) {
@@ -521,7 +521,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code reference} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code reference} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -533,7 +533,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code direction} property as a {@code reference} value. The {@code direction} property specifies the direction of the vector. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code direction} property as a {@code reference} value. The {@code direction} property specifies the direction in which the vector points. This value must be specified in order for the client to display graphics.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -545,7 +545,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Gets the writer for the {@code length} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code length} property defines the graphical length of the vector, in meters. If not specified, the default value is 1.0.
+    * Gets the writer for the {@code length} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code length} property defines the length of the vector, in meters. If not specified, the default value is 1.0.
     */
     @Nonnull
     public final DoubleCesiumWriter getLengthWriter() {
@@ -553,7 +553,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Opens and returns the writer for the {@code length} property. The {@code length} property defines the graphical length of the vector, in meters. If not specified, the default value is 1.0.
+    * Opens and returns the writer for the {@code length} property. The {@code length} property defines the length of the vector, in meters. If not specified, the default value is 1.0.
     */
     @Nonnull
     public final DoubleCesiumWriter openLengthProperty() {
@@ -562,7 +562,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code length} property as a {@code number} value. The {@code length} property specifies the graphical length of the vector, in meters. If not specified, the default value is 1.0.
+    * Writes a value for the {@code length} property as a {@code number} value. The {@code length} property specifies the length of the vector, in meters. If not specified, the default value is 1.0.
     * @param value The value.
     */
     public final void writeLengthProperty(double value) {
@@ -573,7 +573,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code length} property as a {@code number} value. The {@code length} property specifies the graphical length of the vector, in meters. If not specified, the default value is 1.0.
+    * Writes a value for the {@code length} property as a {@code number} value. The {@code length} property specifies the length of the vector, in meters. If not specified, the default value is 1.0.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -585,7 +585,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code length} property as a {@code number} value. The {@code length} property specifies the graphical length of the vector, in meters. If not specified, the default value is 1.0.
+    * Writes a value for the {@code length} property as a {@code number} value. The {@code length} property specifies the length of the vector, in meters. If not specified, the default value is 1.0.
     * @param dates The dates at which the value is specified.
     * @param values The value corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -599,7 +599,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code length} property as a {@code reference} value. The {@code length} property specifies the graphical length of the vector, in meters. If not specified, the default value is 1.0.
+    * Writes a value for the {@code length} property as a {@code reference} value. The {@code length} property specifies the length of the vector, in meters. If not specified, the default value is 1.0.
     * @param value The reference.
     */
     public final void writeLengthPropertyReference(Reference value) {
@@ -610,7 +610,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code length} property as a {@code reference} value. The {@code length} property specifies the graphical length of the vector, in meters. If not specified, the default value is 1.0.
+    * Writes a value for the {@code length} property as a {@code reference} value. The {@code length} property specifies the length of the vector, in meters. If not specified, the default value is 1.0.
     * @param value The reference.
     */
     public final void writeLengthPropertyReference(String value) {
@@ -621,7 +621,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code length} property as a {@code reference} value. The {@code length} property specifies the graphical length of the vector, in meters. If not specified, the default value is 1.0.
+    * Writes a value for the {@code length} property as a {@code reference} value. The {@code length} property specifies the length of the vector, in meters. If not specified, the default value is 1.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -633,7 +633,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code length} property as a {@code reference} value. The {@code length} property specifies the graphical length of the vector, in meters. If not specified, the default value is 1.0.
+    * Writes a value for the {@code length} property as a {@code reference} value. The {@code length} property specifies the length of the vector, in meters. If not specified, the default value is 1.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -645,7 +645,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Gets the writer for the {@code minimumLengthInPixels} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code minimumLengthInPixels} property defines the minimum graphical length of the vector in pixels. If not specified, the default value is 0.0.
+    * Gets the writer for the {@code minimumLengthInPixels} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code minimumLengthInPixels} property defines the minimum displayed length of the vector, in pixels. If not specified, the default value is 0.0.
     */
     @Nonnull
     public final DoubleCesiumWriter getMinimumLengthInPixelsWriter() {
@@ -653,7 +653,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Opens and returns the writer for the {@code minimumLengthInPixels} property. The {@code minimumLengthInPixels} property defines the minimum graphical length of the vector in pixels. If not specified, the default value is 0.0.
+    * Opens and returns the writer for the {@code minimumLengthInPixels} property. The {@code minimumLengthInPixels} property defines the minimum displayed length of the vector, in pixels. If not specified, the default value is 0.0.
     */
     @Nonnull
     public final DoubleCesiumWriter openMinimumLengthInPixelsProperty() {
@@ -662,7 +662,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code minimumLengthInPixels} property as a {@code number} value. The {@code minimumLengthInPixels} property specifies the minimum graphical length of the vector in pixels. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumLengthInPixels} property as a {@code number} value. The {@code minimumLengthInPixels} property specifies the minimum displayed length of the vector, in pixels. If not specified, the default value is 0.0.
     * @param value The value.
     */
     public final void writeMinimumLengthInPixelsProperty(double value) {
@@ -673,7 +673,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code minimumLengthInPixels} property as a {@code number} value. The {@code minimumLengthInPixels} property specifies the minimum graphical length of the vector in pixels. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumLengthInPixels} property as a {@code number} value. The {@code minimumLengthInPixels} property specifies the minimum displayed length of the vector, in pixels. If not specified, the default value is 0.0.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -685,7 +685,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code minimumLengthInPixels} property as a {@code number} value. The {@code minimumLengthInPixels} property specifies the minimum graphical length of the vector in pixels. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumLengthInPixels} property as a {@code number} value. The {@code minimumLengthInPixels} property specifies the minimum displayed length of the vector, in pixels. If not specified, the default value is 0.0.
     * @param dates The dates at which the value is specified.
     * @param values The value corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -699,7 +699,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code minimumLengthInPixels} property as a {@code reference} value. The {@code minimumLengthInPixels} property specifies the minimum graphical length of the vector in pixels. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumLengthInPixels} property as a {@code reference} value. The {@code minimumLengthInPixels} property specifies the minimum displayed length of the vector, in pixels. If not specified, the default value is 0.0.
     * @param value The reference.
     */
     public final void writeMinimumLengthInPixelsPropertyReference(Reference value) {
@@ -710,7 +710,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code minimumLengthInPixels} property as a {@code reference} value. The {@code minimumLengthInPixels} property specifies the minimum graphical length of the vector in pixels. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumLengthInPixels} property as a {@code reference} value. The {@code minimumLengthInPixels} property specifies the minimum displayed length of the vector, in pixels. If not specified, the default value is 0.0.
     * @param value The reference.
     */
     public final void writeMinimumLengthInPixelsPropertyReference(String value) {
@@ -721,7 +721,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code minimumLengthInPixels} property as a {@code reference} value. The {@code minimumLengthInPixels} property specifies the minimum graphical length of the vector in pixels. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumLengthInPixels} property as a {@code reference} value. The {@code minimumLengthInPixels} property specifies the minimum displayed length of the vector, in pixels. If not specified, the default value is 0.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -733,7 +733,7 @@ public class VectorCesiumWriter extends CesiumPropertyWriter<VectorCesiumWriter>
     }
 
     /**
-    * Writes a value for the {@code minimumLengthInPixels} property as a {@code reference} value. The {@code minimumLengthInPixels} property specifies the minimum graphical length of the vector in pixels. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumLengthInPixels} property as a {@code reference} value. The {@code minimumLengthInPixels} property specifies the minimum displayed length of the vector, in pixels. If not specified, the default value is 0.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */

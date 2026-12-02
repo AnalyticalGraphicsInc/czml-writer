@@ -10,7 +10,7 @@ using JetBrains.Annotations;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>SensorVolumePortionToDisplay</c> to a <see cref="CesiumOutputStream"/>. A <c>SensorVolumePortionToDisplay</c> is the part of a sensor that should be displayed.
+    /// Writes a <c>SensorVolumePortionToDisplay</c> to a <see cref="CesiumOutputStream"/>. A <c>SensorVolumePortionToDisplay</c> is the portion of a sensor volume to display.
     /// </summary>
     public class SensorVolumePortionToDisplayCesiumWriter : CesiumPropertyWriter<SensorVolumePortionToDisplayCesiumWriter>, ICesiumDeletablePropertyWriter, ICesiumSensorVolumePortionToDisplayValuePropertyWriter, ICesiumReferenceValuePropertyWriter
     {
@@ -68,7 +68,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>portionToDisplay</c>, which is the part of a sensor to display.
+        /// Writes the value expressed as a <c>portionToDisplay</c>, which is the portion of a sensor volume to display.
         /// </summary>
         /// <param name="value">The portion of the sensor to display.</param>
         public void WritePortionToDisplay(CesiumSensorVolumePortionToDisplay value)
@@ -86,7 +86,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>reference</c>, which is the part of a sensor to display, specified as a reference to another property.
+        /// Writes the value expressed as a <c>reference</c>, which is the portion of a sensor volume to display, specified as a reference to another property.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteReference(Reference value)
@@ -98,7 +98,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>reference</c>, which is the part of a sensor to display, specified as a reference to another property.
+        /// Writes the value expressed as a <c>reference</c>, which is the portion of a sensor volume to display, specified as a reference to another property.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteReference(string value)
@@ -110,7 +110,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>reference</c>, which is the part of a sensor to display, specified as a reference to another property.
+        /// Writes the value expressed as a <c>reference</c>, which is the portion of a sensor volume to display, specified as a reference to another property.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -123,7 +123,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>reference</c>, which is the part of a sensor to display, specified as a reference to another property.
+        /// Writes the value expressed as a <c>reference</c>, which is the portion of a sensor volume to display, specified as a reference to another property.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>

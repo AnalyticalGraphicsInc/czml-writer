@@ -2,13 +2,13 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Extensions/AGI/Vector.json",
     "title": "Vector",
-    "description": "Defines a graphical vector that originates at the `position` property and extends in the provided direction for the provided length.",
+    "description": "A graphical vector originating at an object's `position` and extending in a specified direction for a specified length.",
     "type": "object",
     "czmlExtensionPrefix": "agi",
     "properties": {
         "show": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not the vector is shown.",
+            "description": "Whether or not the vector will be shown.",
             "default": true
         },
         "color": {
@@ -18,17 +18,17 @@
         },
         "direction": {
             "$ref": "../../Direction.json",
-            "description": "The direction of the vector.",
+            "description": "The direction in which the vector points.",
             "czmlRequiredForDisplay": true
         },
         "length": {
             "$ref": "../../Double.json",
-            "description": "The graphical length of the vector, in meters.",
+            "description": "The length of the vector, in meters.",
             "default": 1.0
         },
         "minimumLengthInPixels": {
             "$ref": "../../Double.json",
-            "description": "The minimum graphical length of the vector in pixels.",
+            "description": "The minimum displayed length of the vector, in pixels.",
             "default": 0.0
         }
     }

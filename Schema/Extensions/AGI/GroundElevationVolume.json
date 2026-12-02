@@ -2,58 +2,58 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Extensions/AGI/GroundElevationVolume.json",
     "title": "GroundElevationVolume",
-    "description": "A volume defined by maximum and minimum ground elevation angles, clock angles, and radial limits.",
+    "description": "A volume originating at an object's position, defined by ground elevation angles, clock angles, and radial limits.",
     "type": "object",
     "czmlExtensionPrefix": "agi",
     "properties": {
         "show": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not the entire volume is shown.",
+            "description": "Whether or not the entire volume will be shown.",
             "default": true
         },
         "minimumGroundElevationAngle": {
             "$ref": "../../Double.json",
-            "description": "The minimum ground elevation angle of the volume.",
+            "description": "The minimum ground elevation angle, in radians, measured from the local horizontal at a point on the ellipsoid toward the volume's origin. It defines the outer (near-limb) boundary of the volume.",
             "default": 0.0
         },
         "maximumGroundElevationAngle": {
             "$ref": "../../Double.json",
-            "description": "The maximum ground elevation angle of the volume.",
-            "default": "π"
+            "description": "The maximum ground elevation angle, in radians, measured from the local horizontal at a point on the ellipsoid toward the volume's origin. It defines the inner (near-nadir) boundary of the volume.",
+            "default": "π / 2"
         },
         "minimumClockAngle": {
             "$ref": "../../Double.json",
-            "description": "The minimum clock angle limit of the volume.",
+            "description": "The minimum azimuthal clock angle, in radians, about the volume's nadir axis.",
             "default": 0.0
         },
         "maximumClockAngle": {
             "$ref": "../../Double.json",
-            "description": "The maximum clock angle limit of the volume.",
+            "description": "The maximum azimuthal clock angle, in radians, about the volume's nadir axis.",
             "default": "2π"
         },
         "minimumRadius": {
             "$ref": "../../Double.json",
-            "description": "The minimum radial limit of the volume.",
+            "description": "The minimum radial extent of the volume, in meters from its origin.",
             "default": 0.0
         },
         "maximumRadius": {
             "$ref": "../../Double.json",
-            "description": "The maximum radial limit of the volume.",
+            "description": "The maximum radial extent of the volume, in meters from its origin.",
             "default": "Infinity"
         },
         "showIntersection": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not the intersection of the volume with the Earth is shown.",
+            "description": "Whether or not the intersection of the volume with the ellipsoid will be shown.",
             "default": true
         },
         "intersectionColor": {
             "$ref": "../../Color.json",
-            "description": "The color of the intersection of the volume with the Earth.",
+            "description": "The color of the line representing the intersection of the volume with the ellipsoid.",
             "default": "white"
         },
         "intersectionWidth": {
             "$ref": "../../Double.json",
-            "description": "The width of the intersection in pixels.",
+            "description": "The width, in pixels, of the line representing the intersection of the volume with the ellipsoid.",
             "default": 1.0
         },
         "showLateralSurfaces": {
@@ -63,17 +63,17 @@
         },
         "lateralSurfaceMaterial": {
             "$ref": "../../Material.json",
-            "description": "The material to use for the volume's lateral surface, i.e., the outer sides of the volume.",
+            "description": "The appearance of the volume's lateral surfaces, i.e., its outer sides.",
             "default": "solid white"
         },
         "showEllipsoidSurfaces": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not ellipsoid surfaces are shown.",
+            "description": "Whether or not the portion of the ellipsoid within the volume will be shown.",
             "default": true
         },
         "ellipsoidSurfaceMaterial": {
             "$ref": "../../Material.json",
-            "description": "The material to use for the volume's ellipsoid surfaces.",
+            "description": "The appearance of the surface where the volume intersects the ellipsoid.",
             "default": "solid white"
         },
         "showDomeSurfaces": {
@@ -83,22 +83,22 @@
         },
         "domeSurfaceMaterial": {
             "$ref": "../../Material.json",
-            "description": "The material to use for the volume's dome surfaces.",
+            "description": "The appearance of the dome surfaces.",
             "default": "solid white"
         },
         "environmentConstraint": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not the volume will be occluded by objects in the current view of the environment, e.g. visible terrain or models.",
+            "description": "Whether or not the volume discards portions occluded by the environment, e.g. terrain or models.",
             "default": false
         },
         "showEnvironmentOcclusion": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not the portion of the volume occluded by the environment will be drawn with the environmentOcclusionMaterial.",
+            "description": "Whether or not the portion of the volume occluded by the environment will be drawn with `environmentOcclusionMaterial`. Requires `environmentConstraint` to be true.",
             "default": false
         },
         "environmentOcclusionMaterial": {
             "$ref": "../../Material.json",
-            "description": "The material to use for the portion of the volume occluded by the environment.",
+            "description": "The appearance of the portion of the volume occluded by the environment.",
             "default": "solid white"
         },
         "showEnvironmentIntersection": {
@@ -108,37 +108,37 @@
         },
         "environmentIntersectionColor": {
             "$ref": "../../Color.json",
-            "description": "The color of the intersection line between the volume and the environment.",
+            "description": "The color of the line where the volume intersects the environment.",
             "default": "white"
         },
         "environmentIntersectionWidth": {
             "$ref": "../../Double.json",
-            "description": "The width in meters of the intersection line between the volume and the environment.",
+            "description": "The width of the line where the volume intersects the environment, in meters.",
             "default": 5.0
         },
         "showThroughEllipsoid": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not a volume intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side.",
+            "description": "Whether or not a volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side.",
             "default": false
         },
         "showViewshed": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not the viewshed of the volume will be drawn.",
+            "description": "Whether or not the viewshed will be shown. A viewshed classifies geometry within the volume as visible or occluded from its origin.",
             "default": false
         },
         "viewshedVisibleColor": {
             "$ref": "../../Color.json",
-            "description": "The color of the scene geometry that is visible to the volume.",
+            "description": "The color of geometry within the volume that is visible from its origin.",
             "default": "lime, 50% transparent"
         },
         "viewshedOccludedColor": {
             "$ref": "../../Color.json",
-            "description": "The color of the scene geometry that is not visible to the volume.",
+            "description": "The color of geometry within the volume that is occluded from its origin.",
             "default": "red, 50% transparent"
         },
         "viewshedResolution": {
             "$ref": "../../Integer.json",
-            "description": "The resolution in pixels of the viewshed.",
+            "description": "The resolution of the viewshed, in pixels.",
             "default": 2048
         }
     }

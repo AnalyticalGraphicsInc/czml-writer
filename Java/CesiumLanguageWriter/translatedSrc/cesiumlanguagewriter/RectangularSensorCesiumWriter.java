@@ -17,7 +17,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code RectangularSensor} to a {@link CesiumOutputStream}. A {@code RectangularSensor} is a rectangular pyramid sensor volume taking into account occlusion of an ellipsoid, i.e., the globe.
+ * Writes a {@code RectangularSensor} to a {@link CesiumOutputStream}. A {@code RectangularSensor} is a rectangular-pyramid sensor volume originating at an object's position, defined by half-angles along its x- and y-axes and radial limits.
  */
 @SuppressWarnings({
     "unused",
@@ -313,7 +313,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the entire rectangular pyramid sensor is shown. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the entire sensor volume will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowWriter() {
@@ -321,7 +321,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the entire rectangular pyramid sensor is shown. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the entire sensor volume will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowProperty() {
@@ -330,7 +330,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the entire rectangular pyramid sensor is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the entire sensor volume will be shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeShowProperty(boolean value) {
@@ -341,7 +341,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the entire rectangular pyramid sensor is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the entire sensor volume will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(Reference value) {
@@ -352,7 +352,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the entire rectangular pyramid sensor is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the entire sensor volume will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(String value) {
@@ -363,7 +363,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the entire rectangular pyramid sensor is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the entire sensor volume will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -375,7 +375,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the entire rectangular pyramid sensor is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the entire sensor volume will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -387,7 +387,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code xHalfAngle} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code xHalfAngle} property defines the X half angle. If not specified, the default value is π / 2.
+    * Gets the writer for the {@code xHalfAngle} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code xHalfAngle} property defines the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the x-axis direction. If not specified, the default value is π / 2.
     */
     @Nonnull
     public final DoubleCesiumWriter getXHalfAngleWriter() {
@@ -395,7 +395,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code xHalfAngle} property. The {@code xHalfAngle} property defines the X half angle. If not specified, the default value is π / 2.
+    * Opens and returns the writer for the {@code xHalfAngle} property. The {@code xHalfAngle} property defines the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the x-axis direction. If not specified, the default value is π / 2.
     */
     @Nonnull
     public final DoubleCesiumWriter openXHalfAngleProperty() {
@@ -404,7 +404,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code xHalfAngle} property as a {@code number} value. The {@code xHalfAngle} property specifies the X half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code xHalfAngle} property as a {@code number} value. The {@code xHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the x-axis direction. If not specified, the default value is π / 2.
     * @param value The value.
     */
     public final void writeXHalfAngleProperty(double value) {
@@ -415,7 +415,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code xHalfAngle} property as a {@code number} value. The {@code xHalfAngle} property specifies the X half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code xHalfAngle} property as a {@code number} value. The {@code xHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the x-axis direction. If not specified, the default value is π / 2.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -427,7 +427,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code xHalfAngle} property as a {@code number} value. The {@code xHalfAngle} property specifies the X half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code xHalfAngle} property as a {@code number} value. The {@code xHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the x-axis direction. If not specified, the default value is π / 2.
     * @param dates The dates at which the value is specified.
     * @param values The value corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -441,7 +441,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code xHalfAngle} property as a {@code reference} value. The {@code xHalfAngle} property specifies the X half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code xHalfAngle} property as a {@code reference} value. The {@code xHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the x-axis direction. If not specified, the default value is π / 2.
     * @param value The reference.
     */
     public final void writeXHalfAnglePropertyReference(Reference value) {
@@ -452,7 +452,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code xHalfAngle} property as a {@code reference} value. The {@code xHalfAngle} property specifies the X half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code xHalfAngle} property as a {@code reference} value. The {@code xHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the x-axis direction. If not specified, the default value is π / 2.
     * @param value The reference.
     */
     public final void writeXHalfAnglePropertyReference(String value) {
@@ -463,7 +463,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code xHalfAngle} property as a {@code reference} value. The {@code xHalfAngle} property specifies the X half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code xHalfAngle} property as a {@code reference} value. The {@code xHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the x-axis direction. If not specified, the default value is π / 2.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -475,7 +475,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code xHalfAngle} property as a {@code reference} value. The {@code xHalfAngle} property specifies the X half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code xHalfAngle} property as a {@code reference} value. The {@code xHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the x-axis direction. If not specified, the default value is π / 2.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -487,7 +487,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code yHalfAngle} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code yHalfAngle} property defines the Y half angle. If not specified, the default value is π / 2.
+    * Gets the writer for the {@code yHalfAngle} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code yHalfAngle} property defines the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the y-axis direction. If not specified, the default value is π / 2.
     */
     @Nonnull
     public final DoubleCesiumWriter getYHalfAngleWriter() {
@@ -495,7 +495,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code yHalfAngle} property. The {@code yHalfAngle} property defines the Y half angle. If not specified, the default value is π / 2.
+    * Opens and returns the writer for the {@code yHalfAngle} property. The {@code yHalfAngle} property defines the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the y-axis direction. If not specified, the default value is π / 2.
     */
     @Nonnull
     public final DoubleCesiumWriter openYHalfAngleProperty() {
@@ -504,7 +504,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code yHalfAngle} property as a {@code number} value. The {@code yHalfAngle} property specifies the Y half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code yHalfAngle} property as a {@code number} value. The {@code yHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the y-axis direction. If not specified, the default value is π / 2.
     * @param value The value.
     */
     public final void writeYHalfAngleProperty(double value) {
@@ -515,7 +515,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code yHalfAngle} property as a {@code number} value. The {@code yHalfAngle} property specifies the Y half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code yHalfAngle} property as a {@code number} value. The {@code yHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the y-axis direction. If not specified, the default value is π / 2.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -527,7 +527,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code yHalfAngle} property as a {@code number} value. The {@code yHalfAngle} property specifies the Y half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code yHalfAngle} property as a {@code number} value. The {@code yHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the y-axis direction. If not specified, the default value is π / 2.
     * @param dates The dates at which the value is specified.
     * @param values The value corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -541,7 +541,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code yHalfAngle} property as a {@code reference} value. The {@code yHalfAngle} property specifies the Y half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code yHalfAngle} property as a {@code reference} value. The {@code yHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the y-axis direction. If not specified, the default value is π / 2.
     * @param value The reference.
     */
     public final void writeYHalfAnglePropertyReference(Reference value) {
@@ -552,7 +552,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code yHalfAngle} property as a {@code reference} value. The {@code yHalfAngle} property specifies the Y half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code yHalfAngle} property as a {@code reference} value. The {@code yHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the y-axis direction. If not specified, the default value is π / 2.
     * @param value The reference.
     */
     public final void writeYHalfAnglePropertyReference(String value) {
@@ -563,7 +563,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code yHalfAngle} property as a {@code reference} value. The {@code yHalfAngle} property specifies the Y half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code yHalfAngle} property as a {@code reference} value. The {@code yHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the y-axis direction. If not specified, the default value is π / 2.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -575,7 +575,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code yHalfAngle} property as a {@code reference} value. The {@code yHalfAngle} property specifies the Y half angle. If not specified, the default value is π / 2.
+    * Writes a value for the {@code yHalfAngle} property as a {@code reference} value. The {@code yHalfAngle} property specifies the half-angle, in radians, between the sensor's principal axis and its lateral boundary in the y-axis direction. If not specified, the default value is π / 2.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -587,7 +587,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code minimumRadius} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code minimumRadius} property defines the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+    * Gets the writer for the {@code minimumRadius} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code minimumRadius} property defines the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
     */
     @Nonnull
     public final DoubleCesiumWriter getMinimumRadiusWriter() {
@@ -595,7 +595,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code minimumRadius} property. The {@code minimumRadius} property defines the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+    * Opens and returns the writer for the {@code minimumRadius} property. The {@code minimumRadius} property defines the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
     */
     @Nonnull
     public final DoubleCesiumWriter openMinimumRadiusProperty() {
@@ -604,7 +604,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code minimumRadius} property as a {@code number} value. The {@code minimumRadius} property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumRadius} property as a {@code number} value. The {@code minimumRadius} property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
     * @param value The value.
     */
     public final void writeMinimumRadiusProperty(double value) {
@@ -615,7 +615,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code minimumRadius} property as a {@code number} value. The {@code minimumRadius} property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumRadius} property as a {@code number} value. The {@code minimumRadius} property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -627,7 +627,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code minimumRadius} property as a {@code number} value. The {@code minimumRadius} property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumRadius} property as a {@code number} value. The {@code minimumRadius} property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
     * @param dates The dates at which the value is specified.
     * @param values The value corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -641,7 +641,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code minimumRadius} property as a {@code reference} value. The {@code minimumRadius} property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumRadius} property as a {@code reference} value. The {@code minimumRadius} property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
     * @param value The reference.
     */
     public final void writeMinimumRadiusPropertyReference(Reference value) {
@@ -652,7 +652,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code minimumRadius} property as a {@code reference} value. The {@code minimumRadius} property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumRadius} property as a {@code reference} value. The {@code minimumRadius} property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
     * @param value The reference.
     */
     public final void writeMinimumRadiusPropertyReference(String value) {
@@ -663,7 +663,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code minimumRadius} property as a {@code reference} value. The {@code minimumRadius} property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumRadius} property as a {@code reference} value. The {@code minimumRadius} property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -675,7 +675,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code minimumRadius} property as a {@code reference} value. The {@code minimumRadius} property specifies the minimum radial limit of the sensor. If not specified, the default value is 0.0.
+    * Writes a value for the {@code minimumRadius} property as a {@code reference} value. The {@code minimumRadius} property specifies the minimum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is 0.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -687,7 +687,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code maximumRadius} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code maximumRadius} property defines the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+    * Gets the writer for the {@code maximumRadius} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code maximumRadius} property defines the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
     */
     @Nonnull
     public final DoubleCesiumWriter getMaximumRadiusWriter() {
@@ -695,7 +695,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code maximumRadius} property. The {@code maximumRadius} property defines the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+    * Opens and returns the writer for the {@code maximumRadius} property. The {@code maximumRadius} property defines the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
     */
     @Nonnull
     public final DoubleCesiumWriter openMaximumRadiusProperty() {
@@ -704,7 +704,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code maximumRadius} property as a {@code number} value. The {@code maximumRadius} property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+    * Writes a value for the {@code maximumRadius} property as a {@code number} value. The {@code maximumRadius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
     * @param value The value.
     */
     public final void writeMaximumRadiusProperty(double value) {
@@ -715,7 +715,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code maximumRadius} property as a {@code number} value. The {@code maximumRadius} property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+    * Writes a value for the {@code maximumRadius} property as a {@code number} value. The {@code maximumRadius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -727,7 +727,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code maximumRadius} property as a {@code number} value. The {@code maximumRadius} property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+    * Writes a value for the {@code maximumRadius} property as a {@code number} value. The {@code maximumRadius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
     * @param dates The dates at which the value is specified.
     * @param values The value corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -741,7 +741,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code maximumRadius} property as a {@code reference} value. The {@code maximumRadius} property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+    * Writes a value for the {@code maximumRadius} property as a {@code reference} value. The {@code maximumRadius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
     * @param value The reference.
     */
     public final void writeMaximumRadiusPropertyReference(Reference value) {
@@ -752,7 +752,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code maximumRadius} property as a {@code reference} value. The {@code maximumRadius} property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+    * Writes a value for the {@code maximumRadius} property as a {@code reference} value. The {@code maximumRadius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
     * @param value The reference.
     */
     public final void writeMaximumRadiusPropertyReference(String value) {
@@ -763,7 +763,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code maximumRadius} property as a {@code reference} value. The {@code maximumRadius} property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+    * Writes a value for the {@code maximumRadius} property as a {@code reference} value. The {@code maximumRadius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -775,7 +775,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code maximumRadius} property as a {@code reference} value. The {@code maximumRadius} property specifies the maximum radial limit of the sensor. If not specified, the default value is Infinity.
+    * Writes a value for the {@code maximumRadius} property as a {@code reference} value. The {@code maximumRadius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. If not specified, the default value is Infinity.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -787,7 +787,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code radius} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code radius} property defines the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+    * Gets the writer for the {@code radius} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code radius} property defines the maximum radial extent of the sensor volume, in meters from its origin. Prefer {@code maximumRadius} instead. If not specified, the default value is Infinity.
     */
     @Nonnull
     public final DoubleCesiumWriter getRadiusWriter() {
@@ -795,7 +795,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code radius} property. The {@code radius} property defines the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+    * Opens and returns the writer for the {@code radius} property. The {@code radius} property defines the maximum radial extent of the sensor volume, in meters from its origin. Prefer {@code maximumRadius} instead. If not specified, the default value is Infinity.
     */
     @Nonnull
     public final DoubleCesiumWriter openRadiusProperty() {
@@ -804,7 +804,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code radius} property as a {@code number} value. The {@code radius} property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+    * Writes a value for the {@code radius} property as a {@code number} value. The {@code radius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer {@code maximumRadius} instead. If not specified, the default value is Infinity.
     * @param value The value.
     */
     public final void writeRadiusProperty(double value) {
@@ -815,7 +815,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code radius} property as a {@code number} value. The {@code radius} property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+    * Writes a value for the {@code radius} property as a {@code number} value. The {@code radius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer {@code maximumRadius} instead. If not specified, the default value is Infinity.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -827,7 +827,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code radius} property as a {@code number} value. The {@code radius} property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+    * Writes a value for the {@code radius} property as a {@code number} value. The {@code radius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer {@code maximumRadius} instead. If not specified, the default value is Infinity.
     * @param dates The dates at which the value is specified.
     * @param values The value corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -841,7 +841,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code radius} property as a {@code reference} value. The {@code radius} property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+    * Writes a value for the {@code radius} property as a {@code reference} value. The {@code radius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer {@code maximumRadius} instead. If not specified, the default value is Infinity.
     * @param value The reference.
     */
     public final void writeRadiusPropertyReference(Reference value) {
@@ -852,7 +852,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code radius} property as a {@code reference} value. The {@code radius} property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+    * Writes a value for the {@code radius} property as a {@code reference} value. The {@code radius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer {@code maximumRadius} instead. If not specified, the default value is Infinity.
     * @param value The reference.
     */
     public final void writeRadiusPropertyReference(String value) {
@@ -863,7 +863,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code radius} property as a {@code reference} value. The {@code radius} property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+    * Writes a value for the {@code radius} property as a {@code reference} value. The {@code radius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer {@code maximumRadius} instead. If not specified, the default value is Infinity.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -875,7 +875,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code radius} property as a {@code reference} value. The {@code radius} property specifies the maximum radial limit of the sensor. Prefer specifying "maximumRadius" instead. If not specified, the default value is Infinity.
+    * Writes a value for the {@code radius} property as a {@code reference} value. The {@code radius} property specifies the maximum radial extent of the sensor volume, in meters from its origin. Prefer {@code maximumRadius} instead. If not specified, the default value is Infinity.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -887,7 +887,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code showIntersection} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showIntersection} property defines whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code showIntersection} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showIntersection} property defines whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowIntersectionWriter() {
@@ -895,7 +895,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code showIntersection} property. The {@code showIntersection} property defines whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code showIntersection} property. The {@code showIntersection} property defines whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowIntersectionProperty() {
@@ -904,7 +904,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showIntersection} property as a {@code boolean} value. The {@code showIntersection} property specifies whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showIntersection} property as a {@code boolean} value. The {@code showIntersection} property specifies whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeShowIntersectionProperty(boolean value) {
@@ -915,7 +915,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showIntersection} property as a {@code reference} value. The {@code showIntersection} property specifies whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showIntersection} property as a {@code reference} value. The {@code showIntersection} property specifies whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowIntersectionPropertyReference(Reference value) {
@@ -926,7 +926,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showIntersection} property as a {@code reference} value. The {@code showIntersection} property specifies whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showIntersection} property as a {@code reference} value. The {@code showIntersection} property specifies whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowIntersectionPropertyReference(String value) {
@@ -937,7 +937,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showIntersection} property as a {@code reference} value. The {@code showIntersection} property specifies whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showIntersection} property as a {@code reference} value. The {@code showIntersection} property specifies whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -949,7 +949,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showIntersection} property as a {@code reference} value. The {@code showIntersection} property specifies whether or not the intersection of the sensor with the Earth is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showIntersection} property as a {@code reference} value. The {@code showIntersection} property specifies whether or not the intersection of the sensor volume with the ellipsoid will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -961,7 +961,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code intersectionColor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code intersectionColor} property defines the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Gets the writer for the {@code intersectionColor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code intersectionColor} property defines the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     */
     @Nonnull
     public final ColorCesiumWriter getIntersectionColorWriter() {
@@ -969,7 +969,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code intersectionColor} property. The {@code intersectionColor} property defines the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Opens and returns the writer for the {@code intersectionColor} property. The {@code intersectionColor} property defines the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     */
     @Nonnull
     public final ColorCesiumWriter openIntersectionColorProperty() {
@@ -978,7 +978,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionColor} property as a {@code rgba} value. The {@code intersectionColor} property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Writes a value for the {@code intersectionColor} property as a {@code rgba} value. The {@code intersectionColor} property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     * @param color The color.
     */
     public final void writeIntersectionColorProperty(@Nonnull Color color) {
@@ -989,7 +989,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionColor} property as a {@code rgba} value. The {@code intersectionColor} property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Writes a value for the {@code intersectionColor} property as a {@code rgba} value. The {@code intersectionColor} property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     * @param red The red component in the range 0 to 255.
     * @param green The green component in the range 0 to 255.
     * @param blue The blue component in the range 0 to 255.
@@ -1003,7 +1003,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionColor} property as a {@code rgba} value. The {@code intersectionColor} property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Writes a value for the {@code intersectionColor} property as a {@code rgba} value. The {@code intersectionColor} property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -1015,7 +1015,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionColor} property as a {@code rgba} value. The {@code intersectionColor} property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Writes a value for the {@code intersectionColor} property as a {@code rgba} value. The {@code intersectionColor} property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     * @param dates The dates at which the value is specified.
     * @param colors The color corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -1029,7 +1029,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionColor} property as a {@code rgbaf} value. The {@code intersectionColor} property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Writes a value for the {@code intersectionColor} property as a {@code rgbaf} value. The {@code intersectionColor} property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     * @param color The color.
     */
     public final void writeIntersectionColorPropertyRgbaf(@Nonnull Color color) {
@@ -1040,7 +1040,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionColor} property as a {@code rgbaf} value. The {@code intersectionColor} property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Writes a value for the {@code intersectionColor} property as a {@code rgbaf} value. The {@code intersectionColor} property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     * @param red The red component in the range 0 to 1.0.
     * @param green The green component in the range 0 to 1.0.
     * @param blue The blue component in the range 0 to 1.0.
@@ -1054,7 +1054,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionColor} property as a {@code rgbaf} value. The {@code intersectionColor} property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Writes a value for the {@code intersectionColor} property as a {@code rgbaf} value. The {@code intersectionColor} property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -1066,7 +1066,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionColor} property as a {@code rgbaf} value. The {@code intersectionColor} property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Writes a value for the {@code intersectionColor} property as a {@code rgbaf} value. The {@code intersectionColor} property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     * @param dates The dates at which the value is specified.
     * @param colors The color corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -1080,7 +1080,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionColor} property as a {@code reference} value. The {@code intersectionColor} property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Writes a value for the {@code intersectionColor} property as a {@code reference} value. The {@code intersectionColor} property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     * @param value The reference.
     */
     public final void writeIntersectionColorPropertyReference(Reference value) {
@@ -1091,7 +1091,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionColor} property as a {@code reference} value. The {@code intersectionColor} property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Writes a value for the {@code intersectionColor} property as a {@code reference} value. The {@code intersectionColor} property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     * @param value The reference.
     */
     public final void writeIntersectionColorPropertyReference(String value) {
@@ -1102,7 +1102,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionColor} property as a {@code reference} value. The {@code intersectionColor} property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Writes a value for the {@code intersectionColor} property as a {@code reference} value. The {@code intersectionColor} property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -1114,7 +1114,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionColor} property as a {@code reference} value. The {@code intersectionColor} property specifies the color of the intersection of the sensor with the Earth. If not specified, the default value is white.
+    * Writes a value for the {@code intersectionColor} property as a {@code reference} value. The {@code intersectionColor} property specifies the color of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is white.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -1126,7 +1126,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code intersectionWidth} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code intersectionWidth} property defines the width of the intersection in pixels. If not specified, the default value is 1.0.
+    * Gets the writer for the {@code intersectionWidth} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code intersectionWidth} property defines the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
     */
     @Nonnull
     public final DoubleCesiumWriter getIntersectionWidthWriter() {
@@ -1134,7 +1134,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code intersectionWidth} property. The {@code intersectionWidth} property defines the width of the intersection in pixels. If not specified, the default value is 1.0.
+    * Opens and returns the writer for the {@code intersectionWidth} property. The {@code intersectionWidth} property defines the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
     */
     @Nonnull
     public final DoubleCesiumWriter openIntersectionWidthProperty() {
@@ -1143,7 +1143,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionWidth} property as a {@code number} value. The {@code intersectionWidth} property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+    * Writes a value for the {@code intersectionWidth} property as a {@code number} value. The {@code intersectionWidth} property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
     * @param value The value.
     */
     public final void writeIntersectionWidthProperty(double value) {
@@ -1154,7 +1154,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionWidth} property as a {@code number} value. The {@code intersectionWidth} property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+    * Writes a value for the {@code intersectionWidth} property as a {@code number} value. The {@code intersectionWidth} property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -1166,7 +1166,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionWidth} property as a {@code number} value. The {@code intersectionWidth} property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+    * Writes a value for the {@code intersectionWidth} property as a {@code number} value. The {@code intersectionWidth} property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
     * @param dates The dates at which the value is specified.
     * @param values The value corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -1180,7 +1180,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionWidth} property as a {@code reference} value. The {@code intersectionWidth} property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+    * Writes a value for the {@code intersectionWidth} property as a {@code reference} value. The {@code intersectionWidth} property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
     * @param value The reference.
     */
     public final void writeIntersectionWidthPropertyReference(Reference value) {
@@ -1191,7 +1191,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionWidth} property as a {@code reference} value. The {@code intersectionWidth} property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+    * Writes a value for the {@code intersectionWidth} property as a {@code reference} value. The {@code intersectionWidth} property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
     * @param value The reference.
     */
     public final void writeIntersectionWidthPropertyReference(String value) {
@@ -1202,7 +1202,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionWidth} property as a {@code reference} value. The {@code intersectionWidth} property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+    * Writes a value for the {@code intersectionWidth} property as a {@code reference} value. The {@code intersectionWidth} property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -1214,7 +1214,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code intersectionWidth} property as a {@code reference} value. The {@code intersectionWidth} property specifies the width of the intersection in pixels. If not specified, the default value is 1.0.
+    * Writes a value for the {@code intersectionWidth} property as a {@code reference} value. The {@code intersectionWidth} property specifies the width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid. If not specified, the default value is 1.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -1226,7 +1226,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code showLateralSurfaces} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showLateralSurfaces} property defines whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code showLateralSurfaces} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showLateralSurfaces} property defines whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowLateralSurfacesWriter() {
@@ -1234,7 +1234,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code showLateralSurfaces} property. The {@code showLateralSurfaces} property defines whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code showLateralSurfaces} property. The {@code showLateralSurfaces} property defines whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowLateralSurfacesProperty() {
@@ -1243,7 +1243,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showLateralSurfaces} property as a {@code boolean} value. The {@code showLateralSurfaces} property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showLateralSurfaces} property as a {@code boolean} value. The {@code showLateralSurfaces} property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeShowLateralSurfacesProperty(boolean value) {
@@ -1254,7 +1254,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showLateralSurfaces} property as a {@code reference} value. The {@code showLateralSurfaces} property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showLateralSurfaces} property as a {@code reference} value. The {@code showLateralSurfaces} property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowLateralSurfacesPropertyReference(Reference value) {
@@ -1265,7 +1265,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showLateralSurfaces} property as a {@code reference} value. The {@code showLateralSurfaces} property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showLateralSurfaces} property as a {@code reference} value. The {@code showLateralSurfaces} property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowLateralSurfacesPropertyReference(String value) {
@@ -1276,7 +1276,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showLateralSurfaces} property as a {@code reference} value. The {@code showLateralSurfaces} property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showLateralSurfaces} property as a {@code reference} value. The {@code showLateralSurfaces} property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -1288,7 +1288,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showLateralSurfaces} property as a {@code reference} value. The {@code showLateralSurfaces} property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showLateralSurfaces} property as a {@code reference} value. The {@code showLateralSurfaces} property specifies whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -1300,7 +1300,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code lateralSurfaceMaterial} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code lateralSurfaceMaterial} property defines the material to use for the sensor's lateral surface, i.e., the outer sides of the sensor. If not specified, the default value is solid white.
+    * Gets the writer for the {@code lateralSurfaceMaterial} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code lateralSurfaceMaterial} property defines the appearance of the sensor volume's lateral surfaces, i.e., its outer sides. If not specified, the default value is solid white.
     */
     @Nonnull
     public final MaterialCesiumWriter getLateralSurfaceMaterialWriter() {
@@ -1308,7 +1308,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code lateralSurfaceMaterial} property. The {@code lateralSurfaceMaterial} property defines the material to use for the sensor's lateral surface, i.e., the outer sides of the sensor. If not specified, the default value is solid white.
+    * Opens and returns the writer for the {@code lateralSurfaceMaterial} property. The {@code lateralSurfaceMaterial} property defines the appearance of the sensor volume's lateral surfaces, i.e., its outer sides. If not specified, the default value is solid white.
     */
     @Nonnull
     public final MaterialCesiumWriter openLateralSurfaceMaterialProperty() {
@@ -1317,7 +1317,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code showEllipsoidSurfaces} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showEllipsoidSurfaces} property defines whether or not ellipsoid surfaces are shown. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code showEllipsoidSurfaces} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showEllipsoidSurfaces} property defines whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowEllipsoidSurfacesWriter() {
@@ -1325,7 +1325,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code showEllipsoidSurfaces} property. The {@code showEllipsoidSurfaces} property defines whether or not ellipsoid surfaces are shown. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code showEllipsoidSurfaces} property. The {@code showEllipsoidSurfaces} property defines whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowEllipsoidSurfacesProperty() {
@@ -1334,7 +1334,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEllipsoidSurfaces} property as a {@code boolean} value. The {@code showEllipsoidSurfaces} property specifies whether or not ellipsoid surfaces are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showEllipsoidSurfaces} property as a {@code boolean} value. The {@code showEllipsoidSurfaces} property specifies whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeShowEllipsoidSurfacesProperty(boolean value) {
@@ -1345,7 +1345,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEllipsoidSurfaces} property as a {@code reference} value. The {@code showEllipsoidSurfaces} property specifies whether or not ellipsoid surfaces are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showEllipsoidSurfaces} property as a {@code reference} value. The {@code showEllipsoidSurfaces} property specifies whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowEllipsoidSurfacesPropertyReference(Reference value) {
@@ -1356,7 +1356,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEllipsoidSurfaces} property as a {@code reference} value. The {@code showEllipsoidSurfaces} property specifies whether or not ellipsoid surfaces are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showEllipsoidSurfaces} property as a {@code reference} value. The {@code showEllipsoidSurfaces} property specifies whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowEllipsoidSurfacesPropertyReference(String value) {
@@ -1367,7 +1367,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEllipsoidSurfaces} property as a {@code reference} value. The {@code showEllipsoidSurfaces} property specifies whether or not ellipsoid surfaces are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showEllipsoidSurfaces} property as a {@code reference} value. The {@code showEllipsoidSurfaces} property specifies whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -1379,7 +1379,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEllipsoidSurfaces} property as a {@code reference} value. The {@code showEllipsoidSurfaces} property specifies whether or not ellipsoid surfaces are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showEllipsoidSurfaces} property as a {@code reference} value. The {@code showEllipsoidSurfaces} property specifies whether or not the portion of the ellipsoid within the sensor volume will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -1391,7 +1391,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code ellipsoidSurfaceMaterial} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code ellipsoidSurfaceMaterial} property defines the material to use for the sensor's ellipsoid surfaces. If not specified, the default value is solid white.
+    * Gets the writer for the {@code ellipsoidSurfaceMaterial} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code ellipsoidSurfaceMaterial} property defines the appearance of the surface where the sensor volume intersects the ellipsoid. If not specified, the default value is solid white.
     */
     @Nonnull
     public final MaterialCesiumWriter getEllipsoidSurfaceMaterialWriter() {
@@ -1399,7 +1399,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code ellipsoidSurfaceMaterial} property. The {@code ellipsoidSurfaceMaterial} property defines the material to use for the sensor's ellipsoid surfaces. If not specified, the default value is solid white.
+    * Opens and returns the writer for the {@code ellipsoidSurfaceMaterial} property. The {@code ellipsoidSurfaceMaterial} property defines the appearance of the surface where the sensor volume intersects the ellipsoid. If not specified, the default value is solid white.
     */
     @Nonnull
     public final MaterialCesiumWriter openEllipsoidSurfaceMaterialProperty() {
@@ -1408,7 +1408,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code showEllipsoidHorizonSurfaces} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showEllipsoidHorizonSurfaces} property defines whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code showEllipsoidHorizonSurfaces} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showEllipsoidHorizonSurfaces} property defines whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowEllipsoidHorizonSurfacesWriter() {
@@ -1416,7 +1416,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code showEllipsoidHorizonSurfaces} property. The {@code showEllipsoidHorizonSurfaces} property defines whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code showEllipsoidHorizonSurfaces} property. The {@code showEllipsoidHorizonSurfaces} property defines whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowEllipsoidHorizonSurfacesProperty() {
@@ -1425,7 +1425,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEllipsoidHorizonSurfaces} property as a {@code boolean} value. The {@code showEllipsoidHorizonSurfaces} property specifies whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showEllipsoidHorizonSurfaces} property as a {@code boolean} value. The {@code showEllipsoidHorizonSurfaces} property specifies whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeShowEllipsoidHorizonSurfacesProperty(boolean value) {
@@ -1436,7 +1436,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEllipsoidHorizonSurfaces} property as a {@code reference} value. The {@code showEllipsoidHorizonSurfaces} property specifies whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showEllipsoidHorizonSurfaces} property as a {@code reference} value. The {@code showEllipsoidHorizonSurfaces} property specifies whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowEllipsoidHorizonSurfacesPropertyReference(Reference value) {
@@ -1447,7 +1447,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEllipsoidHorizonSurfaces} property as a {@code reference} value. The {@code showEllipsoidHorizonSurfaces} property specifies whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showEllipsoidHorizonSurfaces} property as a {@code reference} value. The {@code showEllipsoidHorizonSurfaces} property specifies whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowEllipsoidHorizonSurfacesPropertyReference(String value) {
@@ -1458,7 +1458,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEllipsoidHorizonSurfaces} property as a {@code reference} value. The {@code showEllipsoidHorizonSurfaces} property specifies whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showEllipsoidHorizonSurfaces} property as a {@code reference} value. The {@code showEllipsoidHorizonSurfaces} property specifies whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -1470,7 +1470,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEllipsoidHorizonSurfaces} property as a {@code reference} value. The {@code showEllipsoidHorizonSurfaces} property specifies whether or not ellipsoid horizon surfaces are shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code showEllipsoidHorizonSurfaces} property as a {@code reference} value. The {@code showEllipsoidHorizonSurfaces} property specifies whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -1482,7 +1482,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code ellipsoidHorizonSurfaceMaterial} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code ellipsoidHorizonSurfaceMaterial} property defines the material to use for the sensor's ellipsoid horizon surfaces. If not specified, the default value is solid white.
+    * Gets the writer for the {@code ellipsoidHorizonSurfaceMaterial} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code ellipsoidHorizonSurfaceMaterial} property defines the appearance of the surfaces formed where the sensor volume meets the ellipsoid horizon. If not specified, the default value is solid white.
     */
     @Nonnull
     public final MaterialCesiumWriter getEllipsoidHorizonSurfaceMaterialWriter() {
@@ -1490,7 +1490,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code ellipsoidHorizonSurfaceMaterial} property. The {@code ellipsoidHorizonSurfaceMaterial} property defines the material to use for the sensor's ellipsoid horizon surfaces. If not specified, the default value is solid white.
+    * Opens and returns the writer for the {@code ellipsoidHorizonSurfaceMaterial} property. The {@code ellipsoidHorizonSurfaceMaterial} property defines the appearance of the surfaces formed where the sensor volume meets the ellipsoid horizon. If not specified, the default value is solid white.
     */
     @Nonnull
     public final MaterialCesiumWriter openEllipsoidHorizonSurfaceMaterialProperty() {
@@ -1573,7 +1573,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code domeSurfaceMaterial} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code domeSurfaceMaterial} property defines the material to use for the sensor's dome surfaces. If not specified, the default value is solid white.
+    * Gets the writer for the {@code domeSurfaceMaterial} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code domeSurfaceMaterial} property defines the appearance of the sensor volume's dome surfaces. If not specified, the default value is solid white.
     */
     @Nonnull
     public final MaterialCesiumWriter getDomeSurfaceMaterialWriter() {
@@ -1581,7 +1581,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code domeSurfaceMaterial} property. The {@code domeSurfaceMaterial} property defines the material to use for the sensor's dome surfaces. If not specified, the default value is solid white.
+    * Opens and returns the writer for the {@code domeSurfaceMaterial} property. The {@code domeSurfaceMaterial} property defines the appearance of the sensor volume's dome surfaces. If not specified, the default value is solid white.
     */
     @Nonnull
     public final MaterialCesiumWriter openDomeSurfaceMaterialProperty() {
@@ -1590,7 +1590,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code portionToDisplay} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code portionToDisplay} property defines what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+    * Gets the writer for the {@code portionToDisplay} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code portionToDisplay} property defines the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
     */
     @Nonnull
     public final SensorVolumePortionToDisplayCesiumWriter getPortionToDisplayWriter() {
@@ -1598,7 +1598,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code portionToDisplay} property. The {@code portionToDisplay} property defines what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+    * Opens and returns the writer for the {@code portionToDisplay} property. The {@code portionToDisplay} property defines the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
     */
     @Nonnull
     public final SensorVolumePortionToDisplayCesiumWriter openPortionToDisplayProperty() {
@@ -1607,7 +1607,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code portionToDisplay} property as a {@code portionToDisplay} value. The {@code portionToDisplay} property specifies what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+    * Writes a value for the {@code portionToDisplay} property as a {@code portionToDisplay} value. The {@code portionToDisplay} property specifies the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
     * @param value The portion of the sensor to display.
     */
     public final void writePortionToDisplayProperty(@Nonnull CesiumSensorVolumePortionToDisplay value) {
@@ -1618,7 +1618,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code portionToDisplay} property as a {@code reference} value. The {@code portionToDisplay} property specifies what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+    * Writes a value for the {@code portionToDisplay} property as a {@code reference} value. The {@code portionToDisplay} property specifies the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
     * @param value The reference.
     */
     public final void writePortionToDisplayPropertyReference(Reference value) {
@@ -1629,7 +1629,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code portionToDisplay} property as a {@code reference} value. The {@code portionToDisplay} property specifies what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+    * Writes a value for the {@code portionToDisplay} property as a {@code reference} value. The {@code portionToDisplay} property specifies the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
     * @param value The reference.
     */
     public final void writePortionToDisplayPropertyReference(String value) {
@@ -1640,7 +1640,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code portionToDisplay} property as a {@code reference} value. The {@code portionToDisplay} property specifies what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+    * Writes a value for the {@code portionToDisplay} property as a {@code reference} value. The {@code portionToDisplay} property specifies the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -1652,7 +1652,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code portionToDisplay} property as a {@code reference} value. The {@code portionToDisplay} property specifies what part of the sensor should be displayed. If not specified, the default value is COMPLETE.
+    * Writes a value for the {@code portionToDisplay} property as a {@code reference} value. The {@code portionToDisplay} property specifies the portion of the sensor volume to display. If not specified, the default value is COMPLETE.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -1664,7 +1664,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code environmentConstraint} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code environmentConstraint} property defines whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is {@code false}.
+    * Gets the writer for the {@code environmentConstraint} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code environmentConstraint} property defines whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter getEnvironmentConstraintWriter() {
@@ -1672,7 +1672,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code environmentConstraint} property. The {@code environmentConstraint} property defines whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is {@code false}.
+    * Opens and returns the writer for the {@code environmentConstraint} property. The {@code environmentConstraint} property defines whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter openEnvironmentConstraintProperty() {
@@ -1681,7 +1681,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentConstraint} property as a {@code boolean} value. The {@code environmentConstraint} property specifies whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code environmentConstraint} property as a {@code boolean} value. The {@code environmentConstraint} property specifies whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is {@code false}.
     * @param value The value.
     */
     public final void writeEnvironmentConstraintProperty(boolean value) {
@@ -1692,7 +1692,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentConstraint} property as a {@code reference} value. The {@code environmentConstraint} property specifies whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code environmentConstraint} property as a {@code reference} value. The {@code environmentConstraint} property specifies whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeEnvironmentConstraintPropertyReference(Reference value) {
@@ -1703,7 +1703,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentConstraint} property as a {@code reference} value. The {@code environmentConstraint} property specifies whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code environmentConstraint} property as a {@code reference} value. The {@code environmentConstraint} property specifies whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeEnvironmentConstraintPropertyReference(String value) {
@@ -1714,7 +1714,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentConstraint} property as a {@code reference} value. The {@code environmentConstraint} property specifies whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code environmentConstraint} property as a {@code reference} value. The {@code environmentConstraint} property specifies whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -1726,7 +1726,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentConstraint} property as a {@code reference} value. The {@code environmentConstraint} property specifies whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code environmentConstraint} property as a {@code reference} value. The {@code environmentConstraint} property specifies whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -1738,7 +1738,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code showEnvironmentOcclusion} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showEnvironmentOcclusion} property defines whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is {@code false}.
+    * Gets the writer for the {@code showEnvironmentOcclusion} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showEnvironmentOcclusion} property defines whether or not the portion of the sensor volume occluded by the environment will be drawn with {@code environmentOcclusionMaterial}. Requires {@code environmentConstraint} to be true. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowEnvironmentOcclusionWriter() {
@@ -1746,7 +1746,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code showEnvironmentOcclusion} property. The {@code showEnvironmentOcclusion} property defines whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is {@code false}.
+    * Opens and returns the writer for the {@code showEnvironmentOcclusion} property. The {@code showEnvironmentOcclusion} property defines whether or not the portion of the sensor volume occluded by the environment will be drawn with {@code environmentOcclusionMaterial}. Requires {@code environmentConstraint} to be true. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowEnvironmentOcclusionProperty() {
@@ -1755,7 +1755,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEnvironmentOcclusion} property as a {@code boolean} value. The {@code showEnvironmentOcclusion} property specifies whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showEnvironmentOcclusion} property as a {@code boolean} value. The {@code showEnvironmentOcclusion} property specifies whether or not the portion of the sensor volume occluded by the environment will be drawn with {@code environmentOcclusionMaterial}. Requires {@code environmentConstraint} to be true. If not specified, the default value is {@code false}.
     * @param value The value.
     */
     public final void writeShowEnvironmentOcclusionProperty(boolean value) {
@@ -1766,7 +1766,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEnvironmentOcclusion} property as a {@code reference} value. The {@code showEnvironmentOcclusion} property specifies whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showEnvironmentOcclusion} property as a {@code reference} value. The {@code showEnvironmentOcclusion} property specifies whether or not the portion of the sensor volume occluded by the environment will be drawn with {@code environmentOcclusionMaterial}. Requires {@code environmentConstraint} to be true. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeShowEnvironmentOcclusionPropertyReference(Reference value) {
@@ -1777,7 +1777,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEnvironmentOcclusion} property as a {@code reference} value. The {@code showEnvironmentOcclusion} property specifies whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showEnvironmentOcclusion} property as a {@code reference} value. The {@code showEnvironmentOcclusion} property specifies whether or not the portion of the sensor volume occluded by the environment will be drawn with {@code environmentOcclusionMaterial}. Requires {@code environmentConstraint} to be true. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeShowEnvironmentOcclusionPropertyReference(String value) {
@@ -1788,7 +1788,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEnvironmentOcclusion} property as a {@code reference} value. The {@code showEnvironmentOcclusion} property specifies whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showEnvironmentOcclusion} property as a {@code reference} value. The {@code showEnvironmentOcclusion} property specifies whether or not the portion of the sensor volume occluded by the environment will be drawn with {@code environmentOcclusionMaterial}. Requires {@code environmentConstraint} to be true. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -1800,7 +1800,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEnvironmentOcclusion} property as a {@code reference} value. The {@code showEnvironmentOcclusion} property specifies whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showEnvironmentOcclusion} property as a {@code reference} value. The {@code showEnvironmentOcclusion} property specifies whether or not the portion of the sensor volume occluded by the environment will be drawn with {@code environmentOcclusionMaterial}. Requires {@code environmentConstraint} to be true. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -1812,7 +1812,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code environmentOcclusionMaterial} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code environmentOcclusionMaterial} property defines the material to use for the portion of the sensor occluded by the environment. If not specified, the default value is solid white.
+    * Gets the writer for the {@code environmentOcclusionMaterial} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code environmentOcclusionMaterial} property defines the appearance of the portion of the sensor volume occluded by the environment. If not specified, the default value is solid white.
     */
     @Nonnull
     public final MaterialCesiumWriter getEnvironmentOcclusionMaterialWriter() {
@@ -1820,7 +1820,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code environmentOcclusionMaterial} property. The {@code environmentOcclusionMaterial} property defines the material to use for the portion of the sensor occluded by the environment. If not specified, the default value is solid white.
+    * Opens and returns the writer for the {@code environmentOcclusionMaterial} property. The {@code environmentOcclusionMaterial} property defines the appearance of the portion of the sensor volume occluded by the environment. If not specified, the default value is solid white.
     */
     @Nonnull
     public final MaterialCesiumWriter openEnvironmentOcclusionMaterialProperty() {
@@ -1829,7 +1829,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code showEnvironmentIntersection} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showEnvironmentIntersection} property defines whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is {@code false}.
+    * Gets the writer for the {@code showEnvironmentIntersection} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showEnvironmentIntersection} property defines whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowEnvironmentIntersectionWriter() {
@@ -1837,7 +1837,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code showEnvironmentIntersection} property. The {@code showEnvironmentIntersection} property defines whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is {@code false}.
+    * Opens and returns the writer for the {@code showEnvironmentIntersection} property. The {@code showEnvironmentIntersection} property defines whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowEnvironmentIntersectionProperty() {
@@ -1846,7 +1846,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEnvironmentIntersection} property as a {@code boolean} value. The {@code showEnvironmentIntersection} property specifies whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showEnvironmentIntersection} property as a {@code boolean} value. The {@code showEnvironmentIntersection} property specifies whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is {@code false}.
     * @param value The value.
     */
     public final void writeShowEnvironmentIntersectionProperty(boolean value) {
@@ -1857,7 +1857,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEnvironmentIntersection} property as a {@code reference} value. The {@code showEnvironmentIntersection} property specifies whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showEnvironmentIntersection} property as a {@code reference} value. The {@code showEnvironmentIntersection} property specifies whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeShowEnvironmentIntersectionPropertyReference(Reference value) {
@@ -1868,7 +1868,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEnvironmentIntersection} property as a {@code reference} value. The {@code showEnvironmentIntersection} property specifies whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showEnvironmentIntersection} property as a {@code reference} value. The {@code showEnvironmentIntersection} property specifies whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeShowEnvironmentIntersectionPropertyReference(String value) {
@@ -1879,7 +1879,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEnvironmentIntersection} property as a {@code reference} value. The {@code showEnvironmentIntersection} property specifies whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showEnvironmentIntersection} property as a {@code reference} value. The {@code showEnvironmentIntersection} property specifies whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -1891,7 +1891,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showEnvironmentIntersection} property as a {@code reference} value. The {@code showEnvironmentIntersection} property specifies whether or not a line showing where the sensor intersects the environment will be drawn. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showEnvironmentIntersection} property as a {@code reference} value. The {@code showEnvironmentIntersection} property specifies whether or not a line showing where the sensor volume intersects the environment will be drawn. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -1903,7 +1903,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code environmentIntersectionColor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code environmentIntersectionColor} property defines the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Gets the writer for the {@code environmentIntersectionColor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code environmentIntersectionColor} property defines the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     */
     @Nonnull
     public final ColorCesiumWriter getEnvironmentIntersectionColorWriter() {
@@ -1911,7 +1911,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code environmentIntersectionColor} property. The {@code environmentIntersectionColor} property defines the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Opens and returns the writer for the {@code environmentIntersectionColor} property. The {@code environmentIntersectionColor} property defines the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     */
     @Nonnull
     public final ColorCesiumWriter openEnvironmentIntersectionColorProperty() {
@@ -1920,7 +1920,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgba} value. The {@code environmentIntersectionColor} property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgba} value. The {@code environmentIntersectionColor} property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     * @param color The color.
     */
     public final void writeEnvironmentIntersectionColorProperty(@Nonnull Color color) {
@@ -1931,7 +1931,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgba} value. The {@code environmentIntersectionColor} property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgba} value. The {@code environmentIntersectionColor} property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     * @param red The red component in the range 0 to 255.
     * @param green The green component in the range 0 to 255.
     * @param blue The blue component in the range 0 to 255.
@@ -1945,7 +1945,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgba} value. The {@code environmentIntersectionColor} property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgba} value. The {@code environmentIntersectionColor} property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -1957,7 +1957,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgba} value. The {@code environmentIntersectionColor} property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgba} value. The {@code environmentIntersectionColor} property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     * @param dates The dates at which the value is specified.
     * @param colors The color corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -1971,7 +1971,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgbaf} value. The {@code environmentIntersectionColor} property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgbaf} value. The {@code environmentIntersectionColor} property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     * @param color The color.
     */
     public final void writeEnvironmentIntersectionColorPropertyRgbaf(@Nonnull Color color) {
@@ -1982,7 +1982,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgbaf} value. The {@code environmentIntersectionColor} property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgbaf} value. The {@code environmentIntersectionColor} property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     * @param red The red component in the range 0 to 1.0.
     * @param green The green component in the range 0 to 1.0.
     * @param blue The blue component in the range 0 to 1.0.
@@ -1996,7 +1996,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgbaf} value. The {@code environmentIntersectionColor} property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgbaf} value. The {@code environmentIntersectionColor} property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -2008,7 +2008,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgbaf} value. The {@code environmentIntersectionColor} property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Writes a value for the {@code environmentIntersectionColor} property as a {@code rgbaf} value. The {@code environmentIntersectionColor} property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     * @param dates The dates at which the value is specified.
     * @param colors The color corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -2022,7 +2022,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionColor} property as a {@code reference} value. The {@code environmentIntersectionColor} property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Writes a value for the {@code environmentIntersectionColor} property as a {@code reference} value. The {@code environmentIntersectionColor} property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     * @param value The reference.
     */
     public final void writeEnvironmentIntersectionColorPropertyReference(Reference value) {
@@ -2033,7 +2033,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionColor} property as a {@code reference} value. The {@code environmentIntersectionColor} property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Writes a value for the {@code environmentIntersectionColor} property as a {@code reference} value. The {@code environmentIntersectionColor} property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     * @param value The reference.
     */
     public final void writeEnvironmentIntersectionColorPropertyReference(String value) {
@@ -2044,7 +2044,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionColor} property as a {@code reference} value. The {@code environmentIntersectionColor} property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Writes a value for the {@code environmentIntersectionColor} property as a {@code reference} value. The {@code environmentIntersectionColor} property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -2056,7 +2056,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionColor} property as a {@code reference} value. The {@code environmentIntersectionColor} property specifies the color of the intersection line between the sensor and the environment. If not specified, the default value is white.
+    * Writes a value for the {@code environmentIntersectionColor} property as a {@code reference} value. The {@code environmentIntersectionColor} property specifies the color of the line where the sensor volume intersects the environment. If not specified, the default value is white.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -2068,7 +2068,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code environmentIntersectionWidth} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code environmentIntersectionWidth} property defines the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+    * Gets the writer for the {@code environmentIntersectionWidth} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code environmentIntersectionWidth} property defines the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
     */
     @Nonnull
     public final DoubleCesiumWriter getEnvironmentIntersectionWidthWriter() {
@@ -2076,7 +2076,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code environmentIntersectionWidth} property. The {@code environmentIntersectionWidth} property defines the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+    * Opens and returns the writer for the {@code environmentIntersectionWidth} property. The {@code environmentIntersectionWidth} property defines the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
     */
     @Nonnull
     public final DoubleCesiumWriter openEnvironmentIntersectionWidthProperty() {
@@ -2085,7 +2085,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code number} value. The {@code environmentIntersectionWidth} property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code number} value. The {@code environmentIntersectionWidth} property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
     * @param value The value.
     */
     public final void writeEnvironmentIntersectionWidthProperty(double value) {
@@ -2096,7 +2096,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code number} value. The {@code environmentIntersectionWidth} property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code number} value. The {@code environmentIntersectionWidth} property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -2108,7 +2108,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code number} value. The {@code environmentIntersectionWidth} property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code number} value. The {@code environmentIntersectionWidth} property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
     * @param dates The dates at which the value is specified.
     * @param values The value corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -2122,7 +2122,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code reference} value. The {@code environmentIntersectionWidth} property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code reference} value. The {@code environmentIntersectionWidth} property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
     * @param value The reference.
     */
     public final void writeEnvironmentIntersectionWidthPropertyReference(Reference value) {
@@ -2133,7 +2133,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code reference} value. The {@code environmentIntersectionWidth} property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code reference} value. The {@code environmentIntersectionWidth} property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
     * @param value The reference.
     */
     public final void writeEnvironmentIntersectionWidthPropertyReference(String value) {
@@ -2144,7 +2144,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code reference} value. The {@code environmentIntersectionWidth} property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code reference} value. The {@code environmentIntersectionWidth} property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -2156,7 +2156,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code reference} value. The {@code environmentIntersectionWidth} property specifies the width in meters of the intersection line between the sensor and the environment. If not specified, the default value is 5.0.
+    * Writes a value for the {@code environmentIntersectionWidth} property as a {@code reference} value. The {@code environmentIntersectionWidth} property specifies the width of the line where the sensor volume intersects the environment, in meters. If not specified, the default value is 5.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -2168,7 +2168,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code showThroughEllipsoid} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showThroughEllipsoid} property defines whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
+    * Gets the writer for the {@code showThroughEllipsoid} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showThroughEllipsoid} property defines whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowThroughEllipsoidWriter() {
@@ -2176,7 +2176,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code showThroughEllipsoid} property. The {@code showThroughEllipsoid} property defines whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
+    * Opens and returns the writer for the {@code showThroughEllipsoid} property. The {@code showThroughEllipsoid} property defines whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowThroughEllipsoidProperty() {
@@ -2185,7 +2185,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showThroughEllipsoid} property as a {@code boolean} value. The {@code showThroughEllipsoid} property specifies whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showThroughEllipsoid} property as a {@code boolean} value. The {@code showThroughEllipsoid} property specifies whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
     * @param value The value.
     */
     public final void writeShowThroughEllipsoidProperty(boolean value) {
@@ -2196,7 +2196,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showThroughEllipsoid} property as a {@code reference} value. The {@code showThroughEllipsoid} property specifies whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showThroughEllipsoid} property as a {@code reference} value. The {@code showThroughEllipsoid} property specifies whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeShowThroughEllipsoidPropertyReference(Reference value) {
@@ -2207,7 +2207,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showThroughEllipsoid} property as a {@code reference} value. The {@code showThroughEllipsoid} property specifies whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showThroughEllipsoid} property as a {@code reference} value. The {@code showThroughEllipsoid} property specifies whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeShowThroughEllipsoidPropertyReference(String value) {
@@ -2218,7 +2218,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showThroughEllipsoid} property as a {@code reference} value. The {@code showThroughEllipsoid} property specifies whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showThroughEllipsoid} property as a {@code reference} value. The {@code showThroughEllipsoid} property specifies whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -2230,7 +2230,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showThroughEllipsoid} property as a {@code reference} value. The {@code showThroughEllipsoid} property specifies whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showThroughEllipsoid} property as a {@code reference} value. The {@code showThroughEllipsoid} property specifies whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -2242,7 +2242,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code showViewshed} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showViewshed} property defines whether or not the viewshed of the sensor will be drawn. If not specified, the default value is {@code false}.
+    * Gets the writer for the {@code showViewshed} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showViewshed} property defines whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowViewshedWriter() {
@@ -2250,7 +2250,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code showViewshed} property. The {@code showViewshed} property defines whether or not the viewshed of the sensor will be drawn. If not specified, the default value is {@code false}.
+    * Opens and returns the writer for the {@code showViewshed} property. The {@code showViewshed} property defines whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowViewshedProperty() {
@@ -2259,7 +2259,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showViewshed} property as a {@code boolean} value. The {@code showViewshed} property specifies whether or not the viewshed of the sensor will be drawn. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showViewshed} property as a {@code boolean} value. The {@code showViewshed} property specifies whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is {@code false}.
     * @param value The value.
     */
     public final void writeShowViewshedProperty(boolean value) {
@@ -2270,7 +2270,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showViewshed} property as a {@code reference} value. The {@code showViewshed} property specifies whether or not the viewshed of the sensor will be drawn. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showViewshed} property as a {@code reference} value. The {@code showViewshed} property specifies whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeShowViewshedPropertyReference(Reference value) {
@@ -2281,7 +2281,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showViewshed} property as a {@code reference} value. The {@code showViewshed} property specifies whether or not the viewshed of the sensor will be drawn. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showViewshed} property as a {@code reference} value. The {@code showViewshed} property specifies whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeShowViewshedPropertyReference(String value) {
@@ -2292,7 +2292,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showViewshed} property as a {@code reference} value. The {@code showViewshed} property specifies whether or not the viewshed of the sensor will be drawn. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showViewshed} property as a {@code reference} value. The {@code showViewshed} property specifies whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -2304,7 +2304,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code showViewshed} property as a {@code reference} value. The {@code showViewshed} property specifies whether or not the viewshed of the sensor will be drawn. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showViewshed} property as a {@code reference} value. The {@code showViewshed} property specifies whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -2316,7 +2316,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code viewshedVisibleColor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code viewshedVisibleColor} property defines the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Gets the writer for the {@code viewshedVisibleColor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code viewshedVisibleColor} property defines the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     */
     @Nonnull
     public final ColorCesiumWriter getViewshedVisibleColorWriter() {
@@ -2324,7 +2324,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code viewshedVisibleColor} property. The {@code viewshedVisibleColor} property defines the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Opens and returns the writer for the {@code viewshedVisibleColor} property. The {@code viewshedVisibleColor} property defines the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     */
     @Nonnull
     public final ColorCesiumWriter openViewshedVisibleColorProperty() {
@@ -2333,7 +2333,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgba} value. The {@code viewshedVisibleColor} property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgba} value. The {@code viewshedVisibleColor} property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     * @param color The color.
     */
     public final void writeViewshedVisibleColorProperty(@Nonnull Color color) {
@@ -2344,7 +2344,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgba} value. The {@code viewshedVisibleColor} property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgba} value. The {@code viewshedVisibleColor} property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     * @param red The red component in the range 0 to 255.
     * @param green The green component in the range 0 to 255.
     * @param blue The blue component in the range 0 to 255.
@@ -2358,7 +2358,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgba} value. The {@code viewshedVisibleColor} property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgba} value. The {@code viewshedVisibleColor} property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -2370,7 +2370,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgba} value. The {@code viewshedVisibleColor} property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgba} value. The {@code viewshedVisibleColor} property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     * @param dates The dates at which the value is specified.
     * @param colors The color corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -2384,7 +2384,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgbaf} value. The {@code viewshedVisibleColor} property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgbaf} value. The {@code viewshedVisibleColor} property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     * @param color The color.
     */
     public final void writeViewshedVisibleColorPropertyRgbaf(@Nonnull Color color) {
@@ -2395,7 +2395,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgbaf} value. The {@code viewshedVisibleColor} property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgbaf} value. The {@code viewshedVisibleColor} property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     * @param red The red component in the range 0 to 1.0.
     * @param green The green component in the range 0 to 1.0.
     * @param blue The blue component in the range 0 to 1.0.
@@ -2409,7 +2409,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgbaf} value. The {@code viewshedVisibleColor} property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgbaf} value. The {@code viewshedVisibleColor} property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -2421,7 +2421,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgbaf} value. The {@code viewshedVisibleColor} property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Writes a value for the {@code viewshedVisibleColor} property as a {@code rgbaf} value. The {@code viewshedVisibleColor} property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     * @param dates The dates at which the value is specified.
     * @param colors The color corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -2435,7 +2435,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedVisibleColor} property as a {@code reference} value. The {@code viewshedVisibleColor} property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Writes a value for the {@code viewshedVisibleColor} property as a {@code reference} value. The {@code viewshedVisibleColor} property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     * @param value The reference.
     */
     public final void writeViewshedVisibleColorPropertyReference(Reference value) {
@@ -2446,7 +2446,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedVisibleColor} property as a {@code reference} value. The {@code viewshedVisibleColor} property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Writes a value for the {@code viewshedVisibleColor} property as a {@code reference} value. The {@code viewshedVisibleColor} property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     * @param value The reference.
     */
     public final void writeViewshedVisibleColorPropertyReference(String value) {
@@ -2457,7 +2457,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedVisibleColor} property as a {@code reference} value. The {@code viewshedVisibleColor} property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Writes a value for the {@code viewshedVisibleColor} property as a {@code reference} value. The {@code viewshedVisibleColor} property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -2469,7 +2469,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedVisibleColor} property as a {@code reference} value. The {@code viewshedVisibleColor} property specifies the color of the scene geometry that is visible to the sensor. If not specified, the default value is lime, 50% transparent.
+    * Writes a value for the {@code viewshedVisibleColor} property as a {@code reference} value. The {@code viewshedVisibleColor} property specifies the color of geometry within the sensor volume that is visible from its origin. If not specified, the default value is lime, 50% transparent.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -2481,7 +2481,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code viewshedOccludedColor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code viewshedOccludedColor} property defines the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Gets the writer for the {@code viewshedOccludedColor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code viewshedOccludedColor} property defines the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     */
     @Nonnull
     public final ColorCesiumWriter getViewshedOccludedColorWriter() {
@@ -2489,7 +2489,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code viewshedOccludedColor} property. The {@code viewshedOccludedColor} property defines the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Opens and returns the writer for the {@code viewshedOccludedColor} property. The {@code viewshedOccludedColor} property defines the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     */
     @Nonnull
     public final ColorCesiumWriter openViewshedOccludedColorProperty() {
@@ -2498,7 +2498,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgba} value. The {@code viewshedOccludedColor} property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgba} value. The {@code viewshedOccludedColor} property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     * @param color The color.
     */
     public final void writeViewshedOccludedColorProperty(@Nonnull Color color) {
@@ -2509,7 +2509,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgba} value. The {@code viewshedOccludedColor} property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgba} value. The {@code viewshedOccludedColor} property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     * @param red The red component in the range 0 to 255.
     * @param green The green component in the range 0 to 255.
     * @param blue The blue component in the range 0 to 255.
@@ -2523,7 +2523,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgba} value. The {@code viewshedOccludedColor} property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgba} value. The {@code viewshedOccludedColor} property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -2535,7 +2535,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgba} value. The {@code viewshedOccludedColor} property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgba} value. The {@code viewshedOccludedColor} property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     * @param dates The dates at which the value is specified.
     * @param colors The color corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -2549,7 +2549,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgbaf} value. The {@code viewshedOccludedColor} property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgbaf} value. The {@code viewshedOccludedColor} property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     * @param color The color.
     */
     public final void writeViewshedOccludedColorPropertyRgbaf(@Nonnull Color color) {
@@ -2560,7 +2560,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgbaf} value. The {@code viewshedOccludedColor} property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgbaf} value. The {@code viewshedOccludedColor} property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     * @param red The red component in the range 0 to 1.0.
     * @param green The green component in the range 0 to 1.0.
     * @param blue The blue component in the range 0 to 1.0.
@@ -2574,7 +2574,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgbaf} value. The {@code viewshedOccludedColor} property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgbaf} value. The {@code viewshedOccludedColor} property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -2586,7 +2586,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgbaf} value. The {@code viewshedOccludedColor} property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Writes a value for the {@code viewshedOccludedColor} property as a {@code rgbaf} value. The {@code viewshedOccludedColor} property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     * @param dates The dates at which the value is specified.
     * @param colors The color corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -2600,7 +2600,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedOccludedColor} property as a {@code reference} value. The {@code viewshedOccludedColor} property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Writes a value for the {@code viewshedOccludedColor} property as a {@code reference} value. The {@code viewshedOccludedColor} property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     * @param value The reference.
     */
     public final void writeViewshedOccludedColorPropertyReference(Reference value) {
@@ -2611,7 +2611,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedOccludedColor} property as a {@code reference} value. The {@code viewshedOccludedColor} property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Writes a value for the {@code viewshedOccludedColor} property as a {@code reference} value. The {@code viewshedOccludedColor} property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     * @param value The reference.
     */
     public final void writeViewshedOccludedColorPropertyReference(String value) {
@@ -2622,7 +2622,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedOccludedColor} property as a {@code reference} value. The {@code viewshedOccludedColor} property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Writes a value for the {@code viewshedOccludedColor} property as a {@code reference} value. The {@code viewshedOccludedColor} property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -2634,7 +2634,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedOccludedColor} property as a {@code reference} value. The {@code viewshedOccludedColor} property specifies the color of the scene geometry that is not visible to the sensor. If not specified, the default value is red, 50% transparent.
+    * Writes a value for the {@code viewshedOccludedColor} property as a {@code reference} value. The {@code viewshedOccludedColor} property specifies the color of geometry within the sensor volume that is occluded from its origin. If not specified, the default value is red, 50% transparent.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -2646,7 +2646,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Gets the writer for the {@code viewshedResolution} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code viewshedResolution} property defines the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+    * Gets the writer for the {@code viewshedResolution} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code viewshedResolution} property defines the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
     */
     @Nonnull
     public final IntegerCesiumWriter getViewshedResolutionWriter() {
@@ -2654,7 +2654,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Opens and returns the writer for the {@code viewshedResolution} property. The {@code viewshedResolution} property defines the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+    * Opens and returns the writer for the {@code viewshedResolution} property. The {@code viewshedResolution} property defines the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
     */
     @Nonnull
     public final IntegerCesiumWriter openViewshedResolutionProperty() {
@@ -2663,7 +2663,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedResolution} property as a {@code number} value. The {@code viewshedResolution} property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+    * Writes a value for the {@code viewshedResolution} property as a {@code number} value. The {@code viewshedResolution} property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
     * @param value The value.
     */
     public final void writeViewshedResolutionProperty(int value) {
@@ -2674,7 +2674,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedResolution} property as a {@code number} value. The {@code viewshedResolution} property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+    * Writes a value for the {@code viewshedResolution} property as a {@code number} value. The {@code viewshedResolution} property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -2686,7 +2686,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedResolution} property as a {@code number} value. The {@code viewshedResolution} property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+    * Writes a value for the {@code viewshedResolution} property as a {@code number} value. The {@code viewshedResolution} property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
     * @param dates The dates at which the value is specified.
     * @param values The value corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -2700,7 +2700,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedResolution} property as a {@code reference} value. The {@code viewshedResolution} property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+    * Writes a value for the {@code viewshedResolution} property as a {@code reference} value. The {@code viewshedResolution} property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
     * @param value The reference.
     */
     public final void writeViewshedResolutionPropertyReference(Reference value) {
@@ -2711,7 +2711,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedResolution} property as a {@code reference} value. The {@code viewshedResolution} property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+    * Writes a value for the {@code viewshedResolution} property as a {@code reference} value. The {@code viewshedResolution} property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
     * @param value The reference.
     */
     public final void writeViewshedResolutionPropertyReference(String value) {
@@ -2722,7 +2722,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedResolution} property as a {@code reference} value. The {@code viewshedResolution} property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+    * Writes a value for the {@code viewshedResolution} property as a {@code reference} value. The {@code viewshedResolution} property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -2734,7 +2734,7 @@ public class RectangularSensorCesiumWriter extends CesiumPropertyWriter<Rectangu
     }
 
     /**
-    * Writes a value for the {@code viewshedResolution} property as a {@code reference} value. The {@code viewshedResolution} property specifies the resolution in pixels of the viewshed. If not specified, the default value is 2048.
+    * Writes a value for the {@code viewshedResolution} property as a {@code reference} value. The {@code viewshedResolution} property specifies the resolution of the viewshed, in pixels. If not specified, the default value is 2048.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */

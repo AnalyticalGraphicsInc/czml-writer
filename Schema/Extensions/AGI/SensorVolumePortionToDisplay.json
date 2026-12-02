@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Extensions/AGI/SensorVolumePortionToDisplay.json",
     "title": "SensorVolumePortionToDisplay",
-    "description": "The part of a sensor that should be displayed.",
+    "description": "The portion of a sensor volume to display.",
     "allOf": [
         { "$ref": "../../DeletableProperty.json" },
         { "$ref": "../../Extensions/AGI/SensorVolumePortionToDisplayValueProperty.json" },
@@ -19,11 +19,11 @@
     "properties": {
         "portionToDisplay": {
             "$ref": "../../Extensions/AGI/SensorVolumePortionToDisplayValue.json",
-            "description": "The part of a sensor to display."
+            "description": "The portion of a sensor volume to display."
         },
         "reference": {
             "$ref": "../../Values/ReferenceValue.json",
-            "description": "The part of a sensor to display, specified as a reference to another property."
+            "description": "The portion of a sensor volume to display, specified as a reference to another property."
         }
     }
 }

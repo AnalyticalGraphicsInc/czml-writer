@@ -2,83 +2,83 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Extensions/AGI/RectangularSensor.json",
     "title": "RectangularSensor",
-    "description": "A rectangular pyramid sensor volume taking into account occlusion of an ellipsoid, i.e., the globe.",
+    "description": "A rectangular-pyramid sensor volume originating at an object's position, defined by half-angles along its x- and y-axes and radial limits.",
     "type": "object",
     "czmlExtensionPrefix": "agi",
     "properties": {
         "show": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not the entire rectangular pyramid sensor is shown.",
+            "description": "Whether or not the entire sensor volume will be shown.",
             "default": true
         },
         "xHalfAngle": {
             "$ref": "../../Double.json",
-            "description": "The X half angle.",
+            "description": "The half-angle, in radians, between the sensor's principal axis and its lateral boundary in the x-axis direction.",
             "default": "π / 2"
         },
         "yHalfAngle": {
             "$ref": "../../Double.json",
-            "description": "The Y half angle.",
+            "description": "The half-angle, in radians, between the sensor's principal axis and its lateral boundary in the y-axis direction.",
             "default": "π / 2"
         },
         "minimumRadius": {
             "$ref": "../../Double.json",
-            "description": "The minimum radial limit of the sensor.",
+            "description": "The minimum radial extent of the sensor volume, in meters from its origin.",
             "default": 0.0
         },
         "maximumRadius": {
             "$ref": "../../Double.json",
-            "description": "The maximum radial limit of the sensor.",
+            "description": "The maximum radial extent of the sensor volume, in meters from its origin.",
             "default": "Infinity"
         },
         "radius": {
             "$ref": "../../Double.json",
-            "description": "The maximum radial limit of the sensor. Prefer specifying \"maximumRadius\" instead.",
+            "description": "The maximum radial extent of the sensor volume, in meters from its origin. Prefer `maximumRadius` instead.",
             "default": "Infinity"
         },
         "showIntersection": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not the intersection of the sensor with the Earth is shown.",
+            "description": "Whether or not the intersection of the sensor volume with the ellipsoid will be shown.",
             "default": true
         },
         "intersectionColor": {
             "$ref": "../../Color.json",
-            "description": "The color of the intersection of the sensor with the Earth.",
+            "description": "The color of the line representing the intersection of the sensor volume with the ellipsoid.",
             "default": "white"
         },
         "intersectionWidth": {
             "$ref": "../../Double.json",
-            "description": "The width of the intersection in pixels.",
+            "description": "The width, in pixels, of the line representing the intersection of the sensor volume with the ellipsoid.",
             "default": 1.0
         },
         "showLateralSurfaces": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not the lateral surfaces, i.e., the outer sides of the sensor, are shown.",
+            "description": "Whether or not the lateral surfaces, i.e., the outer sides of the sensor volume, are shown.",
             "default": true
         },
         "lateralSurfaceMaterial": {
             "$ref": "../../Material.json",
-            "description": "The material to use for the sensor's lateral surface, i.e., the outer sides of the sensor.",
+            "description": "The appearance of the sensor volume's lateral surfaces, i.e., its outer sides.",
             "default": "solid white"
         },
         "showEllipsoidSurfaces": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not ellipsoid surfaces are shown.",
+            "description": "Whether or not the portion of the ellipsoid within the sensor volume will be shown.",
             "default": true
         },
         "ellipsoidSurfaceMaterial": {
             "$ref": "../../Material.json",
-            "description": "The material to use for the sensor's ellipsoid surfaces.",
+            "description": "The appearance of the surface where the sensor volume intersects the ellipsoid.",
             "default": "solid white"
         },
         "showEllipsoidHorizonSurfaces": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not ellipsoid horizon surfaces are shown.",
+            "description": "Whether or not the surfaces formed where the sensor volume meets the ellipsoid horizon are shown.",
             "default": true
         },
         "ellipsoidHorizonSurfaceMaterial": {
             "$ref": "../../Material.json",
-            "description": "The material to use for the sensor's ellipsoid horizon surfaces.",
+            "description": "The appearance of the surfaces formed where the sensor volume meets the ellipsoid horizon.",
             "default": "solid white"
         },
         "showDomeSurfaces": {
@@ -88,67 +88,67 @@
         },
         "domeSurfaceMaterial": {
             "$ref": "../../Material.json",
-            "description": "The material to use for the sensor's dome surfaces.",
+            "description": "The appearance of the sensor volume's dome surfaces.",
             "default": "solid white"
         },
         "portionToDisplay": {
             "$ref": "../../Extensions/AGI/SensorVolumePortionToDisplay.json",
-            "description": "What part of the sensor should be displayed.",
+            "description": "The portion of the sensor volume to display.",
             "default": "COMPLETE"
         },
         "environmentConstraint": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not the sensor will be occluded by objects in the current view of the environment, e.g. visible terrain or models.",
+            "description": "Whether or not the sensor volume discards portions occluded by the environment, e.g. terrain or models.",
             "default": false
         },
         "showEnvironmentOcclusion": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not the portion of the sensor occluded by the environment will be drawn with the environmentOcclusionMaterial.",
+            "description": "Whether or not the portion of the sensor volume occluded by the environment will be drawn with `environmentOcclusionMaterial`. Requires `environmentConstraint` to be true.",
             "default": false
         },
         "environmentOcclusionMaterial": {
             "$ref": "../../Material.json",
-            "description": "The material to use for the portion of the sensor occluded by the environment.",
+            "description": "The appearance of the portion of the sensor volume occluded by the environment.",
             "default": "solid white"
         },
         "showEnvironmentIntersection": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not a line showing where the sensor intersects the environment will be drawn.",
+            "description": "Whether or not a line showing where the sensor volume intersects the environment will be drawn.",
             "default": false
         },
         "environmentIntersectionColor": {
             "$ref": "../../Color.json",
-            "description": "The color of the intersection line between the sensor and the environment.",
+            "description": "The color of the line where the sensor volume intersects the environment.",
             "default": "white"
         },
         "environmentIntersectionWidth": {
             "$ref": "../../Double.json",
-            "description": "The width in meters of the intersection line between the sensor and the environment.",
+            "description": "The width of the line where the sensor volume intersects the environment, in meters.",
             "default": 5.0
         },
         "showThroughEllipsoid": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not a sensor intersecting the ellipsoid is drawn through the ellipsoid and potentially out to the other side.",
+            "description": "Whether or not a sensor volume intersecting the ellipsoid will be drawn through the ellipsoid and potentially out to the other side.",
             "default": false
         },
         "showViewshed": {
             "$ref": "../../Boolean.json",
-            "description": "Whether or not the viewshed of the sensor will be drawn.",
+            "description": "Whether or not the viewshed will be shown. A viewshed classifies geometry within the sensor volume as visible or occluded from its origin.",
             "default": false
         },
         "viewshedVisibleColor": {
             "$ref": "../../Color.json",
-            "description": "The color of the scene geometry that is visible to the sensor.",
+            "description": "The color of geometry within the sensor volume that is visible from its origin.",
             "default": "lime, 50% transparent"
         },
         "viewshedOccludedColor": {
             "$ref": "../../Color.json",
-            "description": "The color of the scene geometry that is not visible to the sensor.",
+            "description": "The color of geometry within the sensor volume that is occluded from its origin.",
             "default": "red, 50% transparent"
         },
         "viewshedResolution": {
             "$ref": "../../Integer.json",
-            "description": "The resolution in pixels of the viewshed.",
+            "description": "The resolution of the viewshed, in pixels.",
             "default": 2048
         }
     }
