@@ -17,6 +17,8 @@ import javax.annotation.Nullable;
 @Internal
 @Deprecated
 public final class PathHelper {
+    public static final char volumeSeparatorChar = ':';
+
     private PathHelper() {}
 
     /**
@@ -48,7 +50,7 @@ public final class PathHelper {
         String result = new File(path1, path2).getPath();
 
         char c = lastChar(path2);
-        if (isSlash(c))
+        if (isDirectorySeparator(c))
             result += c;
 
         return result;
@@ -67,14 +69,14 @@ public final class PathHelper {
             return false;
 
         int length = path.length();
-        return length >= 1 && isSlash(path.charAt(0)) || length >= 2 && path.charAt(1) == ':';
+        return length >= 1 && isDirectorySeparator(path.charAt(0)) || length >= 2 && path.charAt(1) == volumeSeparatorChar;
     }
 
     private static char lastChar(@Nonnull String s) {
         return s.charAt(s.length() - 1);
     }
 
-    private static boolean isSlash(char c) {
+    private static boolean isDirectorySeparator(char c) {
         return c == '\\' || c == '/';
     }
 }

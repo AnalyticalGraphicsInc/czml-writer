@@ -399,6 +399,19 @@ public final class FormatHelper {
                 }
                 return format;
             }
+            case 'n':
+            case 'N': {
+                // .NET's number format is the fixed-point format with locale-specific
+                // grouping separators.  Its default precision is two fractional digits.
+                NumberFormat numberFormat = NumberFormat.getNumberInstance(locale);
+                numberFormat.setGroupingUsed(true);
+                if (precision == -1) {
+                    precision = 2;
+                }
+                numberFormat.setMinimumFractionDigits(precision);
+                numberFormat.setMaximumFractionDigits(precision);
+                return new PaddingDecimalFormat(numberFormat, width);
+            }
             case 'd':
             case 'D': {
                 PaddingDecimalFormat format = new PaddingDecimalFormat(locale, null, width);

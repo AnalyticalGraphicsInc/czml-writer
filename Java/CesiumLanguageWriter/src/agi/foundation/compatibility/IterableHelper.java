@@ -14,7 +14,6 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 /**
  * Helper class for Iterable methods.
@@ -53,14 +52,6 @@ public final class IterableHelper {
 
     private static <TSource> TSource throwNoElements() {
         throw new IllegalStateException("Sequence contains no elements");
-    }
-
-    private static <TSource> TSource throwNoMatch() {
-        throw new IllegalStateException("Sequence contains no matching element");
-    }
-
-    private static <TSource> TSource returnNull() {
-        return null;
     }
 
     /**

@@ -6,6 +6,7 @@ import agi.foundation.compatibility.annotations.CS2JInfo;
 import agi.foundation.compatibility.annotations.CS2JWarning;
 import agi.foundation.compatibility.ArgumentException;
 import agi.foundation.compatibility.ArgumentNullException;
+import agi.foundation.compatibility.ArrayHelper;
 import agi.foundation.compatibility.CultureInfoHelper;
 import agi.foundation.compatibility.DateTimeFormatInfo;
 import agi.foundation.compatibility.DateTimeHelper;
@@ -79,7 +80,7 @@ public final class GregorianDate implements Comparable<GregorianDate>, IEquatabl
         */
         private static String[] buildDateTimePatterns(String[] patterns, int maximumFractionalSeconds) {
             ArrayList<String> result = new ArrayList<String>(patterns.length * (maximumFractionalSeconds + 1));
-            for (final String s : patterns) {
+            for (final String s : ArrayHelper.arrayAsList(patterns)) {
                 if (StringHelper.endsWith(s, ".f*", StringComparison.ORDINAL)) {
                     result.add(StringHelper.replace(s, ".f*", ""));
                     StringBuilder newStr = StringHelper.createStringBuilder(maximumFractionalSeconds);

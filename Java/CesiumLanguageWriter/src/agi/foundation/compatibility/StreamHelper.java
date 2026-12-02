@@ -76,7 +76,8 @@ public final class StreamHelper {
         assertNonNull(b, "b");
 
         try {
-            return stream.read(b, off, len);
+            int bytesRead = stream.read(b, off, len);
+            return bytesRead == -1 ? 0 : bytesRead;
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

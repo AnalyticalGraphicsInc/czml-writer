@@ -2,7 +2,6 @@ package agi.foundation.compatibility;
 
 import agi.foundation.compatibility.annotations.Internal;
 
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -29,18 +28,24 @@ public final class DateTimeHelper {
     private DateTimeHelper() {}
 
     /**
-     * represents the number of 100 nanosecond ticks between the .NET epoch of 00:00:00,
-     * January 1, 0001 and the Java time epoch of 1970-01-01T00:00:00Z
+     * Represents the number of 100 nanosecond ticks between the .NET epoch of 00:00:00,
+     * January 1, 0001 and the Java epoch of January 1, 1970.
      */
     private static final long ticksBetweenDotNetAndJavaEpochs = 621355968000000000L;
 
     static final int nanosecondsPerMillisecond = 1_000_000;
     static final int millisecondsPerSecond = 1_000;
+    static final int secondsPerMinute = 60;
+    static final int minutesPerHour = 60;
+    static final int hoursPerDay = 24;
 
     static final int nanosecondsPerTick = 100;
 
-    static final int ticksPerMillisecond = nanosecondsPerMillisecond / nanosecondsPerTick;
-    static final int ticksPerSecond = ticksPerMillisecond * millisecondsPerSecond;
+    static final long ticksPerMillisecond = nanosecondsPerMillisecond / nanosecondsPerTick;
+    static final long ticksPerSecond = ticksPerMillisecond * millisecondsPerSecond;
+    static final long ticksPerMinute = ticksPerSecond * secondsPerMinute;
+    static final long ticksPerHour = ticksPerMinute * minutesPerHour;
+    static final long ticksPerDay = ticksPerHour * hoursPerDay;
 
     @Nonnull
     private static final ZonedDateTime minValue = ZonedDateTime.of(LocalDateTime.of(1, 1, 1, 0, 0, 0), ZoneOffset.UTC);
@@ -75,9 +80,11 @@ public final class DateTimeHelper {
     @Nonnull
     public static ZonedDateTime create(long ticks, @Nonnull ZoneId kind) {
         long ticksSinceJavaEpoch = ticks - ticksBetweenDotNetAndJavaEpochs;
-        long seconds = ticksSinceJavaEpoch / ticksPerSecond;
-        long nanosecondRemainder = (ticksSinceJavaEpoch % ticksPerSecond) * nanosecondsPerTick;
-        return ZonedDateTime.ofInstant(Instant.ofEpochSecond(seconds, nanosecondRemainder), kind);
+        long epochDay = Math.floorDiv(ticksSinceJavaEpoch, ticksPerDay);
+        long ticksOfDay = Math.floorMod(ticksSinceJavaEpoch, ticksPerDay);
+        LocalDate localDate = LocalDate.ofEpochDay(epochDay);
+        LocalTime localTime = LocalTime.ofNanoOfDay(ticksOfDay * nanosecondsPerTick);
+        return ZonedDateTime.of(LocalDateTime.of(localDate, localTime), kind);
     }
 
     /**
@@ -227,8 +234,10 @@ public final class DateTimeHelper {
      * Gets the number of ticks that represent the date and time of a given instance.
      */
     public static long getTicks(@Nonnull ZonedDateTime dateTime) {
-        Instant instant = dateTime.toInstant();
-        return instant.getEpochSecond() * ticksPerSecond + instant.getNano() / nanosecondsPerTick + ticksBetweenDotNetAndJavaEpochs;
+        LocalDateTime localDateTime = dateTime.toLocalDateTime();
+        long epochDay = localDateTime.toLocalDate().toEpochDay();
+        long nanoOfDay = localDateTime.toLocalTime().toNanoOfDay();
+        return epochDay * ticksPerDay + nanoOfDay / nanosecondsPerTick + ticksBetweenDotNetAndJavaEpochs;
     }
 
     /**
@@ -275,14 +284,155 @@ public final class DateTimeHelper {
         if (format.startsWith("%")) {
             format = format.substring(1);
         }
-        // day of week in .NET: 3 or 4 'd'. In Java: 'E'.
-        format = format.replace("dddd", "EEEE").replace("ddd", "EEE");
-        // AM/PM in .NET: 'tt'. In Java: 'a'
-        // (not supported by Java: .NET single 't' for first character of AM/PM)
-        format = format.replace("tt", "a").replace("t", "a");
-        // period/era in .NET: 'g'. In Java: 'G'
-        format = format.replace("g", "G");
-        return format;
+        assert format != null;
+
+        // Adjust format specifiers for Java.
+        CustomFormatTokenTranslator translator = new CustomFormatTokenTranslator(format);
+        return translator.translate();
+    }
+
+    private static final class CustomFormatTokenTranslator {
+        private static final char NO_DELIMITER = '\0';
+        /**
+         * Represents a literal single quote in a Java date-time format pattern.
+         */
+        @Nonnull
+        private static final String ESCAPED_QUOTE = "''";
+        @Nonnull
+        private final String format;
+        @Nonnull
+        private final StringBuilder result;
+        private int index;
+        private char activeDelimiter = NO_DELIMITER;
+
+        private CustomFormatTokenTranslator(@Nonnull String format) {
+            this.format = format;
+            result = new StringBuilder(format.length());
+        }
+
+        @Nonnull
+        private String translate() {
+            while (hasInput()) {
+                char c = current();
+
+                if (c == '\\') {
+                    advance();
+                    if (hasInput()) {
+                        c = current();
+                        if (activeDelimiter != NO_DELIMITER) {
+                            if (c == '\'') {
+                                append(ESCAPED_QUOTE);
+                            } else {
+                                append(c);
+                            }
+                        } else {
+                            appendJavaLiteral(c);
+                        }
+                        advance();
+                    } else {
+                        append(c);
+                    }
+                } else if (c == '\'') {
+                    if (activeDelimiter == NO_DELIMITER) {
+                        activeDelimiter = c;
+                    } else if (activeDelimiter == c) {
+                        activeDelimiter = NO_DELIMITER;
+                    }
+
+                    if (activeDelimiter == '"') {
+                        append(ESCAPED_QUOTE);
+                    } else {
+                        append(c);
+                    }
+                    advance();
+                } else if (c == '"') {
+                    if (activeDelimiter == NO_DELIMITER) {
+                        activeDelimiter = c;
+                        append('\'');
+                    } else if (activeDelimiter == c) {
+                        activeDelimiter = NO_DELIMITER;
+                        append('\'');
+                    } else {
+                        append(c);
+                    }
+                    advance();
+                } else if (activeDelimiter != NO_DELIMITER) {
+                    append(c);
+                    advance();
+                } else if (c == 'd') {
+                    // day of week in .NET: 3 or 4 'd'. In Java: 'E'.
+                    if (tryConsume("dddd")) {
+                        append("EEEE");
+                    } else if (tryConsume("ddd")) {
+                        append("EEE");
+                    } else {
+                        append(c);
+                        advance();
+                    }
+                } else if (c == 't') {
+                    // AM/PM in .NET: 'tt'. In Java: 'a'
+                    // (not supported by Java: single 't' for first character of AM/PM)
+                    if (tryConsume("tt")) {
+                        append('a');
+                    } else {
+                        advance();
+                        append('a');
+                    }
+                } else if (c == 'f') {
+                    // fractional seconds in .NET: 'f'. In Java: 'S'.
+                    append('S');
+                    advance();
+                } else if (c == 'g') {
+                    // period/era in .NET: 'g'. In Java: 'G'
+                    append('G');
+                    advance();
+                } else {
+                    append(c);
+                    advance();
+                }
+            }
+
+            return result.toString();
+        }
+
+        private boolean hasInput() {
+            return index < format.length();
+        }
+
+        private char current() {
+            return format.charAt(index);
+        }
+
+        private void advance() {
+            ++index;
+        }
+
+        private boolean tryConsume(@Nonnull String token) {
+            if (format.startsWith(token, index)) {
+                index += token.length();
+                return true;
+            }
+
+            return false;
+        }
+
+        private void append(char c) {
+            result.append(c);
+        }
+
+        private void append(@Nonnull String s) {
+            result.append(s);
+        }
+
+        private void appendJavaLiteral(char c) {
+            if (c == '\'') {
+                append(ESCAPED_QUOTE);
+            } else {
+                append('\'');
+                append(c);
+                append('\'');
+            }
+        }
     }
 
     @Nonnull

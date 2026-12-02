@@ -289,9 +289,9 @@ public class CesiumOutputStream {
 
     @Nonnull
     private static String toCharAsUnicode(char c) {
-        char h1 = intToHex((c >>> 12) & '\u000f');
-        char h2 = intToHex((c >>> 8) & '\u000f');
-        char h3 = intToHex((c >>> 4) & '\u000f');
+        char h1 = intToHex((c >> 12) & '\u000f');
+        char h2 = intToHex((c >> 8) & '\u000f');
+        char h3 = intToHex((c >> 4) & '\u000f');
         char h4 = intToHex(c & '\u000f');
         return new String(new char[] {
             '\\',

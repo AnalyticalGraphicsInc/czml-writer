@@ -103,11 +103,11 @@ public final class StringHelper {
     }
 
     public static boolean isEmpty(@Nullable String str) {
-        return str != null && str.length() == 0;
+        return str != null && str.isEmpty();
     }
 
     /**
-     * Indicates whether the specified string is null or an Empty string.
+     * Indicates whether the specified string is null or an empty string.
      *
      * @param str
      *            The string.
@@ -115,7 +115,7 @@ public final class StringHelper {
      *         false.
      */
     public static boolean isNullOrEmpty(@Nullable String str) {
-        return str == null || str.length() == 0;
+        return str == null || str.isEmpty();
     }
 
     public static boolean isNotNullOrEmpty(@Nullable String str) {
@@ -182,10 +182,10 @@ public final class StringHelper {
         assertNonNegative(count, "count");
 
         boolean removeEmptyEntries = options == StringSplitOptions.REMOVE_EMPTY_ENTRIES;
-        if (count == 0 || removeEmptyEntries && s.length() == 0)
+        if (count == 0 || removeEmptyEntries && s.isEmpty())
             return emptyStringArray;
 
-        if (count == 1 || s.length() == 0) {
+        if (count == 1 || s.isEmpty()) {
             return new String[] {
                 s
             };
@@ -361,37 +361,6 @@ public final class StringHelper {
         return result.toString();
     }
 
-    private static boolean getIgnoreCase(@Nonnull StringComparison comparisonType) {
-        switch (comparisonType) {
-        case CURRENT_CULTURE_IGNORE_CASE:
-        case INVARIANT_CULTURE_IGNORE_CASE:
-        case ORDINAL_IGNORE_CASE:
-            return true;
-        case CURRENT_CULTURE:
-        case INVARIANT_CULTURE:
-        case ORDINAL:
-            return false;
-        default:
-            throw new ArgumentOutOfRangeException();
-        }
-    }
-
-    @Nonnull
-    private static Locale getLocale(@Nonnull StringComparison comparisonType) {
-        switch (comparisonType) {
-        case INVARIANT_CULTURE:
-        case INVARIANT_CULTURE_IGNORE_CASE:
-        case ORDINAL:
-        case ORDINAL_IGNORE_CASE:
-            return CultureInfoHelper.getInvariantCulture();
-        case CURRENT_CULTURE:
-        case CURRENT_CULTURE_IGNORE_CASE:
-            return CultureInfoHelper.getCurrentCulture();
-        default:
-            throw new ArgumentOutOfRangeException();
-        }
-    }
-
     /**
      * Compares two specified String objects, ignoring or honoring their case, and using
      * culture-specific information to influence the comparison.
@@ -479,7 +448,37 @@ public final class StringHelper {
      * @return An integer indicating the lexical relationship between the two comparands.
      */
     public static int compare(@Nullable String strA, int indexA, @Nullable String strB, int indexB, int length, @Nonnull StringComparison comparisonType) {
-        return compare(strA, indexA, strB, indexB, length, getIgnoreCase(comparisonType), getLocale(comparisonType));
+        if (comparisonType == StringComparison.ORDINAL) {
+            return compareOrdinal(strA, indexA, strB, indexB, length);
+        }
+
+        return compare(strA, indexA, strB, indexB, length, StringComparisonInfo.getIgnoreCase(comparisonType), StringComparisonInfo.getLocale(comparisonType));
+    }
+
+    private static int compareOrdinal(@Nullable String strA, int indexA, @Nullable String strB, int indexB, int length) {
+        if (length == 0)
+            return 0;
+        if (strA == null)
+            return strB == null ? 0 : -1;
+        if (strB == null)
+            return 1;
+        assertNonNegative(length, "length");
+        assertNonNegative(indexA, "indexA");
+        assertNonNegative(indexB, "indexB");
+        if (indexA > strA.length())
+            ArgumentOutOfRangeException._throw("indexA");
+        if (indexB > strB.length())
+            ArgumentOutOfRangeException._throw("indexB");
+
+        int lengthA = Math.min(length, strA.length() - indexA);
+        int lengthB = Math.min(length, strB.length() - indexB);
+        int commonLength = Math.min(lengthA, lengthB);
+        for (int i = 0; i < commonLength; ++i) {
+            int difference = strA.charAt(indexA + i) - strB.charAt(indexB + i);
+            if (difference != 0)
+                return difference;
+        }
+        return lengthA - lengthB;
     }
 
     /**
@@ -744,10 +743,7 @@ public final class StringHelper {
      * @return true if value matches the beginning of this string; otherwise, false.
      */
     public static boolean startsWith(@Nonnull String s, @Nonnull String value) {
-        assertNonNull(s, "s");
-        assertNonNull(value, "value");
-
-        return s.startsWith(value);
+        return startsWith(s, value, StringComparison.ORDINAL);
     }
 
     /**
@@ -768,11 +764,43 @@ public final class StringHelper {
         assertNonNull(s, "s");
         assertNonNull(value, "value");
 
-        if (getIgnoreCase(comparisonType)) {
-            Locale locale = getLocale(comparisonType);
+        if (comparisonType == StringComparison.ORDINAL) {
+            return s.startsWith(value);
+        }
+        if (comparisonType == StringComparison.ORDINAL_IGNORE_CASE) {
+            return s.regionMatches(true, 0, value, 0, value.length());
+        }
 
-            s = s.toUpperCase(locale);
-            value = value.toUpperCase(locale);
+        return startsWith(s, value, StringComparisonInfo.getIgnoreCase(comparisonType), StringComparisonInfo.getLocale(comparisonType));
+    }
+
+    /**
+     * Determines whether the beginning of this string matches the specified string when
+     * compared using the specified culture.
+     *
+     * @param s
+     *            The string to search.
+     * @param value
+     *            The String object to compare.
+     * @param ignoreCase
+     *            true to ignore case when comparing this string and value; otherwise,
+     *            false.
+     * @param culture
+     *            Cultural information that determines how this string and value are
+     *            compared. If culture is null, the current culture is used.
+     * @return true if the value parameter matches the beginning of this string;
+     *         otherwise, false.
+     */
+    public static boolean startsWith(@Nonnull String s, @Nonnull String value, boolean ignoreCase, @Nullable Locale culture) {
+        assertNonNull(s, "s");
+        assertNonNull(value, "value");
+
+        if (ignoreCase) {
+            if (culture == null)
+                culture = CultureInfoHelper.getCurrentCulture();
+
+            s = s.toUpperCase(culture);
+            value = value.toUpperCase(culture);
         }
 
         return s.startsWith(value);
@@ -796,11 +824,43 @@ public final class StringHelper {
         assertNonNull(s, "s");
         assertNonNull(value, "value");
 
-        if (getIgnoreCase(comparisonType)) {
-            Locale locale = getLocale(comparisonType);
+        if (comparisonType == StringComparison.ORDINAL) {
+            return s.endsWith(value);
+        }
+        if (comparisonType == StringComparison.ORDINAL_IGNORE_CASE) {
+            return s.regionMatches(true, s.length() - value.length(), value, 0, value.length());
+        }
 
-            s = s.toUpperCase(locale);
-            value = value.toUpperCase(locale);
+        return endsWith(s, value, StringComparisonInfo.getIgnoreCase(comparisonType), StringComparisonInfo.getLocale(comparisonType));
+    }
+
+    /**
+     * Determines whether the end of this string matches the specified string when
+     * compared using the specified culture.
+     *
+     * @param s
+     *            The string to search.
+     * @param value
+     *            The String object to compare.
+     * @param ignoreCase
+     *            true to ignore case when comparing this string and value; otherwise,
+     *            false.
+     * @param culture
+     *            Cultural information that determines how this string and value are
+     *            compared. If culture is null, the current culture is used.
+     * @return true if the value parameter matches the end of this string; otherwise,
+     *         false.
+     */
+    public static boolean endsWith(@Nonnull String s, @Nonnull String value, boolean ignoreCase, @Nullable Locale culture) {
+        assertNonNull(s, "s");
+        assertNonNull(value, "value");
+
+        if (ignoreCase) {
+            if (culture == null)
+                culture = CultureInfoHelper.getCurrentCulture();
+
+            s = s.toUpperCase(culture);
+            value = value.toUpperCase(culture);
         }
 
         return s.endsWith(value);
@@ -818,7 +878,7 @@ public final class StringHelper {
      * @param comparisonType
      *            One of the StringComparison values.
      * @return The index position of the value parameter if that string is found, or -1 if
-     *         it is not. If value is Empty, the return value is 0.
+     *         it is not. If value is empty, the return value is 0.
      */
     public static int indexOf(@Nonnull String s, @Nonnull String value, @Nonnull StringComparison comparisonType) {
         return indexOf(s, value, 0, comparisonType);
@@ -838,7 +898,7 @@ public final class StringHelper {
      * @param comparisonType
      *            One of the StringComparison values.
      * @return The index position of the value parameter if that string is found, or -1 if
-     *         it is not. If value is Empty, the return value is startIndex.
+     *         it is not. If value is empty, the return value is startIndex.
      */
     public static int indexOf(@Nonnull String s, @Nonnull String value, int startIndex, @Nonnull StringComparison comparisonType) {
         assertNonNull(s, "s");
@@ -847,14 +907,31 @@ public final class StringHelper {
         if (startIndex > s.length())
             ArgumentOutOfRangeException._throw("startIndex", "startIndex must be less than length of string.");
 
-        if (getIgnoreCase(comparisonType)) {
-            Locale locale = getLocale(comparisonType);
+        if (comparisonType == StringComparison.ORDINAL) {
+            return s.indexOf(value, startIndex);
+        }
+        if (comparisonType == StringComparison.ORDINAL_IGNORE_CASE) {
+            return indexOfOrdinalIgnoreCase(s, value, startIndex);
+        }
+
+        if (StringComparisonInfo.getIgnoreCase(comparisonType)) {
+            Locale locale = StringComparisonInfo.getLocale(comparisonType);
 
             s = s.toLowerCase(locale);
             value = value.toLowerCase(locale);
         }
 
         return s.indexOf(value, startIndex);
+    }
+
+    private static int indexOfOrdinalIgnoreCase(@Nonnull String s, @Nonnull String value, int startIndex) {
+        int lastStartIndex = s.length() - value.length();
+        for (int i = startIndex; i <= lastStartIndex; ++i) {
+            if (s.regionMatches(true, i, value, 0, value.length())) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     /**
@@ -881,7 +958,7 @@ public final class StringHelper {
      *            The zero-based starting character position of a substring in this
      *            instance.
      * @return A string that is equivalent to the substring that begins at startIndex in
-     *         this instance, or Empty if startIndex is equal to the length of this
+     *         this instance, or empty if startIndex is equal to the length of this
      *         instance.
      */
     public static String substring(@Nonnull String s, int startIndex) {
@@ -900,7 +977,7 @@ public final class StringHelper {
      * @param length
      *            The number of characters in the substring.
      * @return A string that is equivalent to the substring of length length that begins
-     *         at startIndex in this instance, or Empty if startIndex is equal to the
+     *         at startIndex in this instance, or empty if startIndex is equal to the
      *         length of this instance and length is zero.
      */
     @Nonnull
@@ -941,11 +1018,58 @@ public final class StringHelper {
     public static String replace(@Nonnull String s, @Nonnull String oldValue, @Nullable String newValue) {
         assertNonNull(s, "s");
         assertNonNull(oldValue, "oldValue");
-
-        if (oldValue.length() == 0)
+        if (oldValue.isEmpty())
             ArgumentException._throw("String cannot be of zero length.", "oldValue");
 
-        return s.replace(oldValue, nullToEmpty(newValue));
+        newValue = nullToEmpty(newValue);
+
+        int matchIndex = s.indexOf(oldValue);
+        if (matchIndex < 0) {
+            // No matches
+            return s;
+        }
+
+        // Find and store all match indices.
+        IntBuffer matchIndices = new IntBuffer();
+        do {
+            matchIndices.add(matchIndex);
+            matchIndex = s.indexOf(oldValue, matchIndex + oldValue.length());
+        } while (matchIndex >= 0);
+
+        // Pre-compute the length of the result.
+        int resultLength = s.length() + matchIndices.size() * (newValue.length() - oldValue.length());
+        StringBuilder result = new StringBuilder(resultLength);
+
+        // Apply replacements into result buffer.
+        int sourceIndex = 0;
+        for (int i = 0; i < matchIndices.size(); ++i) {
+            matchIndex = matchIndices.get(i);
+            result.append(s, sourceIndex, matchIndex);
+            result.append(newValue);
+            sourceIndex = matchIndex + oldValue.length();
+        }
+        result.append(s, sourceIndex, s.length());
+        return result.toString();
+    }
+
+    private static final class IntBuffer {
+        @Nonnull
+        private int[] values = new int[8];
+        private int count;
+
+        public void add(int value) {
+            if (count == values.length)
+                values = Arrays.copyOf(values, values.length * 2);
+            values[count++] = value;
+        }
+
+        public int get(int index) {
+            return values[index];
+        }
+
+        public int size() {
+            return count;
+        }
     }
 
     /**
@@ -1058,5 +1182,46 @@ public final class StringHelper {
     @Nonnull
     static String nullToEmpty(@Nullable Object o) {
         return o == null ? empty : o.toString();
+    }
+
+    private static final class StringComparisonInfo {
+        @Nonnull
+        private static final boolean[] ignoreCase;
+        @Nonnull
+        private static final boolean[] usesCurrentCulture;
+
+        static {
+            assert valuesMatchOrdinals();
+
+            ignoreCase = new boolean[StringComparison.values().length];
+            ignoreCase[StringComparison.CURRENT_CULTURE_IGNORE_CASE.getValue()] = true;
+            ignoreCase[StringComparison.INVARIANT_CULTURE_IGNORE_CASE.getValue()] = true;
+            ignoreCase[StringComparison.ORDINAL_IGNORE_CASE.getValue()] = true;
+
+            usesCurrentCulture = new boolean[StringComparison.values().length];
+            usesCurrentCulture[StringComparison.CURRENT_CULTURE.getValue()] = true;
+            usesCurrentCulture[StringComparison.CURRENT_CULTURE_IGNORE_CASE.getValue()] = true;
+        }
+
+        /**
+         * We need all StringComparison values to match their ordinals.
+         */
+        private static boolean valuesMatchOrdinals() {
+            StringComparison[] values = StringComparison.values();
+            for (int i = 0; i < values.length; ++i) {
+                if (values[i].getValue() != i)
+                    return false;
+            }
+            return true;
+        }
+
+        public static boolean getIgnoreCase(@Nonnull StringComparison comparisonType) {
+            return ignoreCase[comparisonType.getValue()];
+        }
+
+        @Nonnull
+        public static Locale getLocale(@Nonnull StringComparison comparisonType) {
+            return usesCurrentCulture[comparisonType.getValue()] ? CultureInfoHelper.getCurrentCulture() : CultureInfoHelper.getInvariantCulture();
+        }
     }
 }
