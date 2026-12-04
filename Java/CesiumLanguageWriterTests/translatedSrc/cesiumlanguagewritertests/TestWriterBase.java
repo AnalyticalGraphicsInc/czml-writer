@@ -205,11 +205,14 @@ public abstract class TestWriterBase {
         {
             PositionList positionList = value instanceof PositionList ? (PositionList) value : null;
             if (!ObjectHelper.referenceEquals(positionList, null)) {
-                final Map<String, Object> tempCollection$3 = MapHelper.create();
-                MapHelper.add(tempCollection$3, PositionListCesiumWriter.CartesianPropertyName, IterableHelper.selectMany(positionList, Func2.<Cartesian, Iterable<Object>> of((Cartesian o) -> {
+                Map<String, Object> properties = MapHelper.create();
+                if (positionList.getReferenceFrame() != null) {
+                    MapHelper.add(properties, PositionListCesiumWriter.ReferenceFramePropertyName, positionList.getReferenceFrame());
+                }
+                MapHelper.add(properties, PositionListCesiumWriter.CartesianPropertyName, IterableHelper.selectMany(positionList, Func2.<Cartesian, Iterable<Object>> of((Cartesian o) -> {
                     return decompose(o);
                 })));
-                return createExpectedJson(tempCollection$3);
+                return createExpectedJson(properties);
             }
         }
         if (value instanceof Cartographic) {
@@ -231,12 +234,12 @@ public abstract class TestWriterBase {
         {
             UnitSphericalList unitSphericalList = value instanceof UnitSphericalList ? (UnitSphericalList) value : null;
             if (!ObjectHelper.referenceEquals(unitSphericalList, null)) {
-                final Map<String, Object> tempCollection$4 = MapHelper.create();
-                MapHelper.add(tempCollection$4, DirectionListCesiumWriter.UnitSphericalPropertyName,
+                final Map<String, Object> tempCollection$3 = MapHelper.create();
+                MapHelper.add(tempCollection$3, DirectionListCesiumWriter.UnitSphericalPropertyName,
                         IterableHelper.selectMany(unitSphericalList, Func2.<UnitSpherical, Iterable<Object>> of((UnitSpherical o) -> {
                             return decompose(o);
                         })));
-                return createExpectedJson(tempCollection$4);
+                return createExpectedJson(tempCollection$3);
             }
         }
         if (value instanceof Spherical) {
@@ -246,11 +249,11 @@ public abstract class TestWriterBase {
         {
             SphericalList sphericalList = value instanceof SphericalList ? (SphericalList) value : null;
             if (!ObjectHelper.referenceEquals(sphericalList, null)) {
-                final Map<String, Object> tempCollection$5 = MapHelper.create();
-                MapHelper.add(tempCollection$5, DirectionListCesiumWriter.SphericalPropertyName, IterableHelper.selectMany(sphericalList, Func2.<Spherical, Iterable<Object>> of((Spherical o) -> {
+                final Map<String, Object> tempCollection$4 = MapHelper.create();
+                MapHelper.add(tempCollection$4, DirectionListCesiumWriter.SphericalPropertyName, IterableHelper.selectMany(sphericalList, Func2.<Spherical, Iterable<Object>> of((Spherical o) -> {
                     return decompose(o);
                 })));
-                return createExpectedJson(tempCollection$5);
+                return createExpectedJson(tempCollection$4);
             }
         }
         {
@@ -404,7 +407,23 @@ public abstract class TestWriterBase {
 
     public static final class NearFarScalarList extends ArrayList<NearFarScalar> {}
 
-    public static final class PositionList extends ArrayList<Cartesian> {}
+    public static final class PositionList extends ArrayList<Cartesian> {
+        public PositionList() {}
+
+        public PositionList(String referenceFrame) {
+            setReferenceFrame(referenceFrame);
+        }
+
+        public final String getReferenceFrame() {
+            return backingField$ReferenceFrame;
+        }
+
+        public final void setReferenceFrame(String value) {
+            backingField$ReferenceFrame = value;
+        }
+
+        private String backingField$ReferenceFrame;
+    }
 
     public static final class ShapeList extends ArrayList<Rectangular> {}
 

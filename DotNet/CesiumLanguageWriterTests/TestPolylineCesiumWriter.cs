@@ -45,6 +45,26 @@ namespace CesiumLanguageWriterTests
         }
 
         [Test]
+        public void TestInertialCartesianPositions()
+        {
+            var expected = new PositionList("INERTIAL")
+            {
+                new Cartesian(1234.0, 2345.0, 3456.0),
+                new Cartesian(-4567.0, 5678.0, 6789.0),
+            };
+
+            using (var packet = OpenPacket())
+            using (var polyline = packet.OpenPolylineProperty())
+            using (var positions = polyline.OpenPositionsProperty())
+            {
+                positions.WriteReferenceFrame(expected.ReferenceFrame);
+                positions.WriteCartesian(expected);
+            }
+
+            AssertPropertyJson(PolylineCesiumWriter.PositionsPropertyName, expected);
+        }
+
+        [Test]
         public void TestArcType()
         {
             const CesiumArcType expected = CesiumArcType.Rhumb;

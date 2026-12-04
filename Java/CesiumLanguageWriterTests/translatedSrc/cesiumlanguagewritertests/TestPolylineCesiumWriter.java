@@ -60,6 +60,26 @@ public class TestPolylineCesiumWriter extends TestCesiumPropertyWriter<PolylineC
     }
 
     @Test
+    public final void testInertialCartesianPositions() {
+        final PositionList tempCollection$0 = new PositionList("INERTIAL");
+        tempCollection$0.add(new Cartesian(1234.0, 2345.0, 3456.0));
+        tempCollection$0.add(new Cartesian(-4567.0, 5678.0, 6789.0));
+        PositionList expected = tempCollection$0;
+        try (Using<PacketCesiumWriter> using$0 = new Using<PacketCesiumWriter>(openPacket())) {
+            final PacketCesiumWriter packet = using$0.resource;
+            try (Using<PolylineCesiumWriter> using$1 = new Using<PolylineCesiumWriter>(packet.openPolylineProperty())) {
+                final PolylineCesiumWriter polyline = using$1.resource;
+                try (Using<PositionListCesiumWriter> using$2 = new Using<PositionListCesiumWriter>(polyline.openPositionsProperty())) {
+                    final PositionListCesiumWriter positions = using$2.resource;
+                    positions.writeReferenceFrame(expected.getReferenceFrame());
+                    positions.writeCartesian(expected);
+                }
+            }
+        }
+        assertPropertyJson(PolylineCesiumWriter.PositionsPropertyName, expected);
+    }
+
+    @Test
     public final void testArcType() {
         final CesiumArcType expected = CesiumArcType.RHUMB;
         try (Using<PacketCesiumWriter> using$0 = new Using<PacketCesiumWriter>(openPacket())) {

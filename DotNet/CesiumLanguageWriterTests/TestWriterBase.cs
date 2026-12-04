@@ -242,10 +242,13 @@ namespace CesiumLanguageWriterTests
                 var positionList = value as PositionList;
                 if (!ReferenceEquals(positionList, null))
                 {
-                    return CreateExpectedJson(new Dictionary<string, object>
+                    var properties = new Dictionary<string, object>();
+                    if (positionList.ReferenceFrame != null)
                     {
-                        { PositionListCesiumWriter.CartesianPropertyName, positionList.SelectMany(o => Decompose(o)) },
-                    });
+                        properties.Add(PositionListCesiumWriter.ReferenceFramePropertyName, positionList.ReferenceFrame);
+                    }
+                    properties.Add(PositionListCesiumWriter.CartesianPropertyName, positionList.SelectMany(o => Decompose(o)));
+                    return CreateExpectedJson(properties);
                 }
             }
 
@@ -436,6 +439,16 @@ namespace CesiumLanguageWriterTests
 
         public sealed class PositionList : List<Cartesian>
         {
+            public PositionList()
+            {
+            }
+
+            public PositionList(string referenceFrame)
+            {
+                ReferenceFrame = referenceFrame;
+            }
+
+            public string ReferenceFrame { get; set; }
         }
 
         public sealed class ShapeList : List<Rectangular>
