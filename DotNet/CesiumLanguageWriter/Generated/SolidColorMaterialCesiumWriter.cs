@@ -12,7 +12,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>SolidColorMaterial</c> to a <see cref="CesiumOutputStream"/>. A <c>SolidColorMaterial</c> is a material that fills the surface with a solid color.
+    /// Writes the CZML representation of <c>SolidColorMaterial</c> to a <see cref="CesiumOutputStream"/>. It represents a material that fills the surface with a solid color.
     /// </summary>
     public class SolidColorMaterialCesiumWriter : CesiumPropertyWriter<SolidColorMaterialCesiumWriter>
     {

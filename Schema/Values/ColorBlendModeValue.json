@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Values/ColorBlendModeValue.json",
     "title": "ColorBlendMode",
-    "description": "The mode of blending between a target color and an entity's source color.",
+    "description": "The mode of blending a target color with an object's source color.",
     "type": "string",
     "czmlValue": true,
     "oneOf": [

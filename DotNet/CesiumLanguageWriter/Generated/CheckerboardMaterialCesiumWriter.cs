@@ -12,7 +12,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>CheckerboardMaterial</c> to a <see cref="CesiumOutputStream"/>. A <c>CheckerboardMaterial</c> is a material that fills the surface with a checkerboard pattern.
+    /// Writes the CZML representation of <c>CheckerboardMaterial</c> to a <see cref="CesiumOutputStream"/>. It represents a material that fills the surface with a checkerboard pattern.
     /// </summary>
     public class CheckerboardMaterialCesiumWriter : CesiumPropertyWriter<CheckerboardMaterialCesiumWriter>
     {

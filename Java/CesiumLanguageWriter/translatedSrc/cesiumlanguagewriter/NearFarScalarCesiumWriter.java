@@ -9,7 +9,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code NearFarScalar} to a {@link CesiumOutputStream}. A {@code NearFarScalar} is a numeric value which will be linearly interpolated between two values based on an object's distance from the camera, in eye coordinates. The computed value will interpolate between the near value and the far value while the camera distance falls between the near distance and the far distance, and will be clamped to the near or far value while the distance is less than the near distance or greater than the far distance, respectively.
+ * Writes the CZML representation of {@code NearFarScalar} to a {@link CesiumOutputStream}. It represents a numeric value which will be linearly interpolated between two values based on an object's distance from the camera, in eye coordinates. The computed value will interpolate between the near value and the far value while the camera distance falls between the near distance and the far distance, and will be clamped to the near or far value while the distance is less than the near distance or greater than the far distance, respectively.
  */
 @SuppressWarnings({
     "unused",
@@ -158,7 +158,7 @@ public class NearFarScalarCesiumWriter extends CesiumInterpolatablePropertyWrite
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {

@@ -21,7 +21,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Rectangle} to a {@link CesiumOutputStream}. A {@code Rectangle} is a cartographic rectangle, which conforms to the curvature of the globe and can be placed on the surface or at altitude and can optionally be extruded into a volume.
+ * Writes the CZML representation of {@code Rectangle} to a {@link CesiumOutputStream}. It represents a region specified by west and east longitudes and south and north latitudes, on an ellipsoid's surface or at a specified height, optionally extruded to form a volume.
  */
 @SuppressWarnings({
     "unused",
@@ -218,7 +218,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the rectangle is shown. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the rectangle will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowWriter() {
@@ -226,7 +226,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the rectangle is shown. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the rectangle will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowProperty() {
@@ -235,7 +235,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the rectangle is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the rectangle will be shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeShowProperty(boolean value) {
@@ -246,7 +246,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the rectangle is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the rectangle will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(Reference value) {
@@ -257,7 +257,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the rectangle is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the rectangle will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(String value) {
@@ -268,7 +268,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the rectangle is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the rectangle will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -280,7 +280,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the rectangle is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the rectangle will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -457,7 +457,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Gets the writer for the {@code height} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code height} property defines the height of the rectangle. If not specified, the default value is 0.0.
+    * Gets the writer for the {@code height} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code height} property defines the height of the rectangle relative to the reference surface. If not specified, the default value is 0.0.
     */
     @Nonnull
     public final DoubleCesiumWriter getHeightWriter() {
@@ -465,7 +465,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Opens and returns the writer for the {@code height} property. The {@code height} property defines the height of the rectangle. If not specified, the default value is 0.0.
+    * Opens and returns the writer for the {@code height} property. The {@code height} property defines the height of the rectangle relative to the reference surface. If not specified, the default value is 0.0.
     */
     @Nonnull
     public final DoubleCesiumWriter openHeightProperty() {
@@ -474,7 +474,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code height} property as a {@code number} value. The {@code height} property specifies the height of the rectangle. If not specified, the default value is 0.0.
+    * Writes a value for the {@code height} property as a {@code number} value. The {@code height} property specifies the height of the rectangle relative to the reference surface. If not specified, the default value is 0.0.
     * @param value The value.
     */
     public final void writeHeightProperty(double value) {
@@ -485,7 +485,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code height} property as a {@code number} value. The {@code height} property specifies the height of the rectangle. If not specified, the default value is 0.0.
+    * Writes a value for the {@code height} property as a {@code number} value. The {@code height} property specifies the height of the rectangle relative to the reference surface. If not specified, the default value is 0.0.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -497,7 +497,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code height} property as a {@code number} value. The {@code height} property specifies the height of the rectangle. If not specified, the default value is 0.0.
+    * Writes a value for the {@code height} property as a {@code number} value. The {@code height} property specifies the height of the rectangle relative to the reference surface. If not specified, the default value is 0.0.
     * @param dates The dates at which the value is specified.
     * @param values The value corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -511,7 +511,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code height} property as a {@code reference} value. The {@code height} property specifies the height of the rectangle. If not specified, the default value is 0.0.
+    * Writes a value for the {@code height} property as a {@code reference} value. The {@code height} property specifies the height of the rectangle relative to the reference surface. If not specified, the default value is 0.0.
     * @param value The reference.
     */
     public final void writeHeightPropertyReference(Reference value) {
@@ -522,7 +522,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code height} property as a {@code reference} value. The {@code height} property specifies the height of the rectangle. If not specified, the default value is 0.0.
+    * Writes a value for the {@code height} property as a {@code reference} value. The {@code height} property specifies the height of the rectangle relative to the reference surface. If not specified, the default value is 0.0.
     * @param value The reference.
     */
     public final void writeHeightPropertyReference(String value) {
@@ -533,7 +533,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code height} property as a {@code reference} value. The {@code height} property specifies the height of the rectangle. If not specified, the default value is 0.0.
+    * Writes a value for the {@code height} property as a {@code reference} value. The {@code height} property specifies the height of the rectangle relative to the reference surface. If not specified, the default value is 0.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -545,7 +545,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code height} property as a {@code reference} value. The {@code height} property specifies the height of the rectangle. If not specified, the default value is 0.0.
+    * Writes a value for the {@code height} property as a {@code reference} value. The {@code height} property specifies the height of the rectangle relative to the reference surface. If not specified, the default value is 0.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -631,7 +631,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Gets the writer for the {@code extrudedHeight} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code extrudedHeight} property defines the extruded height of the rectangle.
+    * Gets the writer for the {@code extrudedHeight} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code extrudedHeight} property defines the height of the rectangle's extruded face relative to the reference surface.
     */
     @Nonnull
     public final DoubleCesiumWriter getExtrudedHeightWriter() {
@@ -639,7 +639,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Opens and returns the writer for the {@code extrudedHeight} property. The {@code extrudedHeight} property defines the extruded height of the rectangle.
+    * Opens and returns the writer for the {@code extrudedHeight} property. The {@code extrudedHeight} property defines the height of the rectangle's extruded face relative to the reference surface.
     */
     @Nonnull
     public final DoubleCesiumWriter openExtrudedHeightProperty() {
@@ -648,7 +648,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code extrudedHeight} property as a {@code number} value. The {@code extrudedHeight} property specifies the extruded height of the rectangle.
+    * Writes a value for the {@code extrudedHeight} property as a {@code number} value. The {@code extrudedHeight} property specifies the height of the rectangle's extruded face relative to the reference surface.
     * @param value The value.
     */
     public final void writeExtrudedHeightProperty(double value) {
@@ -659,7 +659,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code extrudedHeight} property as a {@code number} value. The {@code extrudedHeight} property specifies the extruded height of the rectangle.
+    * Writes a value for the {@code extrudedHeight} property as a {@code number} value. The {@code extrudedHeight} property specifies the height of the rectangle's extruded face relative to the reference surface.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -671,7 +671,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code extrudedHeight} property as a {@code number} value. The {@code extrudedHeight} property specifies the extruded height of the rectangle.
+    * Writes a value for the {@code extrudedHeight} property as a {@code number} value. The {@code extrudedHeight} property specifies the height of the rectangle's extruded face relative to the reference surface.
     * @param dates The dates at which the value is specified.
     * @param values The value corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -685,7 +685,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code extrudedHeight} property as a {@code reference} value. The {@code extrudedHeight} property specifies the extruded height of the rectangle.
+    * Writes a value for the {@code extrudedHeight} property as a {@code reference} value. The {@code extrudedHeight} property specifies the height of the rectangle's extruded face relative to the reference surface.
     * @param value The reference.
     */
     public final void writeExtrudedHeightPropertyReference(Reference value) {
@@ -696,7 +696,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code extrudedHeight} property as a {@code reference} value. The {@code extrudedHeight} property specifies the extruded height of the rectangle.
+    * Writes a value for the {@code extrudedHeight} property as a {@code reference} value. The {@code extrudedHeight} property specifies the height of the rectangle's extruded face relative to the reference surface.
     * @param value The reference.
     */
     public final void writeExtrudedHeightPropertyReference(String value) {
@@ -707,7 +707,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code extrudedHeight} property as a {@code reference} value. The {@code extrudedHeight} property specifies the extruded height of the rectangle.
+    * Writes a value for the {@code extrudedHeight} property as a {@code reference} value. The {@code extrudedHeight} property specifies the height of the rectangle's extruded face relative to the reference surface.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -719,7 +719,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code extrudedHeight} property as a {@code reference} value. The {@code extrudedHeight} property specifies the extruded height of the rectangle.
+    * Writes a value for the {@code extrudedHeight} property as a {@code reference} value. The {@code extrudedHeight} property specifies the height of the rectangle's extruded face relative to the reference surface.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -1105,7 +1105,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Gets the writer for the {@code fill} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code fill} property defines whether or not the rectangle is filled. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code fill} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code fill} property defines whether or not the rectangle's surfaces will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getFillWriter() {
@@ -1113,7 +1113,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Opens and returns the writer for the {@code fill} property. The {@code fill} property defines whether or not the rectangle is filled. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code fill} property. The {@code fill} property defines whether or not the rectangle's surfaces will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openFillProperty() {
@@ -1122,7 +1122,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code fill} property as a {@code boolean} value. The {@code fill} property specifies whether or not the rectangle is filled. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code fill} property as a {@code boolean} value. The {@code fill} property specifies whether or not the rectangle's surfaces will be shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeFillProperty(boolean value) {
@@ -1133,7 +1133,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code fill} property as a {@code reference} value. The {@code fill} property specifies whether or not the rectangle is filled. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code fill} property as a {@code reference} value. The {@code fill} property specifies whether or not the rectangle's surfaces will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeFillPropertyReference(Reference value) {
@@ -1144,7 +1144,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code fill} property as a {@code reference} value. The {@code fill} property specifies whether or not the rectangle is filled. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code fill} property as a {@code reference} value. The {@code fill} property specifies whether or not the rectangle's surfaces will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeFillPropertyReference(String value) {
@@ -1155,7 +1155,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code fill} property as a {@code reference} value. The {@code fill} property specifies whether or not the rectangle is filled. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code fill} property as a {@code reference} value. The {@code fill} property specifies whether or not the rectangle's surfaces will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -1167,7 +1167,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code fill} property as a {@code reference} value. The {@code fill} property specifies whether or not the rectangle is filled. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code fill} property as a {@code reference} value. The {@code fill} property specifies whether or not the rectangle's surfaces will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -1179,7 +1179,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Gets the writer for the {@code material} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code material} property defines the material to display on the surface of the rectangle. If not specified, the default value is solid white.
+    * Gets the writer for the {@code material} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code material} property defines the appearance of the rectangle's surfaces. If not specified, the default value is solid white.
     */
     @Nonnull
     public final MaterialCesiumWriter getMaterialWriter() {
@@ -1187,7 +1187,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Opens and returns the writer for the {@code material} property. The {@code material} property defines the material to display on the surface of the rectangle. If not specified, the default value is solid white.
+    * Opens and returns the writer for the {@code material} property. The {@code material} property defines the appearance of the rectangle's surfaces. If not specified, the default value is solid white.
     */
     @Nonnull
     public final MaterialCesiumWriter openMaterialProperty() {
@@ -1196,7 +1196,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Gets the writer for the {@code outline} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code outline} property defines whether or not the rectangle is outlined. If not specified, the default value is {@code false}.
+    * Gets the writer for the {@code outline} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code outline} property defines whether or not the rectangle's outline will be shown. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter getOutlineWriter() {
@@ -1204,7 +1204,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Opens and returns the writer for the {@code outline} property. The {@code outline} property defines whether or not the rectangle is outlined. If not specified, the default value is {@code false}.
+    * Opens and returns the writer for the {@code outline} property. The {@code outline} property defines whether or not the rectangle's outline will be shown. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter openOutlineProperty() {
@@ -1213,7 +1213,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code outline} property as a {@code boolean} value. The {@code outline} property specifies whether or not the rectangle is outlined. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code outline} property as a {@code boolean} value. The {@code outline} property specifies whether or not the rectangle's outline will be shown. If not specified, the default value is {@code false}.
     * @param value The value.
     */
     public final void writeOutlineProperty(boolean value) {
@@ -1224,7 +1224,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code outline} property as a {@code reference} value. The {@code outline} property specifies whether or not the rectangle is outlined. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code outline} property as a {@code reference} value. The {@code outline} property specifies whether or not the rectangle's outline will be shown. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeOutlinePropertyReference(Reference value) {
@@ -1235,7 +1235,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code outline} property as a {@code reference} value. The {@code outline} property specifies whether or not the rectangle is outlined. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code outline} property as a {@code reference} value. The {@code outline} property specifies whether or not the rectangle's outline will be shown. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeOutlinePropertyReference(String value) {
@@ -1246,7 +1246,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code outline} property as a {@code reference} value. The {@code outline} property specifies whether or not the rectangle is outlined. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code outline} property as a {@code reference} value. The {@code outline} property specifies whether or not the rectangle's outline will be shown. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -1258,7 +1258,7 @@ public class RectangleCesiumWriter extends CesiumPropertyWriter<RectangleCesiumW
     }
 
     /**
-    * Writes a value for the {@code outline} property as a {@code reference} value. The {@code outline} property specifies whether or not the rectangle is outlined. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code outline} property as a {@code reference} value. The {@code outline} property specifies whether or not the rectangle's outline will be shown. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */

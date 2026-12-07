@@ -26,7 +26,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Billboard} to a {@link CesiumOutputStream}. A {@code Billboard} is a billboard, or viewport-aligned image. The billboard is positioned in the scene by the {@code position} property. A billboard is sometimes called a marker.
+ * Writes the CZML representation of {@code Billboard} to a {@link CesiumOutputStream}. It represents a viewport-aligned image, sometimes called a marker.
  */
 @SuppressWarnings({
     "unused",
@@ -241,7 +241,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the billboard is shown. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the billboard will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowWriter() {
@@ -249,7 +249,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the billboard is shown. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the billboard will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowProperty() {
@@ -258,7 +258,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the billboard is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the billboard will be shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeShowProperty(boolean value) {
@@ -269,7 +269,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the billboard is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the billboard will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(Reference value) {
@@ -280,7 +280,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the billboard is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the billboard will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(String value) {
@@ -291,7 +291,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the billboard is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the billboard will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -303,7 +303,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the billboard is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the billboard will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -315,7 +315,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Gets the writer for the {@code image} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code image} property defines the URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+    * Gets the writer for the {@code image} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code image} property defines the URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
     */
     @Nonnull
     public final UriCesiumWriter getImageWriter() {
@@ -323,7 +323,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Opens and returns the writer for the {@code image} property. The {@code image} property defines the URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+    * Opens and returns the writer for the {@code image} property. The {@code image} property defines the URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
     */
     @Nonnull
     public final UriCesiumWriter openImageProperty() {
@@ -332,7 +332,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
     * @param resource A resource object describing external data.
     */
     public final void writeImageProperty(CesiumResource resource) {
@@ -343,7 +343,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
     * @param uri The URI of the data.
     * @param resourceBehavior An enumeration describing how to include the URI in the document. For even more control, use the overload that takes a ICesiumUriResolver.
     */
@@ -355,7 +355,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
     * @param uri The URI of the data.
     * @param resourceBehavior An enumeration describing how to include the URI in the document. For even more control, use the overload that takes a ICesiumUriResolver.
     */
@@ -367,7 +367,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
     * @param uri The URI of the data. The provided ICesiumUriResolver will be used to build the final URI embedded in the document.
     * @param resolver An ICesiumUriResolver used to build the final URI that will be embedded in the document.
     */
@@ -379,7 +379,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
     * @param uri The URI of the data. The provided ICesiumUriResolver will be used to build the final URI embedded in the document.
     * @param resolver An ICesiumUriResolver used to build the final URI that will be embedded in the document.
     */
@@ -391,7 +391,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
     * @param image The image. A data URI will be created for this image, using PNG encoding.
     */
     public final void writeImageProperty(RenderedImage image) {
@@ -402,7 +402,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code image} property as a {@code uri} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
     * @param image The image. A data URI will be created for this image.
     * @param imageFormat The image format to use to encode the image in the data URI.
     */
@@ -414,7 +414,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code image} property as a {@code reference} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code image} property as a {@code reference} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
     * @param value The reference.
     */
     public final void writeImagePropertyReference(Reference value) {
@@ -425,7 +425,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code image} property as a {@code reference} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code image} property as a {@code reference} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
     * @param value The reference.
     */
     public final void writeImagePropertyReference(String value) {
@@ -436,7 +436,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code image} property as a {@code reference} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code image} property as a {@code reference} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -448,7 +448,7 @@ public class BillboardCesiumWriter extends CesiumPropertyWriter<BillboardCesiumW
     }
 
     /**
-    * Writes a value for the {@code image} property as a {@code reference} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code image} property as a {@code reference} value. The {@code image} property specifies the URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */

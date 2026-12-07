@@ -9,7 +9,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code EllipsoidRadii} to a {@link CesiumOutputStream}. A {@code EllipsoidRadii} is the radii of an ellipsoid.
+ * Writes the CZML representation of {@code EllipsoidRadii} to a {@link CesiumOutputStream}. It represents a set of three radii defining an ellipsoid.
  */
 @SuppressWarnings({
     "unused",
@@ -68,7 +68,7 @@ public class EllipsoidRadiiCesiumWriter extends CesiumInterpolatablePropertyWrit
     }
 
     /**
-    * Writes the value expressed as a {@code cartesian}, which is the radii specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in world coordinates in meters.
+    * Writes the value expressed as a {@code cartesian}, which is the radii specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in meters.
     * @param value The value.
     */
     public final void writeCartesian(@Nonnull Cartesian value) {
@@ -79,7 +79,7 @@ public class EllipsoidRadiiCesiumWriter extends CesiumInterpolatablePropertyWrit
     }
 
     /**
-    * Writes the value expressed as a {@code cartesian}, which is the radii specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in world coordinates in meters.
+    * Writes the value expressed as a {@code cartesian}, which is the radii specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in meters.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -88,7 +88,7 @@ public class EllipsoidRadiiCesiumWriter extends CesiumInterpolatablePropertyWrit
     }
 
     /**
-    * Writes the value expressed as a {@code cartesian}, which is the radii specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in world coordinates in meters.
+    * Writes the value expressed as a {@code cartesian}, which is the radii specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in meters.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -147,7 +147,7 @@ public class EllipsoidRadiiCesiumWriter extends CesiumInterpolatablePropertyWrit
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {

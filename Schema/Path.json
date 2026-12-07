@@ -2,12 +2,12 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Path.json",
     "title": "Path",
-    "description": "A path, which is a polyline defined by the motion of an object over time. The possible vertices of the path are specified by the `position` property. Note that because clients cannot render a truly infinite path, the path must be limited, either by defining availability for this object, or by using the `leadTime` and `trailTime` properties.",
+    "description": "A polyline defined by an object's motion over time. Its vertices are sampled from the object's `position`. A path must be constrained in time either by the object's `availability` or by both `leadTime` and `trailTime`.",
     "type": "object",
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the path is shown.",
+            "description": "Whether or not the path will be shown.",
             "default": true
         },
         "leadTime": {
@@ -30,7 +30,7 @@
         },
         "material": {
             "$ref": "PolylineMaterial.json",
-            "description": "The material to use to draw the path.",
+            "description": "The appearance of the path.",
             "default": "solid white"
         },
         "materialMode": {

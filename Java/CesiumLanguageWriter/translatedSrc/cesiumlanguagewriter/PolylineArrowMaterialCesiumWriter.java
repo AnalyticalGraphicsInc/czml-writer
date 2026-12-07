@@ -12,7 +12,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code PolylineArrowMaterial} to a {@link CesiumOutputStream}. A {@code PolylineArrowMaterial} is a material that fills the surface of a line with an arrow.
+ * Writes the CZML representation of {@code PolylineArrowMaterial} to a {@link CesiumOutputStream}. It represents a material that fills the surface of a line with an arrow.
  */
 @SuppressWarnings({
     "unused",

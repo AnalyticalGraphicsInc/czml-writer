@@ -12,7 +12,7 @@ using System.Drawing;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>Fan</c> to a <see cref="CesiumOutputStream"/>. A <c>Fan</c> is a fan originating at an object's position, defined by a list of outward directions and a radial extent.
+    /// Writes the CZML representation of <c>Fan</c> to a <see cref="CesiumOutputStream"/>. It represents a fan originating at an object's position, defined by a list of outward <c>directions</c> and a radial extent.
     /// </summary>
     public class FanCesiumWriter : CesiumPropertyWriter<FanCesiumWriter>
     {

@@ -17,7 +17,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Point} to a {@link CesiumOutputStream}. A {@code Point} is a point, or viewport-aligned circle.
+ * Writes the CZML representation of {@code Point} to a {@link CesiumOutputStream}. It represents a point displayed as a viewport-aligned circle.
  */
 @SuppressWarnings({
     "unused",
@@ -142,7 +142,7 @@ public class PointCesiumWriter extends CesiumPropertyWriter<PointCesiumWriter> {
     }
 
     /**
-    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the point is shown. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the point will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowWriter() {
@@ -150,7 +150,7 @@ public class PointCesiumWriter extends CesiumPropertyWriter<PointCesiumWriter> {
     }
 
     /**
-    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the point is shown. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the point will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowProperty() {
@@ -159,7 +159,7 @@ public class PointCesiumWriter extends CesiumPropertyWriter<PointCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the point is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the point will be shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeShowProperty(boolean value) {
@@ -170,7 +170,7 @@ public class PointCesiumWriter extends CesiumPropertyWriter<PointCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the point is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the point will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(Reference value) {
@@ -181,7 +181,7 @@ public class PointCesiumWriter extends CesiumPropertyWriter<PointCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the point is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the point will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(String value) {
@@ -192,7 +192,7 @@ public class PointCesiumWriter extends CesiumPropertyWriter<PointCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the point is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the point will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -204,7 +204,7 @@ public class PointCesiumWriter extends CesiumPropertyWriter<PointCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the point is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the point will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */

@@ -15,7 +15,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Vector} to a {@link CesiumOutputStream}. A {@code Vector} is a graphical vector originating at an object's {@code position} and extending in a specified direction for a specified length.
+ * Writes the CZML representation of {@code Vector} to a {@link CesiumOutputStream}. It represents a graphical vector originating at an object's {@code position} and extending in a specified direction for a specified length.
  */
 @SuppressWarnings({
     "unused",

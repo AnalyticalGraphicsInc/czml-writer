@@ -12,7 +12,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>Material</c> to a <see cref="CesiumOutputStream"/>. A <c>Material</c> is a definition of how a surface is colored or shaded.
+    /// Writes the CZML representation of <c>Material</c> to a <see cref="CesiumOutputStream"/>. It represents a definition of how a surface is colored or shaded.
     /// </summary>
     public class MaterialCesiumWriter : CesiumPropertyWriter<MaterialCesiumWriter>
     {

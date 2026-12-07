@@ -12,7 +12,7 @@ using System.Drawing;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>CustomPatternSensor</c> to a <see cref="CesiumOutputStream"/>. A <c>CustomPatternSensor</c> is a sensor volume originating at an object's position, defined by a list of directions and radial limits.
+    /// Writes the CZML representation of <c>CustomPatternSensor</c> to a <see cref="CesiumOutputStream"/>. It represents a sensor volume originating at an object's position, defined by a list of <c>directions</c> and radial limits.
     /// </summary>
     public class CustomPatternSensorCesiumWriter : CesiumPropertyWriter<CustomPatternSensorCesiumWriter>
     {

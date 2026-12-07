@@ -7,7 +7,7 @@ import cesiumlanguagewriter.CustomPropertyCesiumWriter;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code CustomProperties} to a {@link CesiumOutputStream}. A {@code CustomProperties} is a set of custom properties.
+ * Writes the CZML representation of {@code CustomProperties} to a {@link CesiumOutputStream}. It represents a set of custom properties.
  */
 @SuppressWarnings({
     "unused",

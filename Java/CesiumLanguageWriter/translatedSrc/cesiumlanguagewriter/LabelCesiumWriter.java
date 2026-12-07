@@ -25,7 +25,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Label} to a {@link CesiumOutputStream}. A {@code Label} is a string of text.
+ * Writes the CZML representation of {@code Label} to a {@link CesiumOutputStream}. It represents a text label.
  */
 @SuppressWarnings({
     "unused",
@@ -249,7 +249,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the label is shown. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the label will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowWriter() {
@@ -257,7 +257,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the label is shown. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the label will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowProperty() {
@@ -266,7 +266,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the label is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the label will be shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeShowProperty(boolean value) {
@@ -277,7 +277,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the label is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the label will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(Reference value) {
@@ -288,7 +288,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the label is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the label will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(String value) {
@@ -299,7 +299,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the label is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the label will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -311,7 +311,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the label is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the label will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -545,7 +545,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Gets the writer for the {@code scale} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code scale} property defines the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+    * Gets the writer for the {@code scale} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code scale} property defines the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
     */
     @Nonnull
     public final DoubleCesiumWriter getScaleWriter() {
@@ -553,7 +553,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Opens and returns the writer for the {@code scale} property. The {@code scale} property defines the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+    * Opens and returns the writer for the {@code scale} property. The {@code scale} property defines the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
     */
     @Nonnull
     public final DoubleCesiumWriter openScaleProperty() {
@@ -562,7 +562,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code scale} property as a {@code number} value. The {@code scale} property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+    * Writes a value for the {@code scale} property as a {@code number} value. The {@code scale} property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
     * @param value The value.
     */
     public final void writeScaleProperty(double value) {
@@ -573,7 +573,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code scale} property as a {@code number} value. The {@code scale} property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+    * Writes a value for the {@code scale} property as a {@code number} value. The {@code scale} property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -585,7 +585,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code scale} property as a {@code number} value. The {@code scale} property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+    * Writes a value for the {@code scale} property as a {@code number} value. The {@code scale} property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
     * @param dates The dates at which the value is specified.
     * @param values The value corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -599,7 +599,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code scale} property as a {@code reference} value. The {@code scale} property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+    * Writes a value for the {@code scale} property as a {@code reference} value. The {@code scale} property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
     * @param value The reference.
     */
     public final void writeScalePropertyReference(Reference value) {
@@ -610,7 +610,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code scale} property as a {@code reference} value. The {@code scale} property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+    * Writes a value for the {@code scale} property as a {@code reference} value. The {@code scale} property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
     * @param value The reference.
     */
     public final void writeScalePropertyReference(String value) {
@@ -621,7 +621,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code scale} property as a {@code reference} value. The {@code scale} property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+    * Writes a value for the {@code scale} property as a {@code reference} value. The {@code scale} property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -633,7 +633,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code scale} property as a {@code reference} value. The {@code scale} property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+    * Writes a value for the {@code scale} property as a {@code reference} value. The {@code scale} property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -645,7 +645,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Gets the writer for the {@code showBackground} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showBackground} property defines whether or not a background behind the label is shown. If not specified, the default value is {@code false}.
+    * Gets the writer for the {@code showBackground} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code showBackground} property defines whether or not a background behind the label will be shown. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowBackgroundWriter() {
@@ -653,7 +653,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Opens and returns the writer for the {@code showBackground} property. The {@code showBackground} property defines whether or not a background behind the label is shown. If not specified, the default value is {@code false}.
+    * Opens and returns the writer for the {@code showBackground} property. The {@code showBackground} property defines whether or not a background behind the label will be shown. If not specified, the default value is {@code false}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowBackgroundProperty() {
@@ -662,7 +662,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code showBackground} property as a {@code boolean} value. The {@code showBackground} property specifies whether or not a background behind the label is shown. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showBackground} property as a {@code boolean} value. The {@code showBackground} property specifies whether or not a background behind the label will be shown. If not specified, the default value is {@code false}.
     * @param value The value.
     */
     public final void writeShowBackgroundProperty(boolean value) {
@@ -673,7 +673,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code showBackground} property as a {@code reference} value. The {@code showBackground} property specifies whether or not a background behind the label is shown. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showBackground} property as a {@code reference} value. The {@code showBackground} property specifies whether or not a background behind the label will be shown. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeShowBackgroundPropertyReference(Reference value) {
@@ -684,7 +684,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code showBackground} property as a {@code reference} value. The {@code showBackground} property specifies whether or not a background behind the label is shown. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showBackground} property as a {@code reference} value. The {@code showBackground} property specifies whether or not a background behind the label will be shown. If not specified, the default value is {@code false}.
     * @param value The reference.
     */
     public final void writeShowBackgroundPropertyReference(String value) {
@@ -695,7 +695,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code showBackground} property as a {@code reference} value. The {@code showBackground} property specifies whether or not a background behind the label is shown. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showBackground} property as a {@code reference} value. The {@code showBackground} property specifies whether or not a background behind the label will be shown. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -707,7 +707,7 @@ public class LabelCesiumWriter extends CesiumPropertyWriter<LabelCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code showBackground} property as a {@code reference} value. The {@code showBackground} property specifies whether or not a background behind the label is shown. If not specified, the default value is {@code false}.
+    * Writes a value for the {@code showBackground} property as a {@code reference} value. The {@code showBackground} property specifies whether or not a background behind the label will be shown. If not specified, the default value is {@code false}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */

@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>ViewFrom</c> to a <see cref="CesiumOutputStream"/>. A <c>ViewFrom</c> is a suggested initial camera position offset when tracking this object, specified as a Cartesian position. Typically defined in the East (x), North (y), Up (z) reference frame relative to the object's position, but may use another frame depending on the object's velocity.
+    /// Writes the CZML representation of <c>ViewFrom</c> to a <see cref="CesiumOutputStream"/>. It represents a suggested initial viewpoint offset when tracking an object, specified as a Cartesian position relative to the object's <c>position</c>. It is typically expressed in the local east, north, up frame.
     /// </summary>
     public class ViewFromCesiumWriter : CesiumInterpolatablePropertyWriter<ViewFromCesiumWriter>, ICesiumDeletablePropertyWriter, ICesiumCartesian3ValuePropertyWriter, ICesiumReferenceValuePropertyWriter
     {
@@ -69,7 +69,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>cartesian</c>, which is the offset specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>.
+        /// Writes the value expressed as a <c>cartesian</c>, which is the offset specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, in meters.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteCartesian(Cartesian value)
@@ -81,7 +81,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>cartesian</c>, which is the offset specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>.
+        /// Writes the value expressed as a <c>cartesian</c>, which is the offset specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, in meters.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -91,7 +91,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>cartesian</c>, which is the offset specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>.
+        /// Writes the value expressed as a <c>cartesian</c>, which is the offset specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, in meters.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -155,7 +155,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>delete</c>, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+        /// Writes the value expressed as a <c>delete</c>, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteDelete(bool value)

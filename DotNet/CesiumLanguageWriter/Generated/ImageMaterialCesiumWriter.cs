@@ -12,7 +12,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>ImageMaterial</c> to a <see cref="CesiumOutputStream"/>. A <c>ImageMaterial</c> is a material that fills the surface with an image.
+    /// Writes the CZML representation of <c>ImageMaterial</c> to a <see cref="CesiumOutputStream"/>. It represents a material that fills the surface with an image.
     /// </summary>
     public class ImageMaterialCesiumWriter : CesiumPropertyWriter<ImageMaterialCesiumWriter>
     {

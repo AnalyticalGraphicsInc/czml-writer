@@ -17,7 +17,7 @@ import cesiumlanguagewriter.StripeMaterialCesiumWriter;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code PolylineMaterial} to a {@link CesiumOutputStream}. A {@code PolylineMaterial} is a definition of how a polyline is colored or shaded.
+ * Writes the CZML representation of {@code PolylineMaterial} to a {@link CesiumOutputStream}. It represents a definition of how a polyline is colored or shaded.
  */
 @SuppressWarnings({
     "unused",

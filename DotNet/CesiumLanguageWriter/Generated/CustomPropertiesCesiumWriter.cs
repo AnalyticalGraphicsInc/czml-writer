@@ -10,7 +10,7 @@ using JetBrains.Annotations;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>CustomProperties</c> to a <see cref="CesiumOutputStream"/>. A <c>CustomProperties</c> is a set of custom properties.
+    /// Writes the CZML representation of <c>CustomProperties</c> to a <see cref="CesiumOutputStream"/>. It represents a set of custom properties.
     /// </summary>
     public class CustomPropertiesCesiumWriter : CesiumPropertyWriter<CustomPropertiesCesiumWriter>
     {

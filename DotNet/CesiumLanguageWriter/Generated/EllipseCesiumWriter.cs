@@ -12,7 +12,7 @@ using System.Drawing;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>Ellipse</c> to a <see cref="CesiumOutputStream"/>. A <c>Ellipse</c> is an ellipse, which is a closed curve on or above the surface of the Earth.
+    /// Writes the CZML representation of <c>Ellipse</c> to a <see cref="CesiumOutputStream"/>. It represents an ellipse on an ellipsoid's surface or at a specified height, optionally extruded to form a volume.
     /// </summary>
     public class EllipseCesiumWriter : CesiumPropertyWriter<EllipseCesiumWriter>
     {
@@ -222,7 +222,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>show</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>show</c> property defines whether or not the ellipse is shown. If not specified, the default value is <see langword="true"/>.
+        /// Gets the writer for the <c>show</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>show</c> property defines whether or not the ellipse will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter ShowWriter
@@ -231,7 +231,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>show</c> property. The <c>show</c> property defines whether or not the ellipse is shown. If not specified, the default value is <see langword="true"/>.
+        /// Opens and returns the writer for the <c>show</c> property. The <c>show</c> property defines whether or not the ellipse will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenShowProperty()
@@ -241,7 +241,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>boolean</c> value. The <c>show</c> property specifies whether or not the ellipse is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>boolean</c> value. The <c>show</c> property specifies whether or not the ellipse will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteShowProperty(bool value)
@@ -253,7 +253,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the ellipse is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the ellipse will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowPropertyReference(Reference value)
@@ -265,7 +265,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the ellipse is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the ellipse will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowPropertyReference(string value)
@@ -277,7 +277,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the ellipse is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the ellipse will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -290,7 +290,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the ellipse is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the ellipse will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -521,7 +521,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>height</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>height</c> property defines the altitude of the ellipse relative to the surface. If not specified, the default value is 0.0.
+        /// Gets the writer for the <c>height</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>height</c> property defines the height of the ellipse relative to the reference surface. If not specified, the default value is 0.0.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter HeightWriter
@@ -530,7 +530,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>height</c> property. The <c>height</c> property defines the altitude of the ellipse relative to the surface. If not specified, the default value is 0.0.
+        /// Opens and returns the writer for the <c>height</c> property. The <c>height</c> property defines the height of the ellipse relative to the reference surface. If not specified, the default value is 0.0.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter OpenHeightProperty()
@@ -540,7 +540,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>height</c> property as a <c>number</c> value. The <c>height</c> property specifies the altitude of the ellipse relative to the surface. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>height</c> property as a <c>number</c> value. The <c>height</c> property specifies the height of the ellipse relative to the reference surface. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteHeightProperty(double value)
@@ -552,7 +552,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>height</c> property as a <c>number</c> value. The <c>height</c> property specifies the altitude of the ellipse relative to the surface. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>height</c> property as a <c>number</c> value. The <c>height</c> property specifies the height of the ellipse relative to the reference surface. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -565,7 +565,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>height</c> property as a <c>number</c> value. The <c>height</c> property specifies the altitude of the ellipse relative to the surface. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>height</c> property as a <c>number</c> value. The <c>height</c> property specifies the height of the ellipse relative to the reference surface. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The value corresponding to each date.</param>
@@ -580,7 +580,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>height</c> property as a <c>reference</c> value. The <c>height</c> property specifies the altitude of the ellipse relative to the surface. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>height</c> property as a <c>reference</c> value. The <c>height</c> property specifies the height of the ellipse relative to the reference surface. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteHeightPropertyReference(Reference value)
@@ -592,7 +592,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>height</c> property as a <c>reference</c> value. The <c>height</c> property specifies the altitude of the ellipse relative to the surface. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>height</c> property as a <c>reference</c> value. The <c>height</c> property specifies the height of the ellipse relative to the reference surface. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteHeightPropertyReference(string value)
@@ -604,7 +604,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>height</c> property as a <c>reference</c> value. The <c>height</c> property specifies the altitude of the ellipse relative to the surface. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>height</c> property as a <c>reference</c> value. The <c>height</c> property specifies the height of the ellipse relative to the reference surface. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -617,7 +617,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>height</c> property as a <c>reference</c> value. The <c>height</c> property specifies the altitude of the ellipse relative to the surface. If not specified, the default value is 0.0.
+        /// Writes a value for the <c>height</c> property as a <c>reference</c> value. The <c>height</c> property specifies the height of the ellipse relative to the reference surface. If not specified, the default value is 0.0.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -711,7 +711,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>extrudedHeight</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>extrudedHeight</c> property defines the altitude of the ellipse's extruded face relative to the surface.
+        /// Gets the writer for the <c>extrudedHeight</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>extrudedHeight</c> property defines the height of the ellipse's extruded face relative to the reference surface.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter ExtrudedHeightWriter
@@ -720,7 +720,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>extrudedHeight</c> property. The <c>extrudedHeight</c> property defines the altitude of the ellipse's extruded face relative to the surface.
+        /// Opens and returns the writer for the <c>extrudedHeight</c> property. The <c>extrudedHeight</c> property defines the height of the ellipse's extruded face relative to the reference surface.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter OpenExtrudedHeightProperty()
@@ -730,7 +730,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>extrudedHeight</c> property as a <c>number</c> value. The <c>extrudedHeight</c> property specifies the altitude of the ellipse's extruded face relative to the surface.
+        /// Writes a value for the <c>extrudedHeight</c> property as a <c>number</c> value. The <c>extrudedHeight</c> property specifies the height of the ellipse's extruded face relative to the reference surface.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteExtrudedHeightProperty(double value)
@@ -742,7 +742,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>extrudedHeight</c> property as a <c>number</c> value. The <c>extrudedHeight</c> property specifies the altitude of the ellipse's extruded face relative to the surface.
+        /// Writes a value for the <c>extrudedHeight</c> property as a <c>number</c> value. The <c>extrudedHeight</c> property specifies the height of the ellipse's extruded face relative to the reference surface.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -755,7 +755,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>extrudedHeight</c> property as a <c>number</c> value. The <c>extrudedHeight</c> property specifies the altitude of the ellipse's extruded face relative to the surface.
+        /// Writes a value for the <c>extrudedHeight</c> property as a <c>number</c> value. The <c>extrudedHeight</c> property specifies the height of the ellipse's extruded face relative to the reference surface.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The value corresponding to each date.</param>
@@ -770,7 +770,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>extrudedHeight</c> property as a <c>reference</c> value. The <c>extrudedHeight</c> property specifies the altitude of the ellipse's extruded face relative to the surface.
+        /// Writes a value for the <c>extrudedHeight</c> property as a <c>reference</c> value. The <c>extrudedHeight</c> property specifies the height of the ellipse's extruded face relative to the reference surface.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteExtrudedHeightPropertyReference(Reference value)
@@ -782,7 +782,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>extrudedHeight</c> property as a <c>reference</c> value. The <c>extrudedHeight</c> property specifies the altitude of the ellipse's extruded face relative to the surface.
+        /// Writes a value for the <c>extrudedHeight</c> property as a <c>reference</c> value. The <c>extrudedHeight</c> property specifies the height of the ellipse's extruded face relative to the reference surface.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteExtrudedHeightPropertyReference(string value)
@@ -794,7 +794,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>extrudedHeight</c> property as a <c>reference</c> value. The <c>extrudedHeight</c> property specifies the altitude of the ellipse's extruded face relative to the surface.
+        /// Writes a value for the <c>extrudedHeight</c> property as a <c>reference</c> value. The <c>extrudedHeight</c> property specifies the height of the ellipse's extruded face relative to the reference surface.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -807,7 +807,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>extrudedHeight</c> property as a <c>reference</c> value. The <c>extrudedHeight</c> property specifies the altitude of the ellipse's extruded face relative to the surface.
+        /// Writes a value for the <c>extrudedHeight</c> property as a <c>reference</c> value. The <c>extrudedHeight</c> property specifies the height of the ellipse's extruded face relative to the reference surface.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -1228,7 +1228,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>fill</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>fill</c> property defines whether or not the ellipse is filled. If not specified, the default value is <see langword="true"/>.
+        /// Gets the writer for the <c>fill</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>fill</c> property defines whether or not the ellipse's surfaces will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter FillWriter
@@ -1237,7 +1237,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>fill</c> property. The <c>fill</c> property defines whether or not the ellipse is filled. If not specified, the default value is <see langword="true"/>.
+        /// Opens and returns the writer for the <c>fill</c> property. The <c>fill</c> property defines whether or not the ellipse's surfaces will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenFillProperty()
@@ -1247,7 +1247,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>fill</c> property as a <c>boolean</c> value. The <c>fill</c> property specifies whether or not the ellipse is filled. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>fill</c> property as a <c>boolean</c> value. The <c>fill</c> property specifies whether or not the ellipse's surfaces will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteFillProperty(bool value)
@@ -1259,7 +1259,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>fill</c> property as a <c>reference</c> value. The <c>fill</c> property specifies whether or not the ellipse is filled. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>fill</c> property as a <c>reference</c> value. The <c>fill</c> property specifies whether or not the ellipse's surfaces will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteFillPropertyReference(Reference value)
@@ -1271,7 +1271,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>fill</c> property as a <c>reference</c> value. The <c>fill</c> property specifies whether or not the ellipse is filled. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>fill</c> property as a <c>reference</c> value. The <c>fill</c> property specifies whether or not the ellipse's surfaces will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteFillPropertyReference(string value)
@@ -1283,7 +1283,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>fill</c> property as a <c>reference</c> value. The <c>fill</c> property specifies whether or not the ellipse is filled. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>fill</c> property as a <c>reference</c> value. The <c>fill</c> property specifies whether or not the ellipse's surfaces will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -1296,7 +1296,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>fill</c> property as a <c>reference</c> value. The <c>fill</c> property specifies whether or not the ellipse is filled. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>fill</c> property as a <c>reference</c> value. The <c>fill</c> property specifies whether or not the ellipse's surfaces will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -1309,7 +1309,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>material</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>material</c> property defines the material to use to fill the ellipse. If not specified, the default value is solid white.
+        /// Gets the writer for the <c>material</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>material</c> property defines the appearance of the ellipse's surfaces. If not specified, the default value is solid white.
         /// </summary>
         [NotNull]
         public MaterialCesiumWriter MaterialWriter
@@ -1318,7 +1318,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>material</c> property. The <c>material</c> property defines the material to use to fill the ellipse. If not specified, the default value is solid white.
+        /// Opens and returns the writer for the <c>material</c> property. The <c>material</c> property defines the appearance of the ellipse's surfaces. If not specified, the default value is solid white.
         /// </summary>
         [NotNull]
         public MaterialCesiumWriter OpenMaterialProperty()
@@ -1328,7 +1328,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>outline</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>outline</c> property defines whether or not the ellipse is outlined. If not specified, the default value is <see langword="false"/>.
+        /// Gets the writer for the <c>outline</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>outline</c> property defines whether or not the ellipse's outline will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OutlineWriter
@@ -1337,7 +1337,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>outline</c> property. The <c>outline</c> property defines whether or not the ellipse is outlined. If not specified, the default value is <see langword="false"/>.
+        /// Opens and returns the writer for the <c>outline</c> property. The <c>outline</c> property defines whether or not the ellipse's outline will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenOutlineProperty()
@@ -1347,7 +1347,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>outline</c> property as a <c>boolean</c> value. The <c>outline</c> property specifies whether or not the ellipse is outlined. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>outline</c> property as a <c>boolean</c> value. The <c>outline</c> property specifies whether or not the ellipse's outline will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteOutlineProperty(bool value)
@@ -1359,7 +1359,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>outline</c> property as a <c>reference</c> value. The <c>outline</c> property specifies whether or not the ellipse is outlined. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>outline</c> property as a <c>reference</c> value. The <c>outline</c> property specifies whether or not the ellipse's outline will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteOutlinePropertyReference(Reference value)
@@ -1371,7 +1371,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>outline</c> property as a <c>reference</c> value. The <c>outline</c> property specifies whether or not the ellipse is outlined. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>outline</c> property as a <c>reference</c> value. The <c>outline</c> property specifies whether or not the ellipse's outline will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteOutlinePropertyReference(string value)
@@ -1383,7 +1383,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>outline</c> property as a <c>reference</c> value. The <c>outline</c> property specifies whether or not the ellipse is outlined. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>outline</c> property as a <c>reference</c> value. The <c>outline</c> property specifies whether or not the ellipse's outline will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -1396,7 +1396,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>outline</c> property as a <c>reference</c> value. The <c>outline</c> property specifies whether or not the ellipse is outlined. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>outline</c> property as a <c>reference</c> value. The <c>outline</c> property specifies whether or not the ellipse's outline will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>

@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Rotation.json",
     "title": "Rotation",
-    "description": "Defines a rotation that transforms a vector expressed in one axes and transforms it to another.",
+    "description": "A transformation that rotates a vector from one set of axes to another.",
     "allOf": [
         { "$ref": "InterpolatableProperty.json" },
         { "$ref": "DeletableProperty.json" },

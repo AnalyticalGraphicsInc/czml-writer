@@ -13,7 +13,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code PolylineGlowMaterial} to a {@link CesiumOutputStream}. A {@code PolylineGlowMaterial} is a material that fills the surface of a line with a glowing color.
+ * Writes the CZML representation of {@code PolylineGlowMaterial} to a {@link CesiumOutputStream}. It represents a material that fills the surface of a line with a glowing color.
  */
 @SuppressWarnings({
     "unused",

@@ -28,11 +28,11 @@
         },
         "cartesian": {
             "$ref": "Values/Cartesian3ListValue.json",
-            "description": "The list of directions specified as three-dimensional Cartesian values `[X, Y, Z, X, Y, Z, ...]`, in world coordinates in meters."
+            "description": "The list of directions specified as three-dimensional Cartesian values `[X, Y, Z, X, Y, Z, ...]`, in meters."
         },
         "unitCartesian": {
             "$ref": "Values/UnitCartesian3ListValue.json",
-            "description": "The list of directions specified as three-dimensional unit magnitude Cartesian values, `[X, Y, Z, X, Y, Z, ...]`, in world coordinates in meters."
+            "description": "The list of directions specified as three-dimensional unit magnitude Cartesian values `[X, Y, Z, X, Y, Z, ...]`."
         }
     }
 }

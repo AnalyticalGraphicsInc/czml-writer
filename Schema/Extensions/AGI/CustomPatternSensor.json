@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Extensions/AGI/CustomPatternSensor.json",
     "title": "CustomPatternSensor",
-    "description": "A sensor volume originating at an object's position, defined by a list of directions and radial limits.",
+    "description": "A sensor volume originating at an object's position, defined by a list of `directions` and radial limits.",
     "type": "object",
     "czmlExtensionPrefix": "agi",
     "properties": {

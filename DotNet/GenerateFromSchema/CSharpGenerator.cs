@@ -164,7 +164,7 @@ public partial class CSharpGenerator(string? outputDirectory, string configurati
         string description = schema.Description.UncapitalizeFirstLetter();
         description = MarkdownRegex().Replace(description, match => $"<c>{match.Groups[1].Value}</c>");
 
-        WriteSummaryText(writer, "Writes a <c>{0}</c> to a <see cref=\"CesiumOutputStream\"/>. A <c>{0}</c> is {1}", schema.Name, description);
+        WriteSummaryText(writer, "Writes the CZML representation of <c>{0}</c> to a <see cref=\"CesiumOutputStream\"/>. It represents {1}", schema.Name, description);
     }
 
     private static void WritePropertyNameConstants(CodeWriter writer, Schema schema)

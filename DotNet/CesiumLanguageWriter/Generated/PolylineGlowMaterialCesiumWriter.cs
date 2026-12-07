@@ -12,7 +12,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>PolylineGlowMaterial</c> to a <see cref="CesiumOutputStream"/>. A <c>PolylineGlowMaterial</c> is a material that fills the surface of a line with a glowing color.
+    /// Writes the CZML representation of <c>PolylineGlowMaterial</c> to a <see cref="CesiumOutputStream"/>. It represents a material that fills the surface of a line with a glowing color.
     /// </summary>
     public class PolylineGlowMaterialCesiumWriter : CesiumPropertyWriter<PolylineGlowMaterialCesiumWriter>
     {

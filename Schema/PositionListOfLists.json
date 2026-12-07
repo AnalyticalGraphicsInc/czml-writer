@@ -20,7 +20,7 @@
     "properties": {
         "cartesian": {
             "$ref": "Values/Cartesian3ListOfListsValue.json",
-            "description": "The list of lists of positions specified as three-dimensional Cartesian values, `[X, Y, Z, X, Y, Z, ...]`, in meters relative to the `referenceFrame`."
+            "description": "The list of lists of positions specified as three-dimensional Cartesian values `[X, Y, Z, X, Y, Z, ...]`, in meters."
         },
         "cartographicRadians": {
             "$ref": "Values/CartographicRadiansListOfListsValue.json",

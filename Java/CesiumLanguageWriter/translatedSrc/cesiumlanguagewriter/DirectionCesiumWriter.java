@@ -9,7 +9,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Direction} to a {@link CesiumOutputStream}. A {@code Direction} is a unit vector, in world coordinates, that defines a direction.
+ * Writes the CZML representation of {@code Direction} to a {@link CesiumOutputStream}. It represents a vector that defines a direction.
  */
 @SuppressWarnings({
     "unused",
@@ -161,7 +161,7 @@ public class DirectionCesiumWriter extends CesiumInterpolatablePropertyWriter<Di
     }
 
     /**
-    * Writes the value expressed as a {@code cartesian}, which is the direction specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in world coordinates in meters.
+    * Writes the value expressed as a {@code cartesian}, which is the direction specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in meters.
     * @param value The value.
     */
     public final void writeCartesian(@Nonnull Cartesian value) {
@@ -172,7 +172,7 @@ public class DirectionCesiumWriter extends CesiumInterpolatablePropertyWriter<Di
     }
 
     /**
-    * Writes the value expressed as a {@code cartesian}, which is the direction specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in world coordinates in meters.
+    * Writes the value expressed as a {@code cartesian}, which is the direction specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in meters.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -181,7 +181,7 @@ public class DirectionCesiumWriter extends CesiumInterpolatablePropertyWriter<Di
     }
 
     /**
-    * Writes the value expressed as a {@code cartesian}, which is the direction specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in world coordinates in meters.
+    * Writes the value expressed as a {@code cartesian}, which is the direction specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in meters.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -194,7 +194,7 @@ public class DirectionCesiumWriter extends CesiumInterpolatablePropertyWriter<Di
     }
 
     /**
-    * Writes the value expressed as a {@code unitCartesian}, which is the direction specified as a three-dimensional unit magnitude Cartesian value {@code [X, Y, Z]}, in world coordinates in meters.
+    * Writes the value expressed as a {@code unitCartesian}, which is the direction specified as a three-dimensional unit magnitude Cartesian value {@code [X, Y, Z]}.
     * @param value The value.
     */
     public final void writeUnitCartesian(@Nonnull UnitCartesian value) {
@@ -205,7 +205,7 @@ public class DirectionCesiumWriter extends CesiumInterpolatablePropertyWriter<Di
     }
 
     /**
-    * Writes the value expressed as a {@code unitCartesian}, which is the direction specified as a three-dimensional unit magnitude Cartesian value {@code [X, Y, Z]}, in world coordinates in meters.
+    * Writes the value expressed as a {@code unitCartesian}, which is the direction specified as a three-dimensional unit magnitude Cartesian value {@code [X, Y, Z]}.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -214,7 +214,7 @@ public class DirectionCesiumWriter extends CesiumInterpolatablePropertyWriter<Di
     }
 
     /**
-    * Writes the value expressed as a {@code unitCartesian}, which is the direction specified as a three-dimensional unit magnitude Cartesian value {@code [X, Y, Z]}, in world coordinates in meters.
+    * Writes the value expressed as a {@code unitCartesian}, which is the direction specified as a three-dimensional unit magnitude Cartesian value {@code [X, Y, Z]}.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -273,7 +273,7 @@ public class DirectionCesiumWriter extends CesiumInterpolatablePropertyWriter<Di
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {

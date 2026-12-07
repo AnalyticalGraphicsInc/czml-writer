@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>DirectionList</c> to a <see cref="CesiumOutputStream"/>. A <c>DirectionList</c> is a list of directions.
+    /// Writes the CZML representation of <c>DirectionList</c> to a <see cref="CesiumOutputStream"/>. It represents a list of directions.
     /// </summary>
     public class DirectionListCesiumWriter : CesiumPropertyWriter<DirectionListCesiumWriter>, ICesiumDeletablePropertyWriter, ICesiumSphericalListValuePropertyWriter, ICesiumUnitSphericalListValuePropertyWriter, ICesiumCartesian3ListValuePropertyWriter, ICesiumUnitCartesian3ListValuePropertyWriter
     {
@@ -115,7 +115,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>cartesian</c>, which is the list of directions specified as three-dimensional Cartesian values <c>[X, Y, Z, X, Y, Z, ...]</c>, in world coordinates in meters.
+        /// Writes the value expressed as a <c>cartesian</c>, which is the list of directions specified as three-dimensional Cartesian values <c>[X, Y, Z, X, Y, Z, ...]</c>, in meters.
         /// </summary>
         /// <param name="values">The values.</param>
         public void WriteCartesian(IEnumerable<Cartesian> values)
@@ -127,7 +127,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>unitCartesian</c>, which is the list of directions specified as three-dimensional unit magnitude Cartesian values, <c>[X, Y, Z, X, Y, Z, ...]</c>, in world coordinates in meters.
+        /// Writes the value expressed as a <c>unitCartesian</c>, which is the list of directions specified as three-dimensional unit magnitude Cartesian values <c>[X, Y, Z, X, Y, Z, ...]</c>.
         /// </summary>
         /// <param name="values">The values.</param>
         public void WriteUnitCartesian(IEnumerable<UnitCartesian> values)
@@ -139,7 +139,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>delete</c>, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+        /// Writes the value expressed as a <c>delete</c>, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteDelete(bool value)

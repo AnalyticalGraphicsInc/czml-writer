@@ -13,7 +13,7 @@ import cesiumlanguagewriter.StripeMaterialCesiumWriter;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Material} to a {@link CesiumOutputStream}. A {@code Material} is a definition of how a surface is colored or shaded.
+ * Writes the CZML representation of {@code Material} to a {@link CesiumOutputStream}. It represents a definition of how a surface is colored or shaded.
  */
 @SuppressWarnings({
     "unused",

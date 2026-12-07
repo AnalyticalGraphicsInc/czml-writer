@@ -2,12 +2,12 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Ellipse.json",
     "title": "Ellipse",
-    "description": "An ellipse, which is a closed curve on or above the surface of the Earth.",
+    "description": "An ellipse on an ellipsoid's surface or at a specified height, optionally extruded to form a volume.",
     "type": "object",
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the ellipse is shown.",
+            "description": "Whether or not the ellipse will be shown.",
             "default": true
         },
         "semiMajorAxis": {
@@ -22,7 +22,7 @@
         },
         "height": {
             "$ref": "Double.json",
-            "description": "The altitude of the ellipse relative to the surface.",
+            "description": "The height of the ellipse relative to the reference surface.",
             "default": "0.0"
         },
         "heightReference": {
@@ -32,7 +32,7 @@
         },
         "extrudedHeight": {
             "$ref": "Double.json",
-            "description": "The altitude of the ellipse's extruded face relative to the surface."
+            "description": "The height of the ellipse's extruded face relative to the reference surface."
         },
         "extrudedHeightReference": {
             "$ref": "HeightReference.json",
@@ -56,17 +56,17 @@
         },
         "fill": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the ellipse is filled.",
+            "description": "Whether or not the ellipse's surfaces will be shown.",
             "default": true
         },
         "material": {
             "$ref": "Material.json",
-            "description": "The material to use to fill the ellipse.",
+            "description": "The appearance of the ellipse's surfaces.",
             "default": "solid white"
         },
         "outline": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the ellipse is outlined.",
+            "description": "Whether or not the ellipse's outline will be shown.",
             "default": false
         },
         "outlineColor": {

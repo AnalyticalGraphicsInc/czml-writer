@@ -9,7 +9,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code ViewFrom} to a {@link CesiumOutputStream}. A {@code ViewFrom} is a suggested initial camera position offset when tracking this object, specified as a Cartesian position. Typically defined in the East (x), North (y), Up (z) reference frame relative to the object's position, but may use another frame depending on the object's velocity.
+ * Writes the CZML representation of {@code ViewFrom} to a {@link CesiumOutputStream}. It represents a suggested initial viewpoint offset when tracking an object, specified as a Cartesian position relative to the object's {@code position}. It is typically expressed in the local east, north, up frame.
  */
 @SuppressWarnings({
     "unused",
@@ -68,7 +68,7 @@ public class ViewFromCesiumWriter extends CesiumInterpolatablePropertyWriter<Vie
     }
 
     /**
-    * Writes the value expressed as a {@code cartesian}, which is the offset specified as a three-dimensional Cartesian value {@code [X, Y, Z]}.
+    * Writes the value expressed as a {@code cartesian}, which is the offset specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in meters.
     * @param value The value.
     */
     public final void writeCartesian(@Nonnull Cartesian value) {
@@ -79,7 +79,7 @@ public class ViewFromCesiumWriter extends CesiumInterpolatablePropertyWriter<Vie
     }
 
     /**
-    * Writes the value expressed as a {@code cartesian}, which is the offset specified as a three-dimensional Cartesian value {@code [X, Y, Z]}.
+    * Writes the value expressed as a {@code cartesian}, which is the offset specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in meters.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -88,7 +88,7 @@ public class ViewFromCesiumWriter extends CesiumInterpolatablePropertyWriter<Vie
     }
 
     /**
-    * Writes the value expressed as a {@code cartesian}, which is the offset specified as a three-dimensional Cartesian value {@code [X, Y, Z]}.
+    * Writes the value expressed as a {@code cartesian}, which is the offset specified as a three-dimensional Cartesian value {@code [X, Y, Z]}, in meters.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -147,7 +147,7 @@ public class ViewFromCesiumWriter extends CesiumInterpolatablePropertyWriter<Vie
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {

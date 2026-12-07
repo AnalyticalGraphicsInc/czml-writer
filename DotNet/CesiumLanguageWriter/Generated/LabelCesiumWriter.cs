@@ -12,7 +12,7 @@ using System.Drawing;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>Label</c> to a <see cref="CesiumOutputStream"/>. A <c>Label</c> is a string of text.
+    /// Writes the CZML representation of <c>Label</c> to a <see cref="CesiumOutputStream"/>. It represents a text label.
     /// </summary>
     public class LabelCesiumWriter : CesiumPropertyWriter<LabelCesiumWriter>
     {
@@ -231,7 +231,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>show</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>show</c> property defines whether or not the label is shown. If not specified, the default value is <see langword="true"/>.
+        /// Gets the writer for the <c>show</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>show</c> property defines whether or not the label will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter ShowWriter
@@ -240,7 +240,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>show</c> property. The <c>show</c> property defines whether or not the label is shown. If not specified, the default value is <see langword="true"/>.
+        /// Opens and returns the writer for the <c>show</c> property. The <c>show</c> property defines whether or not the label will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenShowProperty()
@@ -250,7 +250,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>boolean</c> value. The <c>show</c> property specifies whether or not the label is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>boolean</c> value. The <c>show</c> property specifies whether or not the label will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteShowProperty(bool value)
@@ -262,7 +262,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the label is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the label will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowPropertyReference(Reference value)
@@ -274,7 +274,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the label is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the label will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowPropertyReference(string value)
@@ -286,7 +286,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the label is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the label will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -299,7 +299,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the label is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the label will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -555,7 +555,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>scale</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>scale</c> property defines the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+        /// Gets the writer for the <c>scale</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>scale</c> property defines the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter ScaleWriter
@@ -564,7 +564,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>scale</c> property. The <c>scale</c> property defines the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+        /// Opens and returns the writer for the <c>scale</c> property. The <c>scale</c> property defines the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter OpenScaleProperty()
@@ -574,7 +574,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>scale</c> property as a <c>number</c> value. The <c>scale</c> property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>scale</c> property as a <c>number</c> value. The <c>scale</c> property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteScaleProperty(double value)
@@ -586,7 +586,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>scale</c> property as a <c>number</c> value. The <c>scale</c> property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>scale</c> property as a <c>number</c> value. The <c>scale</c> property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -599,7 +599,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>scale</c> property as a <c>number</c> value. The <c>scale</c> property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>scale</c> property as a <c>number</c> value. The <c>scale</c> property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The value corresponding to each date.</param>
@@ -614,7 +614,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>scale</c> property as a <c>reference</c> value. The <c>scale</c> property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>scale</c> property as a <c>reference</c> value. The <c>scale</c> property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteScalePropertyReference(Reference value)
@@ -626,7 +626,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>scale</c> property as a <c>reference</c> value. The <c>scale</c> property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>scale</c> property as a <c>reference</c> value. The <c>scale</c> property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteScalePropertyReference(string value)
@@ -638,7 +638,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>scale</c> property as a <c>reference</c> value. The <c>scale</c> property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>scale</c> property as a <c>reference</c> value. The <c>scale</c> property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -651,7 +651,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>scale</c> property as a <c>reference</c> value. The <c>scale</c> property specifies the scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text. If not specified, the default value is 1.0.
+        /// Writes a value for the <c>scale</c> property as a <c>reference</c> value. The <c>scale</c> property specifies the uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels. If not specified, the default value is 1.0.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -664,7 +664,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>showBackground</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showBackground</c> property defines whether or not a background behind the label is shown. If not specified, the default value is <see langword="false"/>.
+        /// Gets the writer for the <c>showBackground</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>showBackground</c> property defines whether or not a background behind the label will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter ShowBackgroundWriter
@@ -673,7 +673,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>showBackground</c> property. The <c>showBackground</c> property defines whether or not a background behind the label is shown. If not specified, the default value is <see langword="false"/>.
+        /// Opens and returns the writer for the <c>showBackground</c> property. The <c>showBackground</c> property defines whether or not a background behind the label will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenShowBackgroundProperty()
@@ -683,7 +683,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showBackground</c> property as a <c>boolean</c> value. The <c>showBackground</c> property specifies whether or not a background behind the label is shown. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showBackground</c> property as a <c>boolean</c> value. The <c>showBackground</c> property specifies whether or not a background behind the label will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteShowBackgroundProperty(bool value)
@@ -695,7 +695,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showBackground</c> property as a <c>reference</c> value. The <c>showBackground</c> property specifies whether or not a background behind the label is shown. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showBackground</c> property as a <c>reference</c> value. The <c>showBackground</c> property specifies whether or not a background behind the label will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowBackgroundPropertyReference(Reference value)
@@ -707,7 +707,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showBackground</c> property as a <c>reference</c> value. The <c>showBackground</c> property specifies whether or not a background behind the label is shown. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showBackground</c> property as a <c>reference</c> value. The <c>showBackground</c> property specifies whether or not a background behind the label will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowBackgroundPropertyReference(string value)
@@ -719,7 +719,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showBackground</c> property as a <c>reference</c> value. The <c>showBackground</c> property specifies whether or not a background behind the label is shown. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showBackground</c> property as a <c>reference</c> value. The <c>showBackground</c> property specifies whether or not a background behind the label will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -732,7 +732,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>showBackground</c> property as a <c>reference</c> value. The <c>showBackground</c> property specifies whether or not a background behind the label is shown. If not specified, the default value is <see langword="false"/>.
+        /// Writes a value for the <c>showBackground</c> property as a <c>reference</c> value. The <c>showBackground</c> property specifies whether or not a background behind the label will be shown. If not specified, the default value is <see langword="false"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>

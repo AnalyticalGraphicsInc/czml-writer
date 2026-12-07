@@ -12,7 +12,7 @@ using System.Drawing;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>RectangularSensor</c> to a <see cref="CesiumOutputStream"/>. A <c>RectangularSensor</c> is a rectangular-pyramid sensor volume originating at an object's position, defined by half-angles along its x- and y-axes and radial limits.
+    /// Writes the CZML representation of <c>RectangularSensor</c> to a <see cref="CesiumOutputStream"/>. It represents a rectangular-pyramid sensor volume originating at an object's position, defined by half-angles along its x- and y-axes and radial limits.
     /// </summary>
     public class RectangularSensorCesiumWriter : CesiumPropertyWriter<RectangularSensorCesiumWriter>
     {

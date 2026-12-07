@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>BoxDimensions</c> to a <see cref="CesiumOutputStream"/>. A <c>BoxDimensions</c> is the width, depth, and height of a box.
+    /// Writes the CZML representation of <c>BoxDimensions</c> to a <see cref="CesiumOutputStream"/>. It represents the width, depth, and height of a box.
     /// </summary>
     public class BoxDimensionsCesiumWriter : CesiumInterpolatablePropertyWriter<BoxDimensionsCesiumWriter>, ICesiumDeletablePropertyWriter, ICesiumCartesian3ValuePropertyWriter, ICesiumReferenceValuePropertyWriter
     {
@@ -69,7 +69,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>cartesian</c>, which is the dimensions specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, with X representing width, Y representing depth, and Z representing height, in world coordinates in meters.
+        /// Writes the value expressed as a <c>cartesian</c>, which is the dimensions specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, in meters, where X is width, Y is depth, and Z is height.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteCartesian(Cartesian value)
@@ -81,7 +81,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>cartesian</c>, which is the dimensions specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, with X representing width, Y representing depth, and Z representing height, in world coordinates in meters.
+        /// Writes the value expressed as a <c>cartesian</c>, which is the dimensions specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, in meters, where X is width, Y is depth, and Z is height.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -91,7 +91,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>cartesian</c>, which is the dimensions specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, with X representing width, Y representing depth, and Z representing height, in world coordinates in meters.
+        /// Writes the value expressed as a <c>cartesian</c>, which is the dimensions specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, in meters, where X is width, Y is depth, and Z is height.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -155,7 +155,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>delete</c>, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+        /// Writes the value expressed as a <c>delete</c>, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteDelete(bool value)

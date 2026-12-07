@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>Shape</c> to a <see cref="CesiumOutputStream"/>. A <c>Shape</c> is a list of two-dimensional positions defining a shape.
+    /// Writes the CZML representation of <c>Shape</c> to a <see cref="CesiumOutputStream"/>. It represents a list of two-dimensional positions defining a shape.
     /// </summary>
     public class ShapeCesiumWriter : CesiumPropertyWriter<ShapeCesiumWriter>, ICesiumDeletablePropertyWriter, ICesiumCartesian2ListValuePropertyWriter
     {
@@ -70,7 +70,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>delete</c>, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+        /// Writes the value expressed as a <c>delete</c>, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteDelete(bool value)

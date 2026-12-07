@@ -15,7 +15,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Tileset} to a {@link CesiumOutputStream}. A {@code Tileset} is a 3D Tiles tileset.
+ * Writes the CZML representation of {@code Tileset} to a {@link CesiumOutputStream}. It represents a 3D Tiles tileset.
  */
 @SuppressWarnings({
     "unused",
@@ -77,7 +77,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the tileset is shown. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the tileset will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowWriter() {
@@ -85,7 +85,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the tileset is shown. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the tileset will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowProperty() {
@@ -94,7 +94,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the tileset is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the tileset will be shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeShowProperty(boolean value) {
@@ -105,7 +105,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the tileset is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the tileset will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(Reference value) {
@@ -116,7 +116,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the tileset is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the tileset will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(String value) {
@@ -127,7 +127,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the tileset is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the tileset will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -139,7 +139,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the tileset is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the tileset will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -151,7 +151,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Gets the writer for the {@code uri} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code uri} property defines the URI of a 3D tiles tileset. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
+    * Gets the writer for the {@code uri} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code uri} property defines the URI of a 3D Tiles tileset. For broadest compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
     */
     @Nonnull
     public final UriCesiumWriter getUriWriter() {
@@ -159,7 +159,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Opens and returns the writer for the {@code uri} property. The {@code uri} property defines the URI of a 3D tiles tileset. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
+    * Opens and returns the writer for the {@code uri} property. The {@code uri} property defines the URI of a 3D Tiles tileset. For broadest compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
     */
     @Nonnull
     public final UriCesiumWriter openUriProperty() {
@@ -168,7 +168,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D tiles tileset. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D Tiles tileset. For broadest compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
     * @param resource A resource object describing external data.
     */
     public final void writeUriProperty(CesiumResource resource) {
@@ -179,7 +179,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D tiles tileset. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D Tiles tileset. For broadest compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
     * @param uri The URI of the data.
     * @param resourceBehavior An enumeration describing how to include the URI in the document. For even more control, use the overload that takes a ICesiumUriResolver.
     */
@@ -191,7 +191,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D tiles tileset. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D Tiles tileset. For broadest compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
     * @param uri The URI of the data.
     * @param resourceBehavior An enumeration describing how to include the URI in the document. For even more control, use the overload that takes a ICesiumUriResolver.
     */
@@ -203,7 +203,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D tiles tileset. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D Tiles tileset. For broadest compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
     * @param uri The URI of the data. The provided ICesiumUriResolver will be used to build the final URI embedded in the document.
     * @param resolver An ICesiumUriResolver used to build the final URI that will be embedded in the document.
     */
@@ -215,7 +215,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D tiles tileset. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D Tiles tileset. For broadest compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
     * @param uri The URI of the data. The provided ICesiumUriResolver will be used to build the final URI embedded in the document.
     * @param resolver An ICesiumUriResolver used to build the final URI that will be embedded in the document.
     */
@@ -227,7 +227,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D tiles tileset. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D Tiles tileset. For broadest compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
     * @param image The image. A data URI will be created for this image, using PNG encoding.
     */
     public final void writeUriProperty(RenderedImage image) {
@@ -238,7 +238,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D tiles tileset. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code uri} property as a {@code uri} value. The {@code uri} property specifies the URI of a 3D Tiles tileset. For broadest compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
     * @param image The image. A data URI will be created for this image.
     * @param imageFormat The image format to use to encode the image in the data URI.
     */
@@ -250,7 +250,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code uri} property as a {@code reference} value. The {@code uri} property specifies the URI of a 3D tiles tileset. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code uri} property as a {@code reference} value. The {@code uri} property specifies the URI of a 3D Tiles tileset. For broadest compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
     * @param value The reference.
     */
     public final void writeUriPropertyReference(Reference value) {
@@ -261,7 +261,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code uri} property as a {@code reference} value. The {@code uri} property specifies the URI of a 3D tiles tileset. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code uri} property as a {@code reference} value. The {@code uri} property specifies the URI of a 3D Tiles tileset. For broadest compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
     * @param value The reference.
     */
     public final void writeUriPropertyReference(String value) {
@@ -272,7 +272,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code uri} property as a {@code reference} value. The {@code uri} property specifies the URI of a 3D tiles tileset. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code uri} property as a {@code reference} value. The {@code uri} property specifies the URI of a 3D Tiles tileset. For broadest compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -284,7 +284,7 @@ public class TilesetCesiumWriter extends CesiumPropertyWriter<TilesetCesiumWrite
     }
 
     /**
-    * Writes a value for the {@code uri} property as a {@code reference} value. The {@code uri} property specifies the URI of a 3D tiles tileset. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code uri} property as a {@code reference} value. The {@code uri} property specifies the URI of a 3D Tiles tileset. For broadest compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). This value must be specified in order for the client to display graphics.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */

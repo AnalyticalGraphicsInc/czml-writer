@@ -12,7 +12,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>PolylineDashMaterial</c> to a <see cref="CesiumOutputStream"/>. A <c>PolylineDashMaterial</c> is a material that fills the surface of a line with a pattern of dashes.
+    /// Writes the CZML representation of <c>PolylineDashMaterial</c> to a <see cref="CesiumOutputStream"/>. It represents a material that fills the surface of a line with a pattern of dashes.
     /// </summary>
     public class PolylineDashMaterialCesiumWriter : CesiumPropertyWriter<PolylineDashMaterialCesiumWriter>
     {

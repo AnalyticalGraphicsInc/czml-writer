@@ -9,7 +9,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Scale} to a {@link CesiumOutputStream}. A {@code Scale} is a scaling factor which can optionally vary over time.
+ * Writes the CZML representation of {@code Scale} to a {@link CesiumOutputStream}. It represents a scaling factor.
  */
 @SuppressWarnings({
     "unused",
@@ -147,7 +147,7 @@ public class ScaleCesiumWriter extends CesiumInterpolatablePropertyWriter<ScaleC
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {

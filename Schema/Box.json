@@ -2,12 +2,12 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Box.json",
     "title": "Box",
-    "description": "A box, which is a closed rectangular cuboid.",
+    "description": "A rectangular cuboid.",
     "type": "object",
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the box is shown.",
+            "description": "Whether or not the box will be shown.",
             "default": true
         },
         "dimensions": {
@@ -22,17 +22,17 @@
         },
         "fill": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the box is filled.",
+            "description": "Whether or not the box's surfaces will be shown.",
             "default": true
         },
         "material": {
             "$ref": "Material.json",
-            "description": "The material to display on the surface of the box.",
+            "description": "The appearance of the box's surfaces.",
             "default": "solid white"
         },
         "outline": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the box is outlined.",
+            "description": "Whether or not the box's outline will be shown.",
             "default": false
         },
         "outlineColor": {

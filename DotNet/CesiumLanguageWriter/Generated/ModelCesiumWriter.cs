@@ -12,7 +12,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>Model</c> to a <see cref="CesiumOutputStream"/>. A <c>Model</c> is a 3D model.
+    /// Writes the CZML representation of <c>Model</c> to a <see cref="CesiumOutputStream"/>. It represents a glTF 3D model.
     /// </summary>
     public class ModelCesiumWriter : CesiumPropertyWriter<ModelCesiumWriter>
     {
@@ -195,7 +195,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>show</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>show</c> property defines whether or not the model is shown. If not specified, the default value is <see langword="true"/>.
+        /// Gets the writer for the <c>show</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>show</c> property defines whether or not the model will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter ShowWriter
@@ -204,7 +204,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>show</c> property. The <c>show</c> property defines whether or not the model is shown. If not specified, the default value is <see langword="true"/>.
+        /// Opens and returns the writer for the <c>show</c> property. The <c>show</c> property defines whether or not the model will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenShowProperty()
@@ -214,7 +214,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>boolean</c> value. The <c>show</c> property specifies whether or not the model is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>boolean</c> value. The <c>show</c> property specifies whether or not the model will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteShowProperty(bool value)
@@ -226,7 +226,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the model is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the model will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowPropertyReference(Reference value)
@@ -238,7 +238,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the model is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the model will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteShowPropertyReference(string value)
@@ -250,7 +250,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the model is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the model will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -263,7 +263,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the model is shown. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>show</c> property as a <c>reference</c> value. The <c>show</c> property specifies whether or not the model will be shown. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -276,7 +276,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>gltf</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>gltf</c> property defines the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+        /// Gets the writer for the <c>gltf</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>gltf</c> property defines the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
         /// </summary>
         [NotNull]
         public UriCesiumWriter GltfWriter
@@ -285,7 +285,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>gltf</c> property. The <c>gltf</c> property defines the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+        /// Opens and returns the writer for the <c>gltf</c> property. The <c>gltf</c> property defines the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
         /// </summary>
         [NotNull]
         public UriCesiumWriter OpenGltfProperty()
@@ -295,7 +295,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="resource">A resource object describing external data.</param>
         public void WriteGltfProperty(CesiumResource resource)
@@ -307,7 +307,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="uri">The URI of the data.</param>
         /// <param name="resourceBehavior">An enumeration describing how to include the URI in the document. For even more control, use the overload that takes a ICesiumUriResolver.</param>
@@ -320,7 +320,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="uri">The URI of the data.</param>
         /// <param name="resourceBehavior">An enumeration describing how to include the URI in the document. For even more control, use the overload that takes a ICesiumUriResolver.</param>
@@ -333,7 +333,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="uri">The URI of the data. The provided ICesiumUriResolver will be used to build the final URI embedded in the document.</param>
         /// <param name="resolver">An ICesiumUriResolver used to build the final URI that will be embedded in the document.</param>
@@ -346,7 +346,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="uri">The URI of the data. The provided ICesiumUriResolver will be used to build the final URI embedded in the document.</param>
         /// <param name="resolver">An ICesiumUriResolver used to build the final URI that will be embedded in the document.</param>
@@ -359,7 +359,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="image">The image. A data URI will be created for this image, using PNG encoding.</param>
         public void WriteGltfProperty(Image image)
@@ -371,7 +371,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>gltf</c> property as a <c>uri</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="image">The image. A data URI will be created for this image.</param>
         /// <param name="imageFormat">The image format to use to encode the image in the data URI.</param>
@@ -384,7 +384,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>gltf</c> property as a <c>reference</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>gltf</c> property as a <c>reference</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteGltfPropertyReference(Reference value)
@@ -396,7 +396,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>gltf</c> property as a <c>reference</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>gltf</c> property as a <c>reference</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteGltfPropertyReference(string value)
@@ -408,7 +408,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>gltf</c> property as a <c>reference</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>gltf</c> property as a <c>reference</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -421,7 +421,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>gltf</c> property as a <c>reference</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
+        /// Writes a value for the <c>gltf</c> property as a <c>reference</c> value. The <c>gltf</c> property specifies the URI of a <a href="https://github.com/KhronosGroup/glTF">glTF</a> model. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href="https://developer.mozilla.org/en/data_URIs">data URI</a>. This value must be specified in order for the client to display graphics.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -761,7 +761,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>incrementallyLoadTextures</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>incrementallyLoadTextures</c> property defines whether or not the model can be rendered before all textures have loaded. If not specified, the default value is <see langword="true"/>.
+        /// Gets the writer for the <c>incrementallyLoadTextures</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>incrementallyLoadTextures</c> property defines whether or not the model may be displayed before all textures have loaded. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter IncrementallyLoadTexturesWriter
@@ -770,7 +770,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>incrementallyLoadTextures</c> property. The <c>incrementallyLoadTextures</c> property defines whether or not the model can be rendered before all textures have loaded. If not specified, the default value is <see langword="true"/>.
+        /// Opens and returns the writer for the <c>incrementallyLoadTextures</c> property. The <c>incrementallyLoadTextures</c> property defines whether or not the model may be displayed before all textures have loaded. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         [NotNull]
         public BooleanCesiumWriter OpenIncrementallyLoadTexturesProperty()
@@ -780,7 +780,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>incrementallyLoadTextures</c> property as a <c>boolean</c> value. The <c>incrementallyLoadTextures</c> property specifies whether or not the model can be rendered before all textures have loaded. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>incrementallyLoadTextures</c> property as a <c>boolean</c> value. The <c>incrementallyLoadTextures</c> property specifies whether or not the model may be displayed before all textures have loaded. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteIncrementallyLoadTexturesProperty(bool value)
@@ -792,7 +792,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>incrementallyLoadTextures</c> property as a <c>reference</c> value. The <c>incrementallyLoadTextures</c> property specifies whether or not the model can be rendered before all textures have loaded. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>incrementallyLoadTextures</c> property as a <c>reference</c> value. The <c>incrementallyLoadTextures</c> property specifies whether or not the model may be displayed before all textures have loaded. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteIncrementallyLoadTexturesPropertyReference(Reference value)
@@ -804,7 +804,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>incrementallyLoadTextures</c> property as a <c>reference</c> value. The <c>incrementallyLoadTextures</c> property specifies whether or not the model can be rendered before all textures have loaded. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>incrementallyLoadTextures</c> property as a <c>reference</c> value. The <c>incrementallyLoadTextures</c> property specifies whether or not the model may be displayed before all textures have loaded. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteIncrementallyLoadTexturesPropertyReference(string value)
@@ -816,7 +816,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>incrementallyLoadTextures</c> property as a <c>reference</c> value. The <c>incrementallyLoadTextures</c> property specifies whether or not the model can be rendered before all textures have loaded. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>incrementallyLoadTextures</c> property as a <c>reference</c> value. The <c>incrementallyLoadTextures</c> property specifies whether or not the model may be displayed before all textures have loaded. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -829,7 +829,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>incrementallyLoadTextures</c> property as a <c>reference</c> value. The <c>incrementallyLoadTextures</c> property specifies whether or not the model can be rendered before all textures have loaded. If not specified, the default value is <see langword="true"/>.
+        /// Writes a value for the <c>incrementallyLoadTextures</c> property as a <c>reference</c> value. The <c>incrementallyLoadTextures</c> property specifies whether or not the model may be displayed before all textures have loaded. If not specified, the default value is <see langword="true"/>.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -1373,7 +1373,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>color</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>color</c> property defines the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Gets the writer for the <c>color</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>color</c> property defines the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         [NotNull]
         public ColorCesiumWriter ColorWriter
@@ -1382,7 +1382,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>color</c> property. The <c>color</c> property defines the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Opens and returns the writer for the <c>color</c> property. The <c>color</c> property defines the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         [NotNull]
         public ColorCesiumWriter OpenColorProperty()
@@ -1392,7 +1392,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>color</c> property as a <c>rgba</c> value. The <c>color</c> property specifies the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Writes a value for the <c>color</c> property as a <c>rgba</c> value. The <c>color</c> property specifies the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         /// <param name="color">The color.</param>
         public void WriteColorProperty(Color color)
@@ -1404,7 +1404,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>color</c> property as a <c>rgba</c> value. The <c>color</c> property specifies the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Writes a value for the <c>color</c> property as a <c>rgba</c> value. The <c>color</c> property specifies the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         /// <param name="red">The red component in the range 0 to 255.</param>
         /// <param name="green">The green component in the range 0 to 255.</param>
@@ -1419,7 +1419,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>color</c> property as a <c>rgba</c> value. The <c>color</c> property specifies the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Writes a value for the <c>color</c> property as a <c>rgba</c> value. The <c>color</c> property specifies the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -1432,7 +1432,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>color</c> property as a <c>rgba</c> value. The <c>color</c> property specifies the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Writes a value for the <c>color</c> property as a <c>rgba</c> value. The <c>color</c> property specifies the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="colors">The color corresponding to each date.</param>
@@ -1447,7 +1447,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>color</c> property as a <c>rgbaf</c> value. The <c>color</c> property specifies the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Writes a value for the <c>color</c> property as a <c>rgbaf</c> value. The <c>color</c> property specifies the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         /// <param name="color">The color.</param>
         public void WriteColorPropertyRgbaf(Color color)
@@ -1459,7 +1459,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>color</c> property as a <c>rgbaf</c> value. The <c>color</c> property specifies the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Writes a value for the <c>color</c> property as a <c>rgbaf</c> value. The <c>color</c> property specifies the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         /// <param name="red">The red component in the range 0 to 1.0.</param>
         /// <param name="green">The green component in the range 0 to 1.0.</param>
@@ -1474,7 +1474,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>color</c> property as a <c>rgbaf</c> value. The <c>color</c> property specifies the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Writes a value for the <c>color</c> property as a <c>rgbaf</c> value. The <c>color</c> property specifies the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -1487,7 +1487,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>color</c> property as a <c>rgbaf</c> value. The <c>color</c> property specifies the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Writes a value for the <c>color</c> property as a <c>rgbaf</c> value. The <c>color</c> property specifies the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="colors">The color corresponding to each date.</param>
@@ -1502,7 +1502,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>color</c> property as a <c>reference</c> value. The <c>color</c> property specifies the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Writes a value for the <c>color</c> property as a <c>reference</c> value. The <c>color</c> property specifies the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteColorPropertyReference(Reference value)
@@ -1514,7 +1514,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>color</c> property as a <c>reference</c> value. The <c>color</c> property specifies the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Writes a value for the <c>color</c> property as a <c>reference</c> value. The <c>color</c> property specifies the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteColorPropertyReference(string value)
@@ -1526,7 +1526,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>color</c> property as a <c>reference</c> value. The <c>color</c> property specifies the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Writes a value for the <c>color</c> property as a <c>reference</c> value. The <c>color</c> property specifies the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -1539,7 +1539,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>color</c> property as a <c>reference</c> value. The <c>color</c> property specifies the color to blend with the model's rendered color. If not specified, the default value is white.
+        /// Writes a value for the <c>color</c> property as a <c>reference</c> value. The <c>color</c> property specifies the color to blend with the model's source color. If not specified, the default value is white.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>
@@ -1633,7 +1633,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Gets the writer for the <c>colorBlendAmount</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>colorBlendAmount</c> property defines the color strength when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 results in the model's rendered color while a value of 1.0 results in a solid color, with any value in-between resulting in a mix of the two. If not specified, the default value is 0.5.
+        /// Gets the writer for the <c>colorBlendAmount</c> property. The returned instance must be opened by calling the <see cref="CesiumElementWriter.Open"/> method before it can be used for writing. The <c>colorBlendAmount</c> property defines the blend amount when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 preserves the model's source color; a value of 1.0 uses <c>color</c>; intermediate values mix the two. If not specified, the default value is 0.5.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter ColorBlendAmountWriter
@@ -1642,7 +1642,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Opens and returns the writer for the <c>colorBlendAmount</c> property. The <c>colorBlendAmount</c> property defines the color strength when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 results in the model's rendered color while a value of 1.0 results in a solid color, with any value in-between resulting in a mix of the two. If not specified, the default value is 0.5.
+        /// Opens and returns the writer for the <c>colorBlendAmount</c> property. The <c>colorBlendAmount</c> property defines the blend amount when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 preserves the model's source color; a value of 1.0 uses <c>color</c>; intermediate values mix the two. If not specified, the default value is 0.5.
         /// </summary>
         [NotNull]
         public DoubleCesiumWriter OpenColorBlendAmountProperty()
@@ -1652,7 +1652,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>number</c> value. The <c>colorBlendAmount</c> property specifies the color strength when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 results in the model's rendered color while a value of 1.0 results in a solid color, with any value in-between resulting in a mix of the two. If not specified, the default value is 0.5.
+        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>number</c> value. The <c>colorBlendAmount</c> property specifies the blend amount when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 preserves the model's source color; a value of 1.0 uses <c>color</c>; intermediate values mix the two. If not specified, the default value is 0.5.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteColorBlendAmountProperty(double value)
@@ -1664,7 +1664,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>number</c> value. The <c>colorBlendAmount</c> property specifies the color strength when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 results in the model's rendered color while a value of 1.0 results in a solid color, with any value in-between resulting in a mix of the two. If not specified, the default value is 0.5.
+        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>number</c> value. The <c>colorBlendAmount</c> property specifies the blend amount when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 preserves the model's source color; a value of 1.0 uses <c>color</c>; intermediate values mix the two. If not specified, the default value is 0.5.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -1677,7 +1677,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>number</c> value. The <c>colorBlendAmount</c> property specifies the color strength when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 results in the model's rendered color while a value of 1.0 results in a solid color, with any value in-between resulting in a mix of the two. If not specified, the default value is 0.5.
+        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>number</c> value. The <c>colorBlendAmount</c> property specifies the blend amount when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 preserves the model's source color; a value of 1.0 uses <c>color</c>; intermediate values mix the two. If not specified, the default value is 0.5.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The value corresponding to each date.</param>
@@ -1692,7 +1692,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>reference</c> value. The <c>colorBlendAmount</c> property specifies the color strength when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 results in the model's rendered color while a value of 1.0 results in a solid color, with any value in-between resulting in a mix of the two. If not specified, the default value is 0.5.
+        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>reference</c> value. The <c>colorBlendAmount</c> property specifies the blend amount when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 preserves the model's source color; a value of 1.0 uses <c>color</c>; intermediate values mix the two. If not specified, the default value is 0.5.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteColorBlendAmountPropertyReference(Reference value)
@@ -1704,7 +1704,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>reference</c> value. The <c>colorBlendAmount</c> property specifies the color strength when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 results in the model's rendered color while a value of 1.0 results in a solid color, with any value in-between resulting in a mix of the two. If not specified, the default value is 0.5.
+        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>reference</c> value. The <c>colorBlendAmount</c> property specifies the blend amount when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 preserves the model's source color; a value of 1.0 uses <c>color</c>; intermediate values mix the two. If not specified, the default value is 0.5.
         /// </summary>
         /// <param name="value">The reference.</param>
         public void WriteColorBlendAmountPropertyReference(string value)
@@ -1716,7 +1716,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>reference</c> value. The <c>colorBlendAmount</c> property specifies the color strength when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 results in the model's rendered color while a value of 1.0 results in a solid color, with any value in-between resulting in a mix of the two. If not specified, the default value is 0.5.
+        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>reference</c> value. The <c>colorBlendAmount</c> property specifies the blend amount when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 preserves the model's source color; a value of 1.0 uses <c>color</c>; intermediate values mix the two. If not specified, the default value is 0.5.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyName">The property on the referenced object.</param>
@@ -1729,7 +1729,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>reference</c> value. The <c>colorBlendAmount</c> property specifies the color strength when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 results in the model's rendered color while a value of 1.0 results in a solid color, with any value in-between resulting in a mix of the two. If not specified, the default value is 0.5.
+        /// Writes a value for the <c>colorBlendAmount</c> property as a <c>reference</c> value. The <c>colorBlendAmount</c> property specifies the blend amount when <c>colorBlendMode</c> is <c>MIX</c>. A value of 0.0 preserves the model's source color; a value of 1.0 uses <c>color</c>; intermediate values mix the two. If not specified, the default value is 0.5.
         /// </summary>
         /// <param name="identifier">The identifier of the object which contains the referenced property.</param>
         /// <param name="propertyNames">The hierarchy of properties to be indexed on the referenced object.</param>

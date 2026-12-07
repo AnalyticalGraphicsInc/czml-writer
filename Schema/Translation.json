@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Translation.json",
     "title": "Translation",
-    "description": "A translational offset which can optionally vary over time.",
+    "description": "A translational offset.",
     "allOf": [
         { "$ref": "InterpolatableProperty.json" },
         { "$ref": "DeletableProperty.json" },

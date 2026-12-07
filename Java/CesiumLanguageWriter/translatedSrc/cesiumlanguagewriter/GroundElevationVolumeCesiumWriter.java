@@ -16,7 +16,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code GroundElevationVolume} to a {@link CesiumOutputStream}. A {@code GroundElevationVolume} is a volume originating at an object's position, defined by ground elevation angles, clock angles, and radial limits.
+ * Writes the CZML representation of {@code GroundElevationVolume} to a {@link CesiumOutputStream}. It represents a volume originating at an object's position, defined by ground elevation angles, clock angles, and radial limits.
  */
 @SuppressWarnings({
     "unused",

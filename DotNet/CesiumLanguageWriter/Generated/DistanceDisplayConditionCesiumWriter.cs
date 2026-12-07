@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>DistanceDisplayCondition</c> to a <see cref="CesiumOutputStream"/>. A <c>DistanceDisplayCondition</c> is indicates the visibility of an object based on the distance to the camera.
+    /// Writes the CZML representation of <c>DistanceDisplayCondition</c> to a <see cref="CesiumOutputStream"/>. It represents a condition that determines whether an object is displayed based on its distance from the viewer.
     /// </summary>
     public class DistanceDisplayConditionCesiumWriter : CesiumInterpolatablePropertyWriter<DistanceDisplayConditionCesiumWriter>, ICesiumDeletablePropertyWriter, ICesiumDistanceDisplayConditionValuePropertyWriter, ICesiumReferenceValuePropertyWriter
     {
@@ -165,7 +165,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>delete</c>, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+        /// Writes the value expressed as a <c>delete</c>, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteDelete(bool value)

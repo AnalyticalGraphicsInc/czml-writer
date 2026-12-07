@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/DistanceDisplayCondition.json",
     "title": "DistanceDisplayCondition",
-    "description": "Indicates the visibility of an object based on the distance to the camera.",
+    "description": "A condition that determines whether an object is displayed based on its distance from the viewer.",
     "allOf": [
         { "$ref": "InterpolatableProperty.json" },
         { "$ref": "DeletableProperty.json" },

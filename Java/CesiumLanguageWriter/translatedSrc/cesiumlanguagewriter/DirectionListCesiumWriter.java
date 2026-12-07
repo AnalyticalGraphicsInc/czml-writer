@@ -8,7 +8,7 @@ import cesiumlanguagewriter.advanced.*;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code DirectionList} to a {@link CesiumOutputStream}. A {@code DirectionList} is a list of directions.
+ * Writes the CZML representation of {@code DirectionList} to a {@link CesiumOutputStream}. It represents a list of directions.
  */
 @SuppressWarnings({
     "unused",
@@ -107,7 +107,7 @@ public class DirectionListCesiumWriter extends CesiumPropertyWriter<DirectionLis
     }
 
     /**
-    * Writes the value expressed as a {@code cartesian}, which is the list of directions specified as three-dimensional Cartesian values {@code [X, Y, Z, X, Y, Z, ...]}, in world coordinates in meters.
+    * Writes the value expressed as a {@code cartesian}, which is the list of directions specified as three-dimensional Cartesian values {@code [X, Y, Z, X, Y, Z, ...]}, in meters.
     * @param values The values.
     */
     public final void writeCartesian(Iterable<Cartesian> values) {
@@ -118,7 +118,7 @@ public class DirectionListCesiumWriter extends CesiumPropertyWriter<DirectionLis
     }
 
     /**
-    * Writes the value expressed as a {@code unitCartesian}, which is the list of directions specified as three-dimensional unit magnitude Cartesian values, {@code [X, Y, Z, X, Y, Z, ...]}, in world coordinates in meters.
+    * Writes the value expressed as a {@code unitCartesian}, which is the list of directions specified as three-dimensional unit magnitude Cartesian values {@code [X, Y, Z, X, Y, Z, ...]}.
     * @param values The values.
     */
     public final void writeUnitCartesian(Iterable<UnitCartesian> values) {
@@ -129,7 +129,7 @@ public class DirectionListCesiumWriter extends CesiumPropertyWriter<DirectionLis
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {

@@ -12,7 +12,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>Vector</c> to a <see cref="CesiumOutputStream"/>. A <c>Vector</c> is a graphical vector originating at an object's <c>position</c> and extending in a specified direction for a specified length.
+    /// Writes the CZML representation of <c>Vector</c> to a <see cref="CesiumOutputStream"/>. It represents a graphical vector originating at an object's <c>position</c> and extending in a specified direction for a specified length.
     /// </summary>
     public class VectorCesiumWriter : CesiumPropertyWriter<VectorCesiumWriter>
     {

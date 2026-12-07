@@ -13,7 +13,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code NodeTransformation} to a {@link CesiumOutputStream}. A {@code NodeTransformation} is a set of transformations to apply to a particular node in a 3D model.
+ * Writes the CZML representation of {@code NodeTransformation} to a {@link CesiumOutputStream}. It represents a set of transformations to apply to a particular node in a 3D model.
  */
 @SuppressWarnings({
     "unused",

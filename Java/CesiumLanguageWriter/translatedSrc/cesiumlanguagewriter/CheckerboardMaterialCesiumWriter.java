@@ -13,7 +13,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code CheckerboardMaterial} to a {@link CesiumOutputStream}. A {@code CheckerboardMaterial} is a material that fills the surface with a checkerboard pattern.
+ * Writes the CZML representation of {@code CheckerboardMaterial} to a {@link CesiumOutputStream}. It represents a material that fills the surface with a checkerboard pattern.
  */
 @SuppressWarnings({
     "unused",

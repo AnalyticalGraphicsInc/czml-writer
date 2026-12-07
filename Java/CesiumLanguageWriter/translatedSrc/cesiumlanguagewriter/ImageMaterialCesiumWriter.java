@@ -17,7 +17,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code ImageMaterial} to a {@link CesiumOutputStream}. A {@code ImageMaterial} is a material that fills the surface with an image.
+ * Writes the CZML representation of {@code ImageMaterial} to a {@link CesiumOutputStream}. It represents a material that fills the surface with an image.
  */
 @SuppressWarnings({
     "unused",

@@ -12,7 +12,7 @@ using System.Drawing;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>ConicSensor</c> to a <see cref="CesiumOutputStream"/>. A <c>ConicSensor</c> is a conical sensor volume originating at an object's position, defined by inner and outer half-angles, clock angles, and radial limits.
+    /// Writes the CZML representation of <c>ConicSensor</c> to a <see cref="CesiumOutputStream"/>. It represents a conical sensor volume originating at an object's position, defined by inner and outer half-angles, clock angles, and radial limits.
     /// </summary>
     public class ConicSensorCesiumWriter : CesiumPropertyWriter<ConicSensorCesiumWriter>
     {

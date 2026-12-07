@@ -2,12 +2,12 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Cylinder.json",
     "title": "Cylinder",
-    "description": "A cylinder, truncated cone, or cone defined by a length, top radius, and bottom radius.",
+    "description": "A cylinder, truncated cone, or cone defined by a length and top and bottom radii.",
     "type": "object",
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the cylinder is shown.",
+            "description": "Whether or not the cylinder will be shown.",
             "default": true
         },
         "length": {
@@ -32,17 +32,17 @@
         },
         "fill": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the cylinder is filled.",
+            "description": "Whether or not the cylinder's surfaces will be shown.",
             "default": true
         },
         "material": {
             "$ref": "Material.json",
-            "description": "The material to display on the surface of the cylinder.",
+            "description": "The appearance of the cylinder's surfaces.",
             "default": "solid white"
         },
         "outline": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the cylinder is outlined.",
+            "description": "Whether or not the cylinder's outline will be shown.",
             "default": false
         },
         "outlineColor": {

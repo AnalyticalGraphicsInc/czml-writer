@@ -17,7 +17,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Fan} to a {@link CesiumOutputStream}. A {@code Fan} is a fan originating at an object's position, defined by a list of outward directions and a radial extent.
+ * Writes the CZML representation of {@code Fan} to a {@link CesiumOutputStream}. It represents a fan originating at an object's position, defined by a list of outward {@code directions} and a radial extent.
  */
 @SuppressWarnings({
     "unused",

@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/EllipsoidRadii.json",
     "title": "EllipsoidRadii",
-    "description": "The radii of an ellipsoid.",
+    "description": "A set of three radii defining an ellipsoid.",
     "allOf": [
         { "$ref": "InterpolatableProperty.json" },
         { "$ref": "DeletableProperty.json" },
@@ -19,7 +19,7 @@
     "properties": {
         "cartesian": {
             "$ref": "Values/Cartesian3Value.json",
-            "description": "The radii specified as a three-dimensional Cartesian value `[X, Y, Z]`, in world coordinates in meters."
+            "description": "The radii specified as a three-dimensional Cartesian value `[X, Y, Z]`, in meters."
         },
         "reference": {
             "$ref": "Values/ReferenceValue.json",

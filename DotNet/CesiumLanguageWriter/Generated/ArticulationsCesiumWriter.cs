@@ -10,7 +10,7 @@ using JetBrains.Annotations;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>Articulations</c> to a <see cref="CesiumOutputStream"/>. A <c>Articulations</c> is a mapping of keys to articulation values, where the keys are the name of the articulation, a single space, and the name of the stage.
+    /// Writes the CZML representation of <c>Articulations</c> to a <see cref="CesiumOutputStream"/>. It represents a mapping of keys to articulation values, where the keys are the name of the articulation, a single space, and the name of the stage.
     /// </summary>
     public class ArticulationsCesiumWriter : CesiumPropertyWriter<ArticulationsCesiumWriter>
     {

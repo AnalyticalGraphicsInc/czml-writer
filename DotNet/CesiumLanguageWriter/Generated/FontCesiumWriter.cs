@@ -10,7 +10,7 @@ using JetBrains.Annotations;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>Font</c> to a <see cref="CesiumOutputStream"/>. A <c>Font</c> is a font used to draw text. Fonts are specified using the same syntax as the CSS "font" property.
+    /// Writes the CZML representation of <c>Font</c> to a <see cref="CesiumOutputStream"/>. It represents a font used to draw text. Fonts are specified using the same syntax as the CSS <c>font</c> property.
     /// </summary>
     public class FontCesiumWriter : CesiumPropertyWriter<FontCesiumWriter>, ICesiumDeletablePropertyWriter, ICesiumFontValuePropertyWriter, ICesiumReferenceValuePropertyWriter
     {
@@ -68,7 +68,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>font</c>, which is the font, specified using the same syntax as the CSS "font" property.
+        /// Writes the value expressed as a <c>font</c>, which is the font, specified using the same syntax as the CSS <c>font</c> property.
         /// </summary>
         /// <param name="font">The font.</param>
         public void WriteFont(string font)
@@ -136,7 +136,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>delete</c>, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+        /// Writes the value expressed as a <c>delete</c>, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteDelete(bool value)

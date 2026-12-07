@@ -2,12 +2,12 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Corridor.json",
     "title": "Corridor",
-    "description": "A corridor, which is a shape defined by a centerline and width that conforms to the curvature of the globe. It can be placed on the surface or at altitude and can optionally be extruded into a volume.",
+    "description": "A region surrounding a sequence of positions, with a specified width, that follows an ellipsoid's curvature, lies on its surface or at a specified height, or is extruded to another height to form a volume.",
     "type": "object",
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the corridor is shown.",
+            "description": "Whether or not the corridor will be shown.",
             "default": true
         },
         "positions": {
@@ -22,7 +22,7 @@
         },
         "height": {
             "$ref": "Double.json",
-            "description": "The height of the corridor, which is the altitude of the corridor relative to the surface.",
+            "description": "The height of the corridor relative to the reference surface.",
             "default": 0.0
         },
         "heightReference": {
@@ -32,7 +32,7 @@
         },
         "extrudedHeight": {
             "$ref": "Double.json",
-            "description": "The extruded height of the corridor, which is the altitude of the corridor's extruded face relative to the surface."
+            "description": "The height of the corridor's extruded face relative to the reference surface."
         },
         "extrudedHeightReference": {
             "$ref": "HeightReference.json",
@@ -51,17 +51,17 @@
         },
         "fill": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the corridor is filled.",
+            "description": "Whether or not the corridor's surfaces will be shown.",
             "default": true
         },
         "material": {
             "$ref": "Material.json",
-            "description": "The material to display on the surface of the corridor.",
+            "description": "The appearance of the corridor's surfaces.",
             "default": "solid white"
         },
         "outline": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the corridor is outlined.",
+            "description": "Whether or not the corridor's outline will be shown.",
             "default": false
         },
         "outlineColor": {

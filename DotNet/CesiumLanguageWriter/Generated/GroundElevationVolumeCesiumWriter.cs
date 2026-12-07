@@ -12,7 +12,7 @@ using System.Drawing;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>GroundElevationVolume</c> to a <see cref="CesiumOutputStream"/>. A <c>GroundElevationVolume</c> is a volume originating at an object's position, defined by ground elevation angles, clock angles, and radial limits.
+    /// Writes the CZML representation of <c>GroundElevationVolume</c> to a <see cref="CesiumOutputStream"/>. It represents a volume originating at an object's position, defined by ground elevation angles, clock angles, and radial limits.
     /// </summary>
     public class GroundElevationVolumeCesiumWriter : CesiumPropertyWriter<GroundElevationVolumeCesiumWriter>
     {

@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Scale.json",
     "title": "Scale",
-    "description": "A scaling factor which can optionally vary over time.",
+    "description": "A scaling factor.",
     "allOf": [
         { "$ref": "InterpolatableProperty.json" },
         { "$ref": "DeletableProperty.json" },

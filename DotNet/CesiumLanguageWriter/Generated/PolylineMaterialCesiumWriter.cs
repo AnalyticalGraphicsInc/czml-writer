@@ -12,7 +12,7 @@ using System.Drawing;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>PolylineMaterial</c> to a <see cref="CesiumOutputStream"/>. A <c>PolylineMaterial</c> is a definition of how a polyline is colored or shaded.
+    /// Writes the CZML representation of <c>PolylineMaterial</c> to a <see cref="CesiumOutputStream"/>. It represents a definition of how a polyline is colored or shaded.
     /// </summary>
     public class PolylineMaterialCesiumWriter : CesiumPropertyWriter<PolylineMaterialCesiumWriter>
     {

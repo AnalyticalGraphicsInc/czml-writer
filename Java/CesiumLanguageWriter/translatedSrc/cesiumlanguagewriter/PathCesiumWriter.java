@@ -16,7 +16,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Path} to a {@link CesiumOutputStream}. A {@code Path} is a path, which is a polyline defined by the motion of an object over time. The possible vertices of the path are specified by the {@code position} property. Note that because clients cannot render a truly infinite path, the path must be limited, either by defining availability for this object, or by using the {@code leadTime} and {@code trailTime} properties.
+ * Writes the CZML representation of {@code Path} to a {@link CesiumOutputStream}. It represents a polyline defined by an object's motion over time. Its vertices are sampled from the object's {@code position}. A path must be constrained in time either by the object's {@code availability} or by both {@code leadTime} and {@code trailTime}.
  */
 @SuppressWarnings({
     "unused",
@@ -132,7 +132,7 @@ public class PathCesiumWriter extends CesiumPropertyWriter<PathCesiumWriter> {
     }
 
     /**
-    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the path is shown. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the path will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowWriter() {
@@ -140,7 +140,7 @@ public class PathCesiumWriter extends CesiumPropertyWriter<PathCesiumWriter> {
     }
 
     /**
-    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the path is shown. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the path will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowProperty() {
@@ -149,7 +149,7 @@ public class PathCesiumWriter extends CesiumPropertyWriter<PathCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the path is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the path will be shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeShowProperty(boolean value) {
@@ -160,7 +160,7 @@ public class PathCesiumWriter extends CesiumPropertyWriter<PathCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the path is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the path will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(Reference value) {
@@ -171,7 +171,7 @@ public class PathCesiumWriter extends CesiumPropertyWriter<PathCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the path is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the path will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(String value) {
@@ -182,7 +182,7 @@ public class PathCesiumWriter extends CesiumPropertyWriter<PathCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the path is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the path will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -194,7 +194,7 @@ public class PathCesiumWriter extends CesiumPropertyWriter<PathCesiumWriter> {
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the path is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the path will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -606,7 +606,7 @@ public class PathCesiumWriter extends CesiumPropertyWriter<PathCesiumWriter> {
     }
 
     /**
-    * Gets the writer for the {@code material} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code material} property defines the material to use to draw the path. If not specified, the default value is solid white.
+    * Gets the writer for the {@code material} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code material} property defines the appearance of the path. If not specified, the default value is solid white.
     */
     @Nonnull
     public final PolylineMaterialCesiumWriter getMaterialWriter() {
@@ -614,7 +614,7 @@ public class PathCesiumWriter extends CesiumPropertyWriter<PathCesiumWriter> {
     }
 
     /**
-    * Opens and returns the writer for the {@code material} property. The {@code material} property defines the material to use to draw the path. If not specified, the default value is solid white.
+    * Opens and returns the writer for the {@code material} property. The {@code material} property defines the appearance of the path. If not specified, the default value is solid white.
     */
     @Nonnull
     public final PolylineMaterialCesiumWriter openMaterialProperty() {

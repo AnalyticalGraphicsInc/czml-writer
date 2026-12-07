@@ -13,7 +13,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code PolylineOutlineMaterial} to a {@link CesiumOutputStream}. A {@code PolylineOutlineMaterial} is a material that fills the surface of a line with an outlined color.
+ * Writes the CZML representation of {@code PolylineOutlineMaterial} to a {@link CesiumOutputStream}. It represents a material that fills the surface of a line with an outlined color.
  */
 @SuppressWarnings({
     "unused",

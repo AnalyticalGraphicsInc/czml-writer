@@ -2,12 +2,12 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Polygon.json",
     "title": "Polygon",
-    "description": "A polygon, which is a closed figure on the surface of the Earth.",
+    "description": "A closed region defined by an outer boundary and optional interior holes, on an ellipsoid's surface or at a uniform or per-position height, optionally extruded to form a volume.",
     "type": "object",
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the polygon is shown.",
+            "description": "Whether or not the polygon will be shown.",
             "default": true
         },
         "positions": {
@@ -55,17 +55,17 @@
         },
         "fill": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the polygon is filled.",
+            "description": "Whether or not the polygon's surfaces will be shown.",
             "default": true
         },
         "material": {
             "$ref": "Material.json",
-            "description": "The material to use to fill the polygon.",
+            "description": "The appearance of the polygon's surfaces.",
             "default": "solid white"
         },
         "outline": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the polygon is outlined.",
+            "description": "Whether or not the polygon's outline will be shown.",
             "default": false
         },
         "outlineColor": {

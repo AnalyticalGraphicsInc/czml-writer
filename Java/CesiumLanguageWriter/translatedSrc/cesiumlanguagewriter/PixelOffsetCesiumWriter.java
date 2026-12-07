@@ -9,7 +9,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code PixelOffset} to a {@link CesiumOutputStream}. A {@code PixelOffset} is a pixel offset in viewport coordinates. A pixel offset is the number of pixels up and to the right to place an element relative to an origin.
+ * Writes the CZML representation of {@code PixelOffset} to a {@link CesiumOutputStream}. It represents a pixel offset in viewport coordinates. A pixel offset is the number of pixels up and to the right to place an element relative to an origin.
  */
 @SuppressWarnings({
     "unused",
@@ -156,7 +156,7 @@ public class PixelOffsetCesiumWriter extends CesiumInterpolatablePropertyWriter<
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {

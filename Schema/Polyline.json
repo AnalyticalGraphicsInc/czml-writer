@@ -2,17 +2,17 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Polyline.json",
     "title": "Polyline",
-    "description": "A polyline, which is a line in the scene composed of multiple segments.",
+    "description": "A line defined by a sequence of `positions`.",
     "type": "object",
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the polyline is shown.",
+            "description": "Whether or not the polyline will be shown.",
             "default": true
         },
         "positions": {
             "$ref": "PositionList.json",
-            "description": "The array of positions defining the polyline as a line strip.",
+            "description": "The array of positions defining the polyline.",
             "czmlRequiredForDisplay": true
         },
         "arcType": {
@@ -32,7 +32,7 @@
         },
         "material": {
             "$ref": "PolylineMaterial.json",
-            "description": "The material to use to draw the polyline.",
+            "description": "The appearance of the polyline.",
             "default": "solid white"
         },
         "followSurface": {
@@ -47,7 +47,7 @@
         },
         "depthFailMaterial": {
             "$ref": "PolylineMaterial.json",
-            "description": "The material to use to draw the polyline when it is below the terrain."
+            "description": "The appearance of portions of the polyline that are occluded by terrain."
         },
         "distanceDisplayCondition": {
             "$ref": "DistanceDisplayCondition.json",

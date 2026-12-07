@@ -8,7 +8,7 @@ import cesiumlanguagewriter.advanced.*;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Boolean} to a {@link CesiumOutputStream}. A {@code Boolean} is a boolean value.
+ * Writes the CZML representation of {@code Boolean} to a {@link CesiumOutputStream}. It represents a boolean value.
  */
 @SuppressWarnings({
     "unused",
@@ -127,7 +127,7 @@ public class BooleanCesiumWriter extends CesiumPropertyWriter<BooleanCesiumWrite
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {

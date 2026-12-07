@@ -8,7 +8,7 @@ import cesiumlanguagewriter.advanced.*;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Font} to a {@link CesiumOutputStream}. A {@code Font} is a font used to draw text. Fonts are specified using the same syntax as the CSS "font" property.
+ * Writes the CZML representation of {@code Font} to a {@link CesiumOutputStream}. It represents a font used to draw text. Fonts are specified using the same syntax as the CSS {@code font} property.
  */
 @SuppressWarnings({
     "unused",
@@ -66,7 +66,7 @@ public class FontCesiumWriter extends CesiumPropertyWriter<FontCesiumWriter> imp
     }
 
     /**
-    * Writes the value expressed as a {@code font}, which is the font, specified using the same syntax as the CSS "font" property.
+    * Writes the value expressed as a {@code font}, which is the font, specified using the same syntax as the CSS {@code font} property.
     * @param font The font.
     */
     public final void writeFont(String font) {
@@ -127,7 +127,7 @@ public class FontCesiumWriter extends CesiumPropertyWriter<FontCesiumWriter> imp
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {

@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>NodeTransformation</c> to a <see cref="CesiumOutputStream"/>. A <c>NodeTransformation</c> is a set of transformations to apply to a particular node in a 3D model.
+    /// Writes the CZML representation of <c>NodeTransformation</c> to a <see cref="CesiumOutputStream"/>. It represents a set of transformations to apply to a particular node in a 3D model.
     /// </summary>
     public class NodeTransformationCesiumWriter : CesiumPropertyWriter<NodeTransformationCesiumWriter>
     {

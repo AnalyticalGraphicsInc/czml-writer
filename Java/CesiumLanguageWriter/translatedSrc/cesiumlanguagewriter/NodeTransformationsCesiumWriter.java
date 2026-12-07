@@ -7,7 +7,7 @@ import cesiumlanguagewriter.NodeTransformationCesiumWriter;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code NodeTransformations} to a {@link CesiumOutputStream}. A {@code NodeTransformations} is a mapping of node names to node transformations.
+ * Writes the CZML representation of {@code NodeTransformations} to a {@link CesiumOutputStream}. It represents a mapping of node names to node transformations.
  */
 @SuppressWarnings({
     "unused",

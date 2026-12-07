@@ -10,7 +10,7 @@ using JetBrains.Annotations;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>Clock</c> to a <see cref="CesiumOutputStream"/>. A <c>Clock</c> is initial settings for a simulated clock when a document is loaded. The start and stop time are configured using the interval property.
+    /// Writes the CZML representation of <c>Clock</c> to a <see cref="CesiumOutputStream"/>. It represents initial settings for a simulated clock when a document is loaded. The start and stop times are configured using the <c>interval</c> property.
     /// </summary>
     public class ClockCesiumWriter : CesiumPropertyWriter<ClockCesiumWriter>
     {

@@ -9,7 +9,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Position} to a {@link CesiumOutputStream}. A {@code Position} is defines a position. The position can optionally vary over time.
+ * Writes the CZML representation of {@code Position} to a {@link CesiumOutputStream}. It represents a location in a coordinate system.
  */
 @SuppressWarnings({
     "unused",
@@ -210,7 +210,7 @@ public class PositionCesiumWriter extends CesiumInterpolatablePropertyWriter<Pos
     }
 
     /**
-    * Writes the value expressed as a {@code cartesianVelocity}, which is the position and velocity specified as a three-dimensional Cartesian value and its derivative, {@code [X, Y, Z, dX, dY, dZ]}, in meters relative to the {@code referenceFrame}.
+    * Writes the value expressed as a {@code cartesianVelocity}, which is the position and velocity specified as a three-dimensional Cartesian value and its derivative, {@code [X, Y, Z, dX, dY, dZ]}, where X, Y, and Z are in meters and dX, dY, and dZ are in meters per second, relative to the {@code referenceFrame}.
     * @param value The value.
     */
     public final void writeCartesianVelocity(@Nonnull Motion1<Cartesian> value) {
@@ -221,7 +221,7 @@ public class PositionCesiumWriter extends CesiumInterpolatablePropertyWriter<Pos
     }
 
     /**
-    * Writes the value expressed as a {@code cartesianVelocity}, which is the position and velocity specified as a three-dimensional Cartesian value and its derivative, {@code [X, Y, Z, dX, dY, dZ]}, in meters relative to the {@code referenceFrame}.
+    * Writes the value expressed as a {@code cartesianVelocity}, which is the position and velocity specified as a three-dimensional Cartesian value and its derivative, {@code [X, Y, Z, dX, dY, dZ]}, where X, Y, and Z are in meters and dX, dY, and dZ are in meters per second, relative to the {@code referenceFrame}.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -230,7 +230,7 @@ public class PositionCesiumWriter extends CesiumInterpolatablePropertyWriter<Pos
     }
 
     /**
-    * Writes the value expressed as a {@code cartesianVelocity}, which is the position and velocity specified as a three-dimensional Cartesian value and its derivative, {@code [X, Y, Z, dX, dY, dZ]}, in meters relative to the {@code referenceFrame}.
+    * Writes the value expressed as a {@code cartesianVelocity}, which is the position and velocity specified as a three-dimensional Cartesian value and its derivative, {@code [X, Y, Z, dX, dY, dZ]}, where X, Y, and Z are in meters and dX, dY, and dZ are in meters per second, relative to the {@code referenceFrame}.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -289,7 +289,7 @@ public class PositionCesiumWriter extends CesiumInterpolatablePropertyWriter<Pos
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {

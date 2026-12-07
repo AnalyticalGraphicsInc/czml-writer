@@ -2,12 +2,12 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Point.json",
     "title": "Point",
-    "description": "A point, or viewport-aligned circle.",
+    "description": "A point displayed as a viewport-aligned circle.",
     "type": "object",
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the point is shown.",
+            "description": "Whether or not the point will be shown.",
             "default": true
         },
         "pixelSize": {

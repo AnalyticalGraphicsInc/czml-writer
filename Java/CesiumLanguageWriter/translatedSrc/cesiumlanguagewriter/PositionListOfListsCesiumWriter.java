@@ -8,7 +8,7 @@ import cesiumlanguagewriter.advanced.*;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code PositionListOfLists} to a {@link CesiumOutputStream}. A {@code PositionListOfLists} is a list of lists of positions.
+ * Writes the CZML representation of {@code PositionListOfLists} to a {@link CesiumOutputStream}. It represents a list of lists of positions.
  */
 @SuppressWarnings({
     "unused",
@@ -85,7 +85,7 @@ public class PositionListOfListsCesiumWriter extends CesiumPropertyWriter<Positi
     }
 
     /**
-    * Writes the value expressed as a {@code cartesian}, which is the list of lists of positions specified as three-dimensional Cartesian values, {@code [X, Y, Z, X, Y, Z, ...]}, in meters relative to the {@code referenceFrame}.
+    * Writes the value expressed as a {@code cartesian}, which is the list of lists of positions specified as three-dimensional Cartesian values {@code [X, Y, Z, X, Y, Z, ...]}, in meters.
     * @param values The values.
     */
     public final void writeCartesian(Iterable<? extends Iterable<Cartesian>> values) {
@@ -129,7 +129,7 @@ public class PositionListOfListsCesiumWriter extends CesiumPropertyWriter<Positi
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {

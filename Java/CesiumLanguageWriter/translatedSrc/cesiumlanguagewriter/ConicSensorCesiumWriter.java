@@ -17,7 +17,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code ConicSensor} to a {@link CesiumOutputStream}. A {@code ConicSensor} is a conical sensor volume originating at an object's position, defined by inner and outer half-angles, clock angles, and radial limits.
+ * Writes the CZML representation of {@code ConicSensor} to a {@link CesiumOutputStream}. It represents a conical sensor volume originating at an object's position, defined by inner and outer half-angles, clock angles, and radial limits.
  */
 @SuppressWarnings({
     "unused",

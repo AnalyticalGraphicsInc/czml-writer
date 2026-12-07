@@ -12,7 +12,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>PolylineOutlineMaterial</c> to a <see cref="CesiumOutputStream"/>. A <c>PolylineOutlineMaterial</c> is a material that fills the surface of a line with an outlined color.
+    /// Writes the CZML representation of <c>PolylineOutlineMaterial</c> to a <see cref="CesiumOutputStream"/>. It represents a material that fills the surface of a line with an outlined color.
     /// </summary>
     public class PolylineOutlineMaterialCesiumWriter : CesiumPropertyWriter<PolylineOutlineMaterialCesiumWriter>
     {

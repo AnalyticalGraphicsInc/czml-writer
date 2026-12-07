@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Extensions/AGI/Fan.json",
     "title": "Fan",
-    "description": "A fan originating at an object's position, defined by a list of outward directions and a radial extent.",
+    "description": "A fan originating at an object's position, defined by a list of outward `directions` and a radial extent.",
     "type": "object",
     "czmlExtensionPrefix": "agi",
     "properties": {

@@ -16,7 +16,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code GridMaterial} to a {@link CesiumOutputStream}. A {@code GridMaterial} is a material that fills the surface with a two-dimensional grid.
+ * Writes the CZML representation of {@code GridMaterial} to a {@link CesiumOutputStream}. It represents a material that fills the surface with a two-dimensional grid.
  */
 @SuppressWarnings({
     "unused",

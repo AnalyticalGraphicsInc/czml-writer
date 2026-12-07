@@ -12,7 +12,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>PolylineArrowMaterial</c> to a <see cref="CesiumOutputStream"/>. A <c>PolylineArrowMaterial</c> is a material that fills the surface of a line with an arrow.
+    /// Writes the CZML representation of <c>PolylineArrowMaterial</c> to a <see cref="CesiumOutputStream"/>. It represents a material that fills the surface of a line with an arrow.
     /// </summary>
     public class PolylineArrowMaterialCesiumWriter : CesiumPropertyWriter<PolylineArrowMaterialCesiumWriter>
     {

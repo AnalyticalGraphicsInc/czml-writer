@@ -9,7 +9,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code DistanceDisplayCondition} to a {@link CesiumOutputStream}. A {@code DistanceDisplayCondition} is indicates the visibility of an object based on the distance to the camera.
+ * Writes the CZML representation of {@code DistanceDisplayCondition} to a {@link CesiumOutputStream}. It represents a condition that determines whether an object is displayed based on its distance from the viewer.
  */
 @SuppressWarnings({
     "unused",
@@ -156,7 +156,7 @@ public class DistanceDisplayConditionCesiumWriter extends CesiumInterpolatablePr
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {

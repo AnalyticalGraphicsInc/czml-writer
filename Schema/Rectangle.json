@@ -2,12 +2,12 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Rectangle.json",
     "title": "Rectangle",
-    "description": "A cartographic rectangle, which conforms to the curvature of the globe and can be placed on the surface or at altitude and can optionally be extruded into a volume.",
+    "description": "A region specified by west and east longitudes and south and north latitudes, on an ellipsoid's surface or at a specified height, optionally extruded to form a volume.",
     "type": "object",
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the rectangle is shown.",
+            "description": "Whether or not the rectangle will be shown.",
             "default": true
         },
         "coordinates": {
@@ -17,7 +17,7 @@
         },
         "height": {
             "$ref": "Double.json",
-            "description": "The height of the rectangle.",
+            "description": "The height of the rectangle relative to the reference surface.",
             "default": 0.0
         },
         "heightReference": {
@@ -27,7 +27,7 @@
         },
         "extrudedHeight": {
             "$ref": "Double.json",
-            "description": "The extruded height of the rectangle."
+            "description": "The height of the rectangle's extruded face relative to the reference surface."
         },
         "extrudedHeightReference": {
             "$ref": "HeightReference.json",
@@ -51,17 +51,17 @@
         },
         "fill": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the rectangle is filled.",
+            "description": "Whether or not the rectangle's surfaces will be shown.",
             "default": true
         },
         "material": {
             "$ref": "Material.json",
-            "description": "The material to display on the surface of the rectangle.",
+            "description": "The appearance of the rectangle's surfaces.",
             "default": "solid white"
         },
         "outline": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the rectangle is outlined.",
+            "description": "Whether or not the rectangle's outline will be shown.",
             "default": false
         },
         "outlineColor": {

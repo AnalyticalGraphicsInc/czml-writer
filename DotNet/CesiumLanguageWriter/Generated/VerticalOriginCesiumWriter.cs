@@ -10,7 +10,7 @@ using JetBrains.Annotations;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>VerticalOrigin</c> to a <see cref="CesiumOutputStream"/>. A <c>VerticalOrigin</c> is the vertical origin of an element, which can optionally vary over time. It controls whether the element is bottom-, center-, or top-aligned with the <c>position</c>.
+    /// Writes the CZML representation of <c>VerticalOrigin</c> to a <see cref="CesiumOutputStream"/>. It represents the vertical origin of an element. It controls whether the element is bottom-, center-, or top-aligned with the <c>position</c>.
     /// </summary>
     public class VerticalOriginCesiumWriter : CesiumPropertyWriter<VerticalOriginCesiumWriter>, ICesiumDeletablePropertyWriter, ICesiumVerticalOriginValuePropertyWriter, ICesiumReferenceValuePropertyWriter
     {
@@ -136,7 +136,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>delete</c>, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+        /// Writes the value expressed as a <c>delete</c>, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteDelete(bool value)

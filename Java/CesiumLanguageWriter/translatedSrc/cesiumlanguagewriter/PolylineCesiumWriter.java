@@ -19,7 +19,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Polyline} to a {@link CesiumOutputStream}. A {@code Polyline} is a polyline, which is a line in the scene composed of multiple segments.
+ * Writes the CZML representation of {@code Polyline} to a {@link CesiumOutputStream}. It represents a line defined by a sequence of {@code positions}.
  */
 @SuppressWarnings({
     "unused",
@@ -171,7 +171,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the polyline is shown. If not specified, the default value is {@code true}.
+    * Gets the writer for the {@code show} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code show} property defines whether or not the polyline will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter getShowWriter() {
@@ -179,7 +179,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the polyline is shown. If not specified, the default value is {@code true}.
+    * Opens and returns the writer for the {@code show} property. The {@code show} property defines whether or not the polyline will be shown. If not specified, the default value is {@code true}.
     */
     @Nonnull
     public final BooleanCesiumWriter openShowProperty() {
@@ -188,7 +188,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the polyline is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code boolean} value. The {@code show} property specifies whether or not the polyline will be shown. If not specified, the default value is {@code true}.
     * @param value The value.
     */
     public final void writeShowProperty(boolean value) {
@@ -199,7 +199,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the polyline is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the polyline will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(Reference value) {
@@ -210,7 +210,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the polyline is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the polyline will be shown. If not specified, the default value is {@code true}.
     * @param value The reference.
     */
     public final void writeShowPropertyReference(String value) {
@@ -221,7 +221,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the polyline is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the polyline will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -233,7 +233,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the polyline is shown. If not specified, the default value is {@code true}.
+    * Writes a value for the {@code show} property as a {@code reference} value. The {@code show} property specifies whether or not the polyline will be shown. If not specified, the default value is {@code true}.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -245,7 +245,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Gets the writer for the {@code positions} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code positions} property defines the array of positions defining the polyline as a line strip. This value must be specified in order for the client to display graphics.
+    * Gets the writer for the {@code positions} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code positions} property defines the array of positions defining the polyline. This value must be specified in order for the client to display graphics.
     */
     @Nonnull
     public final PositionListCesiumWriter getPositionsWriter() {
@@ -253,7 +253,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Opens and returns the writer for the {@code positions} property. The {@code positions} property defines the array of positions defining the polyline as a line strip. This value must be specified in order for the client to display graphics.
+    * Opens and returns the writer for the {@code positions} property. The {@code positions} property defines the array of positions defining the polyline. This value must be specified in order for the client to display graphics.
     */
     @Nonnull
     public final PositionListCesiumWriter openPositionsProperty() {
@@ -262,7 +262,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Writes a value for the {@code positions} property as a {@code cartesian} value. The {@code positions} property specifies the array of positions defining the polyline as a line strip. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code positions} property as a {@code cartesian} value. The {@code positions} property specifies the array of positions defining the polyline. This value must be specified in order for the client to display graphics.
     * @param values The values.
     */
     public final void writePositionsProperty(Iterable<Cartesian> values) {
@@ -273,7 +273,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Writes a value for the {@code positions} property as a {@code cartographicRadians} value. The {@code positions} property specifies the array of positions defining the polyline as a line strip. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code positions} property as a {@code cartographicRadians} value. The {@code positions} property specifies the array of positions defining the polyline. This value must be specified in order for the client to display graphics.
     * @param values The values.
     */
     public final void writePositionsPropertyCartographicRadians(Iterable<Cartographic> values) {
@@ -284,7 +284,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Writes a value for the {@code positions} property as a {@code cartographicDegrees} value. The {@code positions} property specifies the array of positions defining the polyline as a line strip. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code positions} property as a {@code cartographicDegrees} value. The {@code positions} property specifies the array of positions defining the polyline. This value must be specified in order for the client to display graphics.
     * @param values The values.
     */
     public final void writePositionsPropertyCartographicDegrees(Iterable<Cartographic> values) {
@@ -295,7 +295,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Writes a value for the {@code positions} property as a {@code references} value. The {@code positions} property specifies the array of positions defining the polyline as a line strip. This value must be specified in order for the client to display graphics.
+    * Writes a value for the {@code positions} property as a {@code references} value. The {@code positions} property specifies the array of positions defining the polyline. This value must be specified in order for the client to display graphics.
     * @param references The list of references.
     */
     public final void writePositionsPropertyReferences(Iterable<Reference> references) {
@@ -580,7 +580,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Gets the writer for the {@code material} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code material} property defines the material to use to draw the polyline. If not specified, the default value is solid white.
+    * Gets the writer for the {@code material} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code material} property defines the appearance of the polyline. If not specified, the default value is solid white.
     */
     @Nonnull
     public final PolylineMaterialCesiumWriter getMaterialWriter() {
@@ -588,7 +588,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Opens and returns the writer for the {@code material} property. The {@code material} property defines the material to use to draw the polyline. If not specified, the default value is solid white.
+    * Opens and returns the writer for the {@code material} property. The {@code material} property defines the appearance of the polyline. If not specified, the default value is solid white.
     */
     @Nonnull
     public final PolylineMaterialCesiumWriter openMaterialProperty() {
@@ -745,7 +745,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Gets the writer for the {@code depthFailMaterial} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code depthFailMaterial} property defines the material to use to draw the polyline when it is below the terrain.
+    * Gets the writer for the {@code depthFailMaterial} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code depthFailMaterial} property defines the appearance of portions of the polyline that are occluded by terrain.
     */
     @Nonnull
     public final PolylineMaterialCesiumWriter getDepthFailMaterialWriter() {
@@ -753,7 +753,7 @@ public class PolylineCesiumWriter extends CesiumPropertyWriter<PolylineCesiumWri
     }
 
     /**
-    * Opens and returns the writer for the {@code depthFailMaterial} property. The {@code depthFailMaterial} property defines the material to use to draw the polyline when it is below the terrain.
+    * Opens and returns the writer for the {@code depthFailMaterial} property. The {@code depthFailMaterial} property defines the appearance of portions of the polyline that are occluded by terrain.
     */
     @Nonnull
     public final PolylineMaterialCesiumWriter openDepthFailMaterialProperty() {

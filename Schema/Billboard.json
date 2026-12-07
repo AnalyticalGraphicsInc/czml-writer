@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Billboard.json",
     "title": "Billboard",
-    "description": "A billboard, or viewport-aligned image. The billboard is positioned in the scene by the `position` property. A billboard is sometimes called a marker.",
+    "description": "A viewport-aligned image, sometimes called a marker.",
     "type": "object",
     "czmlExamples": [
         "Examples/Billboard.json"
@@ -10,12 +10,12 @@
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the billboard is shown.",
+            "description": "Whether or not the billboard will be shown.",
             "default": true
         },
         "image": {
             "$ref": "Uri.json",
-            "description": "The URI of the image displayed on the billboard. For broadest client compatibility, the URI should be accessible via Cross-Origin Resource Sharing (CORS). The URI may also be a <a href=\"https://developer.mozilla.org/en/data_URIs\">data URI</a>.",
+            "description": "The URI of the image displayed on the billboard. For broad compatibility, the URI should be accessible through Cross-Origin Resource Sharing (CORS). The URI may also be a <a href=\"https://developer.mozilla.org/en/data_URIs\">data URI</a>.",
             "czmlRequiredForDisplay": true
         },
         "scale": {

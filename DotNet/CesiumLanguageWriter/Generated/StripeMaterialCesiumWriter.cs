@@ -12,7 +12,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>StripeMaterial</c> to a <see cref="CesiumOutputStream"/>. A <c>StripeMaterial</c> is a material that fills the surface with alternating colors.
+    /// Writes the CZML representation of <c>StripeMaterial</c> to a <see cref="CesiumOutputStream"/>. It represents a material that fills the surface with alternating colors.
     /// </summary>
     public class StripeMaterialCesiumWriter : CesiumPropertyWriter<StripeMaterialCesiumWriter>
     {

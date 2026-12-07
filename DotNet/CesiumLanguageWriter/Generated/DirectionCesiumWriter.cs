@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>Direction</c> to a <see cref="CesiumOutputStream"/>. A <c>Direction</c> is a unit vector, in world coordinates, that defines a direction.
+    /// Writes the CZML representation of <c>Direction</c> to a <see cref="CesiumOutputStream"/>. It represents a vector that defines a direction.
     /// </summary>
     public class DirectionCesiumWriter : CesiumInterpolatablePropertyWriter<DirectionCesiumWriter>, ICesiumDeletablePropertyWriter, ICesiumSphericalValuePropertyWriter, ICesiumUnitSphericalValuePropertyWriter, ICesiumCartesian3ValuePropertyWriter, ICesiumUnitCartesian3ValuePropertyWriter, ICesiumReferenceValuePropertyWriter
     {
@@ -174,7 +174,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>cartesian</c>, which is the direction specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, in world coordinates in meters.
+        /// Writes the value expressed as a <c>cartesian</c>, which is the direction specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, in meters.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteCartesian(Cartesian value)
@@ -186,7 +186,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>cartesian</c>, which is the direction specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, in world coordinates in meters.
+        /// Writes the value expressed as a <c>cartesian</c>, which is the direction specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, in meters.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -196,7 +196,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>cartesian</c>, which is the direction specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, in world coordinates in meters.
+        /// Writes the value expressed as a <c>cartesian</c>, which is the direction specified as a three-dimensional Cartesian value <c>[X, Y, Z]</c>, in meters.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -210,7 +210,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>unitCartesian</c>, which is the direction specified as a three-dimensional unit magnitude Cartesian value <c>[X, Y, Z]</c>, in world coordinates in meters.
+        /// Writes the value expressed as a <c>unitCartesian</c>, which is the direction specified as a three-dimensional unit magnitude Cartesian value <c>[X, Y, Z]</c>.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteUnitCartesian(UnitCartesian value)
@@ -222,7 +222,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>unitCartesian</c>, which is the direction specified as a three-dimensional unit magnitude Cartesian value <c>[X, Y, Z]</c>, in world coordinates in meters.
+        /// Writes the value expressed as a <c>unitCartesian</c>, which is the direction specified as a three-dimensional unit magnitude Cartesian value <c>[X, Y, Z]</c>.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -232,7 +232,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>unitCartesian</c>, which is the direction specified as a three-dimensional unit magnitude Cartesian value <c>[X, Y, Z]</c>, in world coordinates in meters.
+        /// Writes the value expressed as a <c>unitCartesian</c>, which is the direction specified as a three-dimensional unit magnitude Cartesian value <c>[X, Y, Z]</c>.
         /// </summary>
         /// <param name="dates">The dates at which the value is specified.</param>
         /// <param name="values">The values corresponding to each date.</param>
@@ -296,7 +296,7 @@ namespace CesiumLanguageWriter
         }
 
         /// <summary>
-        /// Writes the value expressed as a <c>delete</c>, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+        /// Writes the value expressed as a <c>delete</c>, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
         /// </summary>
         /// <param name="value">The value.</param>
         public void WriteDelete(bool value)

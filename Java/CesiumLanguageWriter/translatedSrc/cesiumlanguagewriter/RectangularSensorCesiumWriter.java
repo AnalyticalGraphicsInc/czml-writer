@@ -17,7 +17,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code RectangularSensor} to a {@link CesiumOutputStream}. A {@code RectangularSensor} is a rectangular-pyramid sensor volume originating at an object's position, defined by half-angles along its x- and y-axes and radial limits.
+ * Writes the CZML representation of {@code RectangularSensor} to a {@link CesiumOutputStream}. It represents a rectangular-pyramid sensor volume originating at an object's position, defined by half-angles along its x- and y-axes and radial limits.
  */
 @SuppressWarnings({
     "unused",

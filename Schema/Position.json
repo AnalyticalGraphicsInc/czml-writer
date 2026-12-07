@@ -2,7 +2,7 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Position.json",
     "title": "Position",
-    "description": "Defines a position. The position can optionally vary over time.",
+    "description": "A location in a coordinate system.",
     "allOf": [
         { "$ref": "InterpolatableProperty.json" },
         { "$ref": "DeletableProperty.json" },
@@ -45,7 +45,7 @@
         },
         "cartesianVelocity": {
             "$ref": "Values/Cartesian3VelocityValue.json",
-            "description": "The position and velocity specified as a three-dimensional Cartesian value and its derivative, `[X, Y, Z, dX, dY, dZ]`, in meters relative to the `referenceFrame`."
+            "description": "The position and velocity specified as a three-dimensional Cartesian value and its derivative, `[X, Y, Z, dX, dY, dZ]`, where X, Y, and Z are in meters and dX, dY, and dZ are in meters per second, relative to the `referenceFrame`."
         },
         "reference": {
             "$ref": "Values/ReferenceValue.json",

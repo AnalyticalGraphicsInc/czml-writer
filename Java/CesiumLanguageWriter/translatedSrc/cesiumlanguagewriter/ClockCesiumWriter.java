@@ -6,7 +6,7 @@ import cesiumlanguagewriter.advanced.*;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Clock} to a {@link CesiumOutputStream}. A {@code Clock} is initial settings for a simulated clock when a document is loaded. The start and stop time are configured using the interval property.
+ * Writes the CZML representation of {@code Clock} to a {@link CesiumOutputStream}. It represents initial settings for a simulated clock when a document is loaded. The start and stop times are configured using the {@code interval} property.
  */
 @SuppressWarnings({
     "unused",

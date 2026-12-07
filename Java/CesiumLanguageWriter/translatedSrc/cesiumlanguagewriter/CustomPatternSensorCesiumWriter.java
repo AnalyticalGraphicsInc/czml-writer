@@ -18,7 +18,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code CustomPatternSensor} to a {@link CesiumOutputStream}. A {@code CustomPatternSensor} is a sensor volume originating at an object's position, defined by a list of directions and radial limits.
+ * Writes the CZML representation of {@code CustomPatternSensor} to a {@link CesiumOutputStream}. It represents a sensor volume originating at an object's position, defined by a list of {@code directions} and radial limits.
  */
 @SuppressWarnings({
     "unused",

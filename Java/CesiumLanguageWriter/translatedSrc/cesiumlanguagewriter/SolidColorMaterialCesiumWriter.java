@@ -12,7 +12,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code SolidColorMaterial} to a {@link CesiumOutputStream}. A {@code SolidColorMaterial} is a material that fills the surface with a solid color.
+ * Writes the CZML representation of {@code SolidColorMaterial} to a {@link CesiumOutputStream}. It represents a material that fills the surface with a solid color.
  */
 @SuppressWarnings({
     "unused",

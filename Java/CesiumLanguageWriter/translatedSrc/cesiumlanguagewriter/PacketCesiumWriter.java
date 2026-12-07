@@ -38,7 +38,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Packet} to a {@link CesiumOutputStream}. A {@code Packet} is describes the graphical properties of a single object in a scene, such as a single aircraft.
+ * Writes the CZML representation of {@code Packet} to a {@link CesiumOutputStream}. It represents a JSON object describing either the document object or a single object, such as an aircraft, vehicle, or spacecraft.
  */
 @SuppressWarnings({
     "unused",
@@ -346,7 +346,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Writes the value expressed as a {@code id}, which is the ID of the object described by this packet. IDs do not need to be GUIDs, but they do need to uniquely identify a single object within a CZML source and any other CZML sources loaded into the same scope. If this property is not specified, the client will automatically generate a unique one. However, this prevents later packets from referring to this object in order to add more data to it.
+    * Writes the value expressed as a {@code id}, which is the ID of the object described by this packet. IDs do not need to be GUIDs, but they must uniquely identify an object within a CZML source and any other CZML sources loaded into the same scope. If omitted, the client assigns a unique ID, which prevents later packets from adding data to the object.
     * @param value The value.
     */
     public final void writeId(String value) {
@@ -356,7 +356,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete all existing data for this object, identified by ID. If true, all other properties in this packet will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether all existing data for the object identified by {@code id} will be deleted. If true, all other properties in this packet will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {
@@ -485,7 +485,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Writes the value expressed as a {@code availability}, which is the set of time intervals over which data for an object is available. The property can be a single string specifying a single interval, or an array of strings representing intervals. A later CZML packet can update this availability if it changes or is found to be incorrect. For example, an SGP4 propagator may initially report availability for all time, but then later the propagator throws an exception and the availability can be adjusted to end at that time. If this optional property is not present, the object is assumed to be available for all time. Availability is scoped to a particular CZML stream, so two different streams can list different availability for a single object. Within a single stream, the last availability stated for an object is the one in effect and any availabilities in previous packets are ignored. If an object is not available at a time, the client will not draw that object. If not specified, the default value is 0000-00-00T00:00:00Z/9999-12-31T24:00:00Z.
+    * Writes the value expressed as a {@code availability}, which is the time intervals during which an object's data is available. An object is not displayed outside its availability. If not specified, the object is considered available for all time. The property may be a single interval string or an array of interval strings. A later packet can replace the availability if it changes or if a constraint on the object's availability is identified later. For example, an object initially considered available for all time may later have its availability limited to finite intervals. Availability is scoped to a CZML stream; within a stream, the last availability for an object is in effect. If not specified, the default value is 0000-00-00T00:00:00Z/9999-12-31T24:00:00Z.
     * @param value The interval.
     */
     public final void writeAvailability(TimeInterval value) {
@@ -495,7 +495,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Writes the value expressed as a {@code availability}, which is the set of time intervals over which data for an object is available. The property can be a single string specifying a single interval, or an array of strings representing intervals. A later CZML packet can update this availability if it changes or is found to be incorrect. For example, an SGP4 propagator may initially report availability for all time, but then later the propagator throws an exception and the availability can be adjusted to end at that time. If this optional property is not present, the object is assumed to be available for all time. Availability is scoped to a particular CZML stream, so two different streams can list different availability for a single object. Within a single stream, the last availability stated for an object is the one in effect and any availabilities in previous packets are ignored. If an object is not available at a time, the client will not draw that object. If not specified, the default value is 0000-00-00T00:00:00Z/9999-12-31T24:00:00Z.
+    * Writes the value expressed as a {@code availability}, which is the time intervals during which an object's data is available. An object is not displayed outside its availability. If not specified, the object is considered available for all time. The property may be a single interval string or an array of interval strings. A later packet can replace the availability if it changes or if a constraint on the object's availability is identified later. For example, an object initially considered available for all time may later have its availability limited to finite intervals. Availability is scoped to a CZML stream; within a stream, the last availability for an object is in effect. If not specified, the default value is 0000-00-00T00:00:00Z/9999-12-31T24:00:00Z.
     * @param start The earliest date of the interval.
     * @param stop The latest date of the interval.
     */
@@ -504,7 +504,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Writes the value expressed as a {@code availability}, which is the set of time intervals over which data for an object is available. The property can be a single string specifying a single interval, or an array of strings representing intervals. A later CZML packet can update this availability if it changes or is found to be incorrect. For example, an SGP4 propagator may initially report availability for all time, but then later the propagator throws an exception and the availability can be adjusted to end at that time. If this optional property is not present, the object is assumed to be available for all time. Availability is scoped to a particular CZML stream, so two different streams can list different availability for a single object. Within a single stream, the last availability stated for an object is the one in effect and any availabilities in previous packets are ignored. If an object is not available at a time, the client will not draw that object. If not specified, the default value is 0000-00-00T00:00:00Z/9999-12-31T24:00:00Z.
+    * Writes the value expressed as a {@code availability}, which is the time intervals during which an object's data is available. An object is not displayed outside its availability. If not specified, the object is considered available for all time. The property may be a single interval string or an array of interval strings. A later packet can replace the availability if it changes or if a constraint on the object's availability is identified later. For example, an object initially considered available for all time may later have its availability limited to finite intervals. Availability is scoped to a CZML stream; within a stream, the last availability for an object is in effect. If not specified, the default value is 0000-00-00T00:00:00Z/9999-12-31T24:00:00Z.
     * @param value The intervals.
     */
     public final void writeAvailability(List<TimeInterval> value) {
@@ -885,7 +885,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code viewFrom} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code viewFrom} property defines a suggested camera location when viewing this object. The property is specified as a Cartesian position in the East (x), North (y), Up (z) reference frame relative to the object's position.
+    * Gets the writer for the {@code viewFrom} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code viewFrom} property defines a suggested initial viewpoint offset when tracking an object, specified as a Cartesian position relative to the object's {@code position}. It is typically expressed in the local east, north, up frame.
     */
     @Nonnull
     public final ViewFromCesiumWriter getViewFromWriter() {
@@ -893,7 +893,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code viewFrom} property. The {@code viewFrom} property defines a suggested camera location when viewing this object. The property is specified as a Cartesian position in the East (x), North (y), Up (z) reference frame relative to the object's position.
+    * Opens and returns the writer for the {@code viewFrom} property. The {@code viewFrom} property defines a suggested initial viewpoint offset when tracking an object, specified as a Cartesian position relative to the object's {@code position}. It is typically expressed in the local east, north, up frame.
     */
     @Nonnull
     public final ViewFromCesiumWriter openViewFromProperty() {
@@ -901,7 +901,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Writes a value for the {@code viewFrom} property as a {@code cartesian} value. The {@code viewFrom} property specifies a suggested camera location when viewing this object. The property is specified as a Cartesian position in the East (x), North (y), Up (z) reference frame relative to the object's position.
+    * Writes a value for the {@code viewFrom} property as a {@code cartesian} value. The {@code viewFrom} property specifies a suggested initial viewpoint offset when tracking an object, specified as a Cartesian position relative to the object's {@code position}. It is typically expressed in the local east, north, up frame.
     * @param value The value.
     */
     public final void writeViewFromProperty(@Nonnull Cartesian value) {
@@ -912,7 +912,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Writes a value for the {@code viewFrom} property as a {@code cartesian} value. The {@code viewFrom} property specifies a suggested camera location when viewing this object. The property is specified as a Cartesian position in the East (x), North (y), Up (z) reference frame relative to the object's position.
+    * Writes a value for the {@code viewFrom} property as a {@code cartesian} value. The {@code viewFrom} property specifies a suggested initial viewpoint offset when tracking an object, specified as a Cartesian position relative to the object's {@code position}. It is typically expressed in the local east, north, up frame.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     */
@@ -924,7 +924,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Writes a value for the {@code viewFrom} property as a {@code cartesian} value. The {@code viewFrom} property specifies a suggested camera location when viewing this object. The property is specified as a Cartesian position in the East (x), North (y), Up (z) reference frame relative to the object's position.
+    * Writes a value for the {@code viewFrom} property as a {@code cartesian} value. The {@code viewFrom} property specifies a suggested initial viewpoint offset when tracking an object, specified as a Cartesian position relative to the object's {@code position}. It is typically expressed in the local east, north, up frame.
     * @param dates The dates at which the value is specified.
     * @param values The values corresponding to each date.
     * @param startIndex The index of the first element to write.
@@ -938,7 +938,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Writes a value for the {@code viewFrom} property as a {@code reference} value. The {@code viewFrom} property specifies a suggested camera location when viewing this object. The property is specified as a Cartesian position in the East (x), North (y), Up (z) reference frame relative to the object's position.
+    * Writes a value for the {@code viewFrom} property as a {@code reference} value. The {@code viewFrom} property specifies a suggested initial viewpoint offset when tracking an object, specified as a Cartesian position relative to the object's {@code position}. It is typically expressed in the local east, north, up frame.
     * @param value The reference.
     */
     public final void writeViewFromPropertyReference(Reference value) {
@@ -949,7 +949,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Writes a value for the {@code viewFrom} property as a {@code reference} value. The {@code viewFrom} property specifies a suggested camera location when viewing this object. The property is specified as a Cartesian position in the East (x), North (y), Up (z) reference frame relative to the object's position.
+    * Writes a value for the {@code viewFrom} property as a {@code reference} value. The {@code viewFrom} property specifies a suggested initial viewpoint offset when tracking an object, specified as a Cartesian position relative to the object's {@code position}. It is typically expressed in the local east, north, up frame.
     * @param value The reference.
     */
     public final void writeViewFromPropertyReference(String value) {
@@ -960,7 +960,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Writes a value for the {@code viewFrom} property as a {@code reference} value. The {@code viewFrom} property specifies a suggested camera location when viewing this object. The property is specified as a Cartesian position in the East (x), North (y), Up (z) reference frame relative to the object's position.
+    * Writes a value for the {@code viewFrom} property as a {@code reference} value. The {@code viewFrom} property specifies a suggested initial viewpoint offset when tracking an object, specified as a Cartesian position relative to the object's {@code position}. It is typically expressed in the local east, north, up frame.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyName The property on the referenced object.
     */
@@ -972,7 +972,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Writes a value for the {@code viewFrom} property as a {@code reference} value. The {@code viewFrom} property specifies a suggested camera location when viewing this object. The property is specified as a Cartesian position in the East (x), North (y), Up (z) reference frame relative to the object's position.
+    * Writes a value for the {@code viewFrom} property as a {@code reference} value. The {@code viewFrom} property specifies a suggested initial viewpoint offset when tracking an object, specified as a Cartesian position relative to the object's {@code position}. It is typically expressed in the local east, north, up frame.
     * @param identifier The identifier of the object which contains the referenced property.
     * @param propertyNames The hierarchy of properties to be indexed on the referenced object.
     */
@@ -984,7 +984,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code billboard} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code billboard} property defines a billboard, or viewport-aligned image, sometimes called a marker. The billboard is positioned in the scene by the {@code position} property.
+    * Gets the writer for the {@code billboard} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code billboard} property defines a viewport-aligned image, sometimes called a marker.
     */
     @Nonnull
     public final BillboardCesiumWriter getBillboardWriter() {
@@ -992,7 +992,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code billboard} property. The {@code billboard} property defines a billboard, or viewport-aligned image, sometimes called a marker. The billboard is positioned in the scene by the {@code position} property.
+    * Opens and returns the writer for the {@code billboard} property. The {@code billboard} property defines a viewport-aligned image, sometimes called a marker.
     */
     @Nonnull
     public final BillboardCesiumWriter openBillboardProperty() {
@@ -1000,7 +1000,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code box} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code box} property defines a box, which is a closed rectangular cuboid. The box is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Gets the writer for the {@code box} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code box} property defines a rectangular cuboid.
     */
     @Nonnull
     public final BoxCesiumWriter getBoxWriter() {
@@ -1008,7 +1008,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code box} property. The {@code box} property defines a box, which is a closed rectangular cuboid. The box is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Opens and returns the writer for the {@code box} property. The {@code box} property defines a rectangular cuboid.
     */
     @Nonnull
     public final BoxCesiumWriter openBoxProperty() {
@@ -1016,7 +1016,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code corridor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code corridor} property defines a corridor, which is a shape defined by a centerline and width.
+    * Gets the writer for the {@code corridor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code corridor} property defines a region surrounding a sequence of positions, with a specified width.
     */
     @Nonnull
     public final CorridorCesiumWriter getCorridorWriter() {
@@ -1024,7 +1024,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code corridor} property. The {@code corridor} property defines a corridor, which is a shape defined by a centerline and width.
+    * Opens and returns the writer for the {@code corridor} property. The {@code corridor} property defines a region surrounding a sequence of positions, with a specified width.
     */
     @Nonnull
     public final CorridorCesiumWriter openCorridorProperty() {
@@ -1032,7 +1032,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code cylinder} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code cylinder} property defines a cylinder, truncated cone, or cone defined by a length, top radius, and bottom radius. The cylinder is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Gets the writer for the {@code cylinder} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code cylinder} property defines a cylinder, truncated cone, or cone defined by a length and top and bottom radii.
     */
     @Nonnull
     public final CylinderCesiumWriter getCylinderWriter() {
@@ -1040,7 +1040,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code cylinder} property. The {@code cylinder} property defines a cylinder, truncated cone, or cone defined by a length, top radius, and bottom radius. The cylinder is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Opens and returns the writer for the {@code cylinder} property. The {@code cylinder} property defines a cylinder, truncated cone, or cone defined by a length and top and bottom radii.
     */
     @Nonnull
     public final CylinderCesiumWriter openCylinderProperty() {
@@ -1048,7 +1048,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code ellipse} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code ellipse} property defines an ellipse, which is a closed curve on the surface of the Earth. The ellipse is positioned using the {@code position} property.
+    * Gets the writer for the {@code ellipse} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code ellipse} property defines an ellipse.
     */
     @Nonnull
     public final EllipseCesiumWriter getEllipseWriter() {
@@ -1056,7 +1056,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code ellipse} property. The {@code ellipse} property defines an ellipse, which is a closed curve on the surface of the Earth. The ellipse is positioned using the {@code position} property.
+    * Opens and returns the writer for the {@code ellipse} property. The {@code ellipse} property defines an ellipse.
     */
     @Nonnull
     public final EllipseCesiumWriter openEllipseProperty() {
@@ -1064,7 +1064,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code ellipsoid} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code ellipsoid} property defines an ellipsoid, which is a closed quadric surface that is a three-dimensional analogue of an ellipse. The ellipsoid is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Gets the writer for the {@code ellipsoid} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code ellipsoid} property defines an ellipsoid defined by three radii.
     */
     @Nonnull
     public final EllipsoidCesiumWriter getEllipsoidWriter() {
@@ -1072,7 +1072,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code ellipsoid} property. The {@code ellipsoid} property defines an ellipsoid, which is a closed quadric surface that is a three-dimensional analogue of an ellipse. The ellipsoid is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Opens and returns the writer for the {@code ellipsoid} property. The {@code ellipsoid} property defines an ellipsoid defined by three radii.
     */
     @Nonnull
     public final EllipsoidCesiumWriter openEllipsoidProperty() {
@@ -1080,7 +1080,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code label} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code label} property defines a string of text. The label is positioned in the scene by the {@code position} property.
+    * Gets the writer for the {@code label} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code label} property defines a text label.
     */
     @Nonnull
     public final LabelCesiumWriter getLabelWriter() {
@@ -1088,7 +1088,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code label} property. The {@code label} property defines a string of text. The label is positioned in the scene by the {@code position} property.
+    * Opens and returns the writer for the {@code label} property. The {@code label} property defines a text label.
     */
     @Nonnull
     public final LabelCesiumWriter openLabelProperty() {
@@ -1096,7 +1096,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code model} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code model} property defines a 3D model. The model is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Gets the writer for the {@code model} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code model} property defines a glTF 3D model.
     */
     @Nonnull
     public final ModelCesiumWriter getModelWriter() {
@@ -1104,7 +1104,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code model} property. The {@code model} property defines a 3D model. The model is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Opens and returns the writer for the {@code model} property. The {@code model} property defines a glTF 3D model.
     */
     @Nonnull
     public final ModelCesiumWriter openModelProperty() {
@@ -1112,7 +1112,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code path} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code path} property defines a path, which is a polyline defined by the motion of an object over time. The possible vertices of the path are specified by the {@code position} property.
+    * Gets the writer for the {@code path} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code path} property defines a path is a polyline defined by an object's motion over time. Its vertices are sampled from the object's {@code position}.
     */
     @Nonnull
     public final PathCesiumWriter getPathWriter() {
@@ -1120,7 +1120,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code path} property. The {@code path} property defines a path, which is a polyline defined by the motion of an object over time. The possible vertices of the path are specified by the {@code position} property.
+    * Opens and returns the writer for the {@code path} property. The {@code path} property defines a path is a polyline defined by an object's motion over time. Its vertices are sampled from the object's {@code position}.
     */
     @Nonnull
     public final PathCesiumWriter openPathProperty() {
@@ -1128,7 +1128,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code point} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code point} property defines a point, or viewport-aligned circle. The point is positioned in the scene by the {@code position} property.
+    * Gets the writer for the {@code point} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code point} property defines a point displayed as a viewport-aligned circle.
     */
     @Nonnull
     public final PointCesiumWriter getPointWriter() {
@@ -1136,7 +1136,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code point} property. The {@code point} property defines a point, or viewport-aligned circle. The point is positioned in the scene by the {@code position} property.
+    * Opens and returns the writer for the {@code point} property. The {@code point} property defines a point displayed as a viewport-aligned circle.
     */
     @Nonnull
     public final PointCesiumWriter openPointProperty() {
@@ -1144,7 +1144,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code polygon} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code polygon} property defines a polygon, which is a closed figure on the surface of the Earth.
+    * Gets the writer for the {@code polygon} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code polygon} property defines a closed region defined by an outer boundary and optional interior holes.
     */
     @Nonnull
     public final PolygonCesiumWriter getPolygonWriter() {
@@ -1152,7 +1152,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code polygon} property. The {@code polygon} property defines a polygon, which is a closed figure on the surface of the Earth.
+    * Opens and returns the writer for the {@code polygon} property. The {@code polygon} property defines a closed region defined by an outer boundary and optional interior holes.
     */
     @Nonnull
     public final PolygonCesiumWriter openPolygonProperty() {
@@ -1160,7 +1160,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code polyline} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code polyline} property defines a polyline, which is a line in the scene composed of multiple segments.
+    * Gets the writer for the {@code polyline} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code polyline} property defines a line defined by a sequence of {@code positions}.
     */
     @Nonnull
     public final PolylineCesiumWriter getPolylineWriter() {
@@ -1168,7 +1168,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code polyline} property. The {@code polyline} property defines a polyline, which is a line in the scene composed of multiple segments.
+    * Opens and returns the writer for the {@code polyline} property. The {@code polyline} property defines a line defined by a sequence of {@code positions}.
     */
     @Nonnull
     public final PolylineCesiumWriter openPolylineProperty() {
@@ -1176,7 +1176,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code polylineVolume} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code polylineVolume} property defines a polyline with a volume, defined as a 2D shape extruded along a polyline.
+    * Gets the writer for the {@code polylineVolume} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code polylineVolume} property defines a volume defined by a two-dimensional shape extruded along a polyline.
     */
     @Nonnull
     public final PolylineVolumeCesiumWriter getPolylineVolumeWriter() {
@@ -1184,7 +1184,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code polylineVolume} property. The {@code polylineVolume} property defines a polyline with a volume, defined as a 2D shape extruded along a polyline.
+    * Opens and returns the writer for the {@code polylineVolume} property. The {@code polylineVolume} property defines a volume defined by a two-dimensional shape extruded along a polyline.
     */
     @Nonnull
     public final PolylineVolumeCesiumWriter openPolylineVolumeProperty() {
@@ -1192,7 +1192,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code rectangle} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code rectangle} property defines a cartographic rectangle, which conforms to the curvature of the globe and can be placed along the surface or at altitude.
+    * Gets the writer for the {@code rectangle} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code rectangle} property defines a region specified by west and east longitudes and south and north latitudes.
     */
     @Nonnull
     public final RectangleCesiumWriter getRectangleWriter() {
@@ -1200,7 +1200,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code rectangle} property. The {@code rectangle} property defines a cartographic rectangle, which conforms to the curvature of the globe and can be placed along the surface or at altitude.
+    * Opens and returns the writer for the {@code rectangle} property. The {@code rectangle} property defines a region specified by west and east longitudes and south and north latitudes.
     */
     @Nonnull
     public final RectangleCesiumWriter openRectangleProperty() {
@@ -1224,7 +1224,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code wall} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code wall} property defines a two-dimensional wall which conforms to the curvature of the globe and can be placed along the surface or at altitude.
+    * Gets the writer for the {@code wall} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code wall} property defines a vertical surface defined along a sequence of positions.
     */
     @Nonnull
     public final WallCesiumWriter getWallWriter() {
@@ -1232,7 +1232,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code wall} property. The {@code wall} property defines a two-dimensional wall which conforms to the curvature of the globe and can be placed along the surface or at altitude.
+    * Opens and returns the writer for the {@code wall} property. The {@code wall} property defines a vertical surface defined along a sequence of positions.
     */
     @Nonnull
     public final WallCesiumWriter openWallProperty() {
@@ -1240,7 +1240,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code agi_conicSensor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code agi_conicSensor} property defines a conical sensor volume taking into account occlusion of an ellipsoid, i.e., the globe. The sensor is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Gets the writer for the {@code agi_conicSensor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code agi_conicSensor} property defines a conical sensor volume originating at the object's {@code position} and oriented by its {@code orientation}.
     */
     @Nonnull
     public final ConicSensorCesiumWriter getConicSensorWriter() {
@@ -1248,7 +1248,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code agi_conicSensor} property. The {@code agi_conicSensor} property defines a conical sensor volume taking into account occlusion of an ellipsoid, i.e., the globe. The sensor is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Opens and returns the writer for the {@code agi_conicSensor} property. The {@code agi_conicSensor} property defines a conical sensor volume originating at the object's {@code position} and oriented by its {@code orientation}.
     */
     @Nonnull
     public final ConicSensorCesiumWriter openConicSensorProperty() {
@@ -1256,7 +1256,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code agi_customPatternSensor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code agi_customPatternSensor} property defines a custom sensor volume taking into account occlusion of an ellipsoid, i.e., the globe. The sensor is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Gets the writer for the {@code agi_customPatternSensor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code agi_customPatternSensor} property defines a sensor volume originating at the object's {@code position} and oriented by its {@code orientation}, with a boundary defined by {@code directions}.
     */
     @Nonnull
     public final CustomPatternSensorCesiumWriter getCustomPatternSensorWriter() {
@@ -1264,7 +1264,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code agi_customPatternSensor} property. The {@code agi_customPatternSensor} property defines a custom sensor volume taking into account occlusion of an ellipsoid, i.e., the globe. The sensor is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Opens and returns the writer for the {@code agi_customPatternSensor} property. The {@code agi_customPatternSensor} property defines a sensor volume originating at the object's {@code position} and oriented by its {@code orientation}, with a boundary defined by {@code directions}.
     */
     @Nonnull
     public final CustomPatternSensorCesiumWriter openCustomPatternSensorProperty() {
@@ -1272,7 +1272,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code agi_rectangularSensor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code agi_rectangularSensor} property defines a rectangular pyramid sensor volume taking into account occlusion of an ellipsoid, i.e., the globe. The sensor is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Gets the writer for the {@code agi_rectangularSensor} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code agi_rectangularSensor} property defines a rectangular-pyramid sensor volume originating at the object's {@code position} and oriented by its {@code orientation}.
     */
     @Nonnull
     public final RectangularSensorCesiumWriter getRectangularSensorWriter() {
@@ -1280,7 +1280,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code agi_rectangularSensor} property. The {@code agi_rectangularSensor} property defines a rectangular pyramid sensor volume taking into account occlusion of an ellipsoid, i.e., the globe. The sensor is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Opens and returns the writer for the {@code agi_rectangularSensor} property. The {@code agi_rectangularSensor} property defines a rectangular-pyramid sensor volume originating at the object's {@code position} and oriented by its {@code orientation}.
     */
     @Nonnull
     public final RectangularSensorCesiumWriter openRectangularSensorProperty() {
@@ -1288,7 +1288,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code agi_groundElevationVolume} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code agi_groundElevationVolume} property defines a volume defined by maximum and minimum ground elevation angles.
+    * Gets the writer for the {@code agi_groundElevationVolume} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code agi_groundElevationVolume} property defines a volume originating at the object's {@code position} and oriented by its {@code orientation}, defined by ground elevation angles, clock angles, and radial limits.
     */
     @Nonnull
     public final GroundElevationVolumeCesiumWriter getGroundElevationVolumeWriter() {
@@ -1296,7 +1296,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code agi_groundElevationVolume} property. The {@code agi_groundElevationVolume} property defines a volume defined by maximum and minimum ground elevation angles.
+    * Opens and returns the writer for the {@code agi_groundElevationVolume} property. The {@code agi_groundElevationVolume} property defines a volume originating at the object's {@code position} and oriented by its {@code orientation}, defined by ground elevation angles, clock angles, and radial limits.
     */
     @Nonnull
     public final GroundElevationVolumeCesiumWriter openGroundElevationVolumeProperty() {
@@ -1304,7 +1304,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code agi_fan} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code agi_fan} property defines defines a fan, which starts at a point or apex and extends in a specified list of directions from the apex. Each pair of directions forms a face of the fan extending to the specified radius. The fan is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Gets the writer for the {@code agi_fan} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code agi_fan} property defines a fan originating at the object's {@code position} and oriented by its {@code orientation}, defined by a list of outward {@code directions} and a radial extent.
     */
     @Nonnull
     public final FanCesiumWriter getFanWriter() {
@@ -1312,7 +1312,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code agi_fan} property. The {@code agi_fan} property defines defines a fan, which starts at a point or apex and extends in a specified list of directions from the apex. Each pair of directions forms a face of the fan extending to the specified radius. The fan is positioned and oriented using the {@code position} and {@code orientation} properties.
+    * Opens and returns the writer for the {@code agi_fan} property. The {@code agi_fan} property defines a fan originating at the object's {@code position} and oriented by its {@code orientation}, defined by a list of outward {@code directions} and a radial extent.
     */
     @Nonnull
     public final FanCesiumWriter openFanProperty() {
@@ -1320,7 +1320,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Gets the writer for the {@code agi_vector} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code agi_vector} property defines defines a graphical vector that originates at the {@code position} property and extends in the provided direction for the provided length. The vector is positioned using the {@code position} property.
+    * Gets the writer for the {@code agi_vector} property. The returned instance must be opened by calling the {@link CesiumElementWriter#open} method before it can be used for writing. The {@code agi_vector} property defines a graphical vector originating at the object's {@code position} and extending in a specified direction for a specified length.
     */
     @Nonnull
     public final VectorCesiumWriter getVectorWriter() {
@@ -1328,7 +1328,7 @@ public class PacketCesiumWriter extends CesiumElementWriter {
     }
 
     /**
-    * Opens and returns the writer for the {@code agi_vector} property. The {@code agi_vector} property defines defines a graphical vector that originates at the {@code position} property and extends in the provided direction for the provided length. The vector is positioned using the {@code position} property.
+    * Opens and returns the writer for the {@code agi_vector} property. The {@code agi_vector} property defines a graphical vector originating at the object's {@code position} and extending in a specified direction for a specified length.
     */
     @Nonnull
     public final VectorCesiumWriter openVectorProperty() {

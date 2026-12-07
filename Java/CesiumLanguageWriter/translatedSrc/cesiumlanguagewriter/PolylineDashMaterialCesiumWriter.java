@@ -14,7 +14,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code PolylineDashMaterial} to a {@link CesiumOutputStream}. A {@code PolylineDashMaterial} is a material that fills the surface of a line with a pattern of dashes.
+ * Writes the CZML representation of {@code PolylineDashMaterial} to a {@link CesiumOutputStream}. It represents a material that fills the surface of a line with a pattern of dashes.
  */
 @SuppressWarnings({
     "unused",

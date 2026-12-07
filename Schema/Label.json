@@ -2,12 +2,12 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Label.json",
     "title": "Label",
-    "description": "A string of text.",
+    "description": "A text label.",
     "type": "object",
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the label is shown.",
+            "description": "Whether or not the label will be shown.",
             "default": true
         },
         "text": {
@@ -26,12 +26,12 @@
         },
         "scale": {
             "$ref": "Double.json",
-            "description": "The scale of the label. The scale is multiplied with the pixel size of the label's text. For example, if the scale is 2.0, the label will be rendered with twice the number of pixels, in each direction, of the text.",
+            "description": "The uniform scale applied to the label's dimensions in pixels. For example, a scale of 2.0 doubles its width and height in pixels.",
             "default": 1.0
         },
         "showBackground": {
             "$ref": "Boolean.json",
-            "description": "Whether or not a background behind the label is shown.",
+            "description": "Whether or not a background behind the label will be shown.",
             "default": false
         },
         "backgroundColor": {

@@ -7,7 +7,7 @@ import cesiumlanguagewriter.ArticulationCesiumWriter;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code Articulations} to a {@link CesiumOutputStream}. A {@code Articulations} is a mapping of keys to articulation values, where the keys are the name of the articulation, a single space, and the name of the stage.
+ * Writes the CZML representation of {@code Articulations} to a {@link CesiumOutputStream}. It represents a mapping of keys to articulation values, where the keys are the name of the articulation, a single space, and the name of the stage.
  */
 @SuppressWarnings({
     "unused",

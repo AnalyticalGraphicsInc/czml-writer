@@ -14,7 +14,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code StripeMaterial} to a {@link CesiumOutputStream}. A {@code StripeMaterial} is a material that fills the surface with alternating colors.
+ * Writes the CZML representation of {@code StripeMaterial} to a {@link CesiumOutputStream}. It represents a material that fills the surface with alternating colors.
  */
 @SuppressWarnings({
     "unused",

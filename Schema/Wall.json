@@ -2,12 +2,12 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Wall.json",
     "title": "Wall",
-    "description": "A two-dimensional wall defined as a line strip and optional maximum and minimum heights, which conforms to the curvature of the globe and can be placed along the surface or at altitude.",
+    "description": "A vertical surface defined along a sequence of positions, with optional minimum and maximum heights at each position, that follows an ellipsoid's curvature.",
     "type": "object",
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the wall is shown.",
+            "description": "Whether or not the wall will be shown.",
             "default": true
         },
         "positions": {
@@ -30,17 +30,17 @@
         },
         "fill": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the wall is filled.",
+            "description": "Whether or not the wall's surface will be shown.",
             "default": true
         },
         "material": {
             "$ref": "Material.json",
-            "description": "The material to display on the surface of the wall.",
+            "description": "The appearance of the wall's surface.",
             "default": "solid white"
         },
         "outline": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the wall is outlined.",
+            "description": "Whether or not the wall's outline will be shown.",
             "default": false
         },
         "outlineColor": {

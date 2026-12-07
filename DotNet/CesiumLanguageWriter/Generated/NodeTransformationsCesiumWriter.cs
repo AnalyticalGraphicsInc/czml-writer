@@ -10,7 +10,7 @@ using JetBrains.Annotations;
 namespace CesiumLanguageWriter
 {
     /// <summary>
-    /// Writes a <c>NodeTransformations</c> to a <see cref="CesiumOutputStream"/>. A <c>NodeTransformations</c> is a mapping of node names to node transformations.
+    /// Writes the CZML representation of <c>NodeTransformations</c> to a <see cref="CesiumOutputStream"/>. It represents a mapping of node names to node transformations.
     /// </summary>
     public class NodeTransformationsCesiumWriter : CesiumPropertyWriter<NodeTransformationsCesiumWriter>
     {

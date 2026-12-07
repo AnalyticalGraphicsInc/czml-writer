@@ -2,12 +2,12 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/PolylineVolume.json",
     "title": "PolylineVolume",
-    "description": "A polyline with a volume, defined as a 2D shape extruded along a polyline that conforms to the curvature of the globe.",
+    "description": "A volume defined by a two-dimensional shape extruded along a polyline that follows an ellipsoid's curvature.",
     "type": "object",
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the volume is shown.",
+            "description": "Whether or not the volume will be shown.",
             "default": true
         },
         "positions": {
@@ -32,17 +32,17 @@
         },
         "fill": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the volume is filled.",
+            "description": "Whether or not the volume's surfaces will be shown.",
             "default": true
         },
         "material": {
             "$ref": "Material.json",
-            "description": "The material to use to fill the volume.",
+            "description": "The appearance of the volume's surfaces.",
             "default": "solid white"
         },
         "outline": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the volume is outlined.",
+            "description": "Whether or not the volume's outline will be shown.",
             "default": false
         },
         "outlineColor": {

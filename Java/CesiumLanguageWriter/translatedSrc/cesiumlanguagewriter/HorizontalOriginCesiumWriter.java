@@ -8,7 +8,7 @@ import cesiumlanguagewriter.advanced.*;
 import javax.annotation.Nonnull;
 
 /**
- * Writes a {@code HorizontalOrigin} to a {@link CesiumOutputStream}. A {@code HorizontalOrigin} is the horizontal origin of an element, which can optionally vary over time. It controls whether the element is left-, center-, or right-aligned with the {@code position}.
+ * Writes the CZML representation of {@code HorizontalOrigin} to a {@link CesiumOutputStream}. It represents the horizontal origin of an element. It controls whether the element is left-, center-, or right-aligned with the {@code position}.
  */
 @SuppressWarnings({
     "unused",
@@ -128,7 +128,7 @@ public class HorizontalOriginCesiumWriter extends CesiumPropertyWriter<Horizonta
     }
 
     /**
-    * Writes the value expressed as a {@code delete}, which is whether the client should delete existing samples or interval data for this property. Data will be deleted for the containing interval, or if there is no containing interval, then all data. If true, all other properties in this property will be ignored.
+    * Writes the value expressed as a {@code delete}, which is whether existing samples or interval data for this property will be deleted. Data will be deleted for the containing interval or, if there is no containing interval, for all time. If true, all other properties in this property will be ignored.
     * @param value The value.
     */
     public final void writeDelete(boolean value) {

@@ -2,12 +2,12 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "https://analyticalgraphicsinc.github.io/czml-writer/Schema/Ellipsoid.json",
     "title": "Ellipsoid",
-    "description": "A closed quadric surface that is a three-dimensional analogue of an ellipse.",
+    "description": "An ellipsoid defined by three radii.",
     "type": "object",
     "properties": {
         "show": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the ellipsoid is shown.",
+            "description": "Whether or not the ellipsoid will be shown.",
             "default": true
         },
         "radii": {
@@ -46,17 +46,17 @@
         },
         "fill": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the ellipsoid is filled.",
+            "description": "Whether or not the ellipsoid's surfaces will be shown.",
             "default": true
         },
         "material": {
             "$ref": "Material.json",
-            "description": "The material to display on the surface of the ellipsoid.",
+            "description": "The appearance of the ellipsoid's surfaces.",
             "default": "solid white"
         },
         "outline": {
             "$ref": "Boolean.json",
-            "description": "Whether or not the ellipsoid is outlined.",
+            "description": "Whether or not the ellipsoid's outline will be shown.",
             "default": false
         },
         "outlineColor": {
